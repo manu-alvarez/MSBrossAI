@@ -242,8 +242,10 @@ footer{text-align:center;padding:3rem 2rem 2rem;color:var(--text-muted);font-siz
     opacity: 0.15; mix-blend-mode: overlay;
 }
 
+
+/* Catálogo unificado · conserva la identidad original */
+.category-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;margin:0 auto 2.8rem;max-width:1100px}.category-nav a{color:var(--text);text-decoration:none;padding:.55rem .95rem;border:1px solid rgba(255,255,255,.14);border-radius:100px;font-size:.81rem;background:rgba(255,255,255,.035);transition:.2s}.category-nav a:hover,.category-nav a:focus-visible{border-color:var(--accent-1);box-shadow:0 0 16px rgba(139,92,246,.25)}.catalog-group{margin-bottom:3.3rem;scroll-margin-top:1.6rem}.catalog-heading{display:flex;align-items:center;gap:.7rem;font-size:1.24rem;font-weight:800;margin:0 0 1.15rem;color:var(--text)}.catalog-heading span{font-size:.77rem;font-weight:600;color:var(--text-muted);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:.18rem .55rem}.catalog-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:1rem}.catalog-footer-links a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}@media(max-width:600px){.category-nav{justify-content:flex-start;gap:.45rem}.category-nav a{font-size:.75rem;padding:.5rem .7rem}.catalog-heading{font-size:1.05rem}}
 </style>
-  <script async defer data-website-id="8e08d6d5-a3d8-4f17-b76e-52debeaf2e70" src="https://analytics.msbross.me/umami.js"></script>
 </head>
 <body>
 
@@ -267,10 +269,11 @@ footer{text-align:center;padding:3rem 2rem 2rem;color:var(--text-muted);font-siz
 <section class="apps-container" id="apps">
     <div class="section-header">
         <h2>Aplicaciones del Ecosistema</h2>
-        <p>24 servicios de inteligencia artificial en producción</p>
+        <p>59 proyectos y servicios · perfil profesional · organizados por categorías</p>
         <div class="section-line"></div>
     </div>
-    <div class="app-grid" id="app-grid"></div>
+    <nav id="category-nav" class="category-nav" aria-label="Categorías"></nav>
+    <div id="app-grid"></div>
 </section>
 
 <!-- COMMAND PALETTE -->
@@ -287,7 +290,7 @@ footer{text-align:center;padding:3rem 2rem 2rem;color:var(--text-muted);font-siz
 </div>
 
 <footer>
-    <p>MSBrossAI © 2026 — Ecosistema Digital Personal</p>
+    <p>MSBrossAI © 2026 — Ecosistema Digital Personal</p><nav class="catalog-footer-links" aria-label="Accesos independientes"><a href="https://manuelalvarez.dev/">Portfolio profesional</a><a href="https://manuelalvarez.dev/MSB/">Acceso alternativo MSB</a></nav>
     <div id="visit-counter">
         <span>Visitas hoy: <strong id="visits-today" style="color:var(--accent-1)">...</strong></span>
         <span style="opacity:.5">|</span>
@@ -299,38 +302,23 @@ footer{text-align:center;padding:3rem 2rem 2rem;color:var(--text-muted);font-siz
 /* ═══════════════════════════════════════════════════════
    APP DATA
    ═══════════════════════════════════════════════════════ */
-const APPS=[
-{href:"/app-generator/",icon:"⚡",name:"App Generator",badge:"DEV AI",accent:"#f472b6",desc:"Constructor asimétrico Split-View que genera Single-Page Apps usando Gemini 2.5 Flash Native.",tech:["React 19","Vite","Gemini API","Iframe"]},
-{href:"/combipro/",icon:"⚽",name:"CombiPro",badge:"SPORTS AI",accent:"#f97316",desc:"Generador de combinadas deportivas con algoritmo de probabilidad real y perfiles de riesgo.",tech:["React 19","MUI 7","Framer Motion","API-Football"]},
-{href:"/cuentos-magicos/",icon:"🦄",name:"Cuentos Mágicos",badge:"CREATIVE AI",accent:"#fbbf24",desc:"Narrador interactivo que genera cuentos personalizados con ilustraciones y audio IA.",tech:["Next.js 15","Gemini API","PWA","FastAPI"]},
-{href:"/edelweiss/",icon:"👶",name:"Edelweiss",badge:"VISION PLAY",accent:"#ec4899",desc:"Estimulación visual infantil con 5 modos, parental lock e i18n ES/EN.",tech:["React 18","Tailwind","Framer Motion","PWA"]},
-{href:"/elitescout/",icon:"✈️",name:"EliteScout",badge:"TRAVEL AI",accent:"#D4AF37",desc:"Buscador semántico de viajes y productos mediante inteligencia artificial avanzada.",tech:["Next.js 16","Tavily API","Groq Llama","Gemini API"]},
-{href:"/expositator-rte/",icon:"🗣️",name:"EXPOSITATOR RTE",badge:"EVALUATOR AI",accent:"#10b981",desc:"Motor interactivo de evaluación en tiempo real para exposiciones orales.",tech:["PWA","Speech API","Vision API","JavaScript"]},
-{href:"/gas-station/",icon:"⛽",name:"Gas Station",badge:"OPS PWA",accent:"#f97316",desc:"App PWA de gestión operativa para Estación de Servicio Repsol.",tech:["PWA","FastAPI","SQLite","Service Worker"]},
-{href:"/iaputa-os/",icon:"🤖",name:"IAPuta OS",badge:"CORE AI",accent:"#8b5cf6",desc:"Asistente IA soberano con orbe 3D reactivo, 12 herramientas y multi-LLM.",tech:["FastAPI","React 19","Three.js","Clean Arch"]},
-{href:"/industrialpro/",icon:"⚙️",name:"IndustrialPro",badge:"INDUSTRY",accent:"#3b82f6",desc:"Plataforma de gestión industrial para procesos productivos y mantenimiento.",tech:["FastAPI","React","Tailwind","SQLite"]},
-{href:"/it-english-coach/",icon:"🇬🇧",name:"IT English Coach",badge:"LANGUAGE AI",accent:"#00FFCC",desc:"Plataforma PWA multiproveedor para dominar inglés técnico IT. Reading, Listening y Temario.",tech:["PWA","Node.js","Multi-LLM","Web Speech"]},
-{href:"/jartosdto/",icon:"🧠",name:"JartosDTo",badge:"AI CHAT",accent:"#8b5cf6",desc:"Plataforma unificada de chat IA con RAG, base vectorial y iOS nativo.",tech:["FastAPI","LangChain","pgvector","iOS Native"]},
-{href:"/livekit-nikolina/",icon:"🎙️",name:"LIVEKIT Nikolina",badge:"VOICE AI",accent:"#06b6d4",desc:"Asistente de voz para restaurantes con Gemini 2.5 Flash Native Audio.",tech:["LiveKit","Gemini 2.5","FastAPI","React 18"]},
-{href:"/logisearch/",icon:"🔍",name:"LogiSearch",badge:"LOGISTICS AI",accent:"#00E5FF",desc:"Buscador logístico con IA, análisis de rutas y generación de RFQs.",tech:["React 19","TypeScript","Supabase","Tavily"]},
-{href:"/logitrack-almacen/",icon:"📦",name:"LogiTrack Almacén",badge:"LOGISTICS",accent:"#0ea5e9",desc:"Sistema de gestión integral de operaciones de almacén y supply chain.",tech:["Trello","Kanban","Operaciones","Supply Chain"]},
-{href:"/mano-electrica-azul/",icon:"📱",name:"Mano Eléctrica Azul",badge:"MOBILE APP",accent:"#10b981",desc:"App multiplataforma en Google Play para exploración interactiva y Tzolkin.",tech:["React Native","Expo Go","Android","Google Play"]},
-{href:"/manuel-alvarez-cv/",icon:"👨‍💻",name:"Manuel Álvarez Diánez",badge:"CV",accent:"#3b82f6",desc:"Técnico en Sistemas Microinformáticos y Redes · Soporte IT · Logística Industrial.",tech:["SMR","Soporte IT","Redes","SAP"]},
-{href:"/mapfre/",icon:"🛡️",name:"MAPFRE Infocol",badge:"INSURANCE",accent:"#e60028",desc:"Sistema avanzado de información, tasación y gestión documental para seguros.",tech:["Next.js 15","Enterprise","Data Grid","API Integration"]},
-{href:"/moko-tools/",icon:"🛠️",name:"Moko-Tools",badge:"DEV TOOLS",accent:"#14b8a6",desc:"Directorio curado de 167 herramientas de desarrollo en 15 categorías.",tech:["React 19","Vite 7","Tailwind","167 Tools"]},
-{href:"/msbross/",icon:"💬",name:"MSBrOSs",badge:"ASSISTANT",accent:"#a855f7",desc:"Asistente conversacional principal del ecosistema MSBrossAI.",tech:["Python","Flask","Gemini API","SQLite"]},
-{href:"/perfume-trading/",icon:"💼",name:"Perfume Trading",badge:"TRADING B2B",accent:"#f43f5e",desc:"Sistema ERP especializado en trading B2B de perfumería.",tech:["ERP","Prisma","Next.js","B2B Trading"]},
-{href:"/taskflow/",icon:"✅",name:"TaskFlowPro",badge:"PRODUCTIVITY",accent:"#f59e0b",desc:"Gestión de tareas con alarmas, categorías e integración WhatsApp.",tech:["React 18","MUI 5","Zustand","PWA"]},
-{href:"/traductor-pro/",icon:"🌐",name:"Traductor PRO",badge:"TRANSLATION",accent:"#10b981",desc:"Traductor neural con 4 modos, 4 providers y OCR con Tesseract.js.",tech:["Express","React 19","MUI 7","Multi-Provider"]},
-{href:"/tu-energia-maya/",icon:"🌀",name:"Tu Energía Maya",badge:"WEB APP",accent:"#f59e0b",desc:"Plataforma interactiva sobre sabiduría Maya, kin y firma galáctica.",tech:["Web App","JavaScript","Tzolkin","Cosmología"]},
-{href:"/txafitnesspro/",icon:"🏋️",name:"TxaFitnessPro",badge:"FITNESS AI",accent:"#a855f7",desc:"Plataforma integral de entrenamiento y nutrición inteligente con IA.",tech:["Next.js 15","React 19","Tailwind","PostgreSQL"]},
-{href:"/web-restaurante-atenea/",icon:"🏛️",name:"Web Restaurante Atenea",badge:"GASTRONOMY",accent:"#c4b5fd",desc:"Experiencia culinaria de alta gastronomía con sistema de reservas.",tech:["HTML5","CSS3","JavaScript","Reservas"]},
-];
+const APPS=[{"href":"/agent-forge/","icon":"🧩","name":"Agent Forge","badge":"AGENT DESIGN","accent":"#a855f7","desc":"Constructor de agentes de IA y definición de sus instrucciones.","tech":["Generación de agentes","Diseño de instrucciones","Configuración de perfiles"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/ai-agent-builder-pro/","icon":"🤖","name":"AI Agent Builder PRO","badge":"AGENT BUILDER","accent":"#a855f7","desc":"Herramienta para diseñar agentes de inteligencia artificial.","tech":["Configuración de agentes","Diseño de instrucciones","Flujo de creación"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/app-generator/","icon":"⚡","name":"App Generator","badge":"DEV AI","accent":"#f472b6","desc":"Generador de aplicaciones web con editor y vista previa.","tech":["React 19","Vite","Gemini API","Iframe"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/ia-personal/","icon":"🔑","name":"IA personal MSB","badge":"ACCESO PERSONAL","accent":"#64748b","desc":"Activación y vinculación de dispositivos para el asistente personal.","tech":["Vincular dispositivo","Sesión autenticada","Separación de la IA pública"],"category":"Infraestructura y servicios","status":"Acceso protegido"},{"href":"/iaprod-os/","icon":"🧠","name":"IAProd OS","badge":"IA OS","accent":"#a855f7","desc":"Entorno IAProd OS. Plataforma diferenciada del antiguo IAPuta OS.","tech":["Interfaz de IA","Componentes del sistema","Integración pendiente de verificar"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/iaputa-os/","icon":"🤖","name":"IAPuta OS","badge":"HISTÓRICO","accent":"#8b5cf6","desc":"Proyecto histórico de asistente IA soberano. No está en servicio.","tech":["Proyecto histórico","Documentación"],"category":"Histórico","status":"Histórico · cerrado"},{"href":"/jartosdto/","icon":"🧠","name":"JartosDTo","badge":"HISTÓRICO","accent":"#8b5cf6","desc":"Plataforma anterior de chat IA y RAG. Proyecto cerrado.","tech":["Proyecto histórico","Documentación"],"category":"Histórico","status":"Histórico · cerrado"},{"href":"/litellm/","icon":"🔀","name":"LiteLLM","badge":"INFRAESTRUCTURA","accent":"#64748b","desc":"Servicio de enrutamiento de modelos de inteligencia artificial de uso interno.","tech":["Router de modelos","APIs compatibles","Acceso autenticado"],"category":"Infraestructura y servicios","status":"Acceso protegido"},{"href":"/msb-free-gateway/","icon":"🛰️","name":"MSB Free Gateway","badge":"INFRAESTRUCTURA","accent":"#64748b","desc":"Gateway de IA que selecciona opciones gratuitas y modelos locales.","tech":["Catálogo de modelos","Fallback","Acceso autenticado"],"category":"Infraestructura y servicios","status":"Acceso protegido"},{"href":"/msbross/","icon":"💬","name":"MSBross Chat UI","badge":"ASSISTANT","accent":"#a855f7","desc":"Interfaz conversacional del ecosistema MSBross.","tech":["Python","Flask","Gemini API","SQLite"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/multi-agent-orchestrator/","icon":"🕸️","name":"Multi-Agent Orchestrator","badge":"MULTIAGENT","accent":"#a855f7","desc":"Interfaz de orquestación de agentes y tareas.","tech":["Agentes","Orquestación","Flujos de trabajo"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/livekit-nikolina/","icon":"🎙️","name":"Nikolina","badge":"VOICE AI","accent":"#06b6d4","desc":"Asistente conversacional de voz con LiveKit.","tech":["LiveKit","Gemini 2.5","FastAPI","React 18"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/omnidev-os-mpo/","icon":"🧬","name":"Omnidev OS / MPO","badge":"META-PROMPT","accent":"#a855f7","desc":"Entorno Omnidev OS y Meta-Prompt Orchestrator.","tech":["Diseño de prompts","Orquestación","Herramientas de desarrollo"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/openbot/","icon":"🤝","name":"OpenBot","badge":"AGENTES","accent":"#64748b","desc":"Plataforma externa de agentes con espacios autenticados independientes.","tech":["Agentes","Habilidades","Acceso con cuenta"],"category":"Infraestructura y servicios","status":"Acceso protegido"},{"href":"/openwebui/","icon":"💬","name":"OpenWebUI","badge":"IA LOCAL","accent":"#64748b","desc":"Interfaz de chat y gestión de modelos de IA locales.","tech":["Conversación","Modelos locales","Acceso autenticado"],"category":"Infraestructura y servicios","status":"Acceso protegido"},{"href":"/promptcombo/","icon":"🧪","name":"PromptCombo","badge":"PROMPTS","accent":"#a855f7","desc":"Generador y combinador de prompts y artefactos.","tech":["Combinaciones","Artefactos","Repositorio propio"],"category":"IA y agentes","status":"Versión 2.4.1"},{"href":"/promptforge-studio/","icon":"✒️","name":"PromptForge Studio","badge":"PROMPT STUDIO","accent":"#a855f7","desc":"Estudio para elaborar y compilar prompts.","tech":["Composición","Estructuración","Flujo de generación"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/agente-smith/","icon":"🕶️","name":"Sr. Smith","badge":"ENGINEERING","accent":"#a855f7","desc":"Plano de control y herramientas de ingeniería agéntica.","tech":["Ingeniería","Orquestación","Documentación"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/teringo-neural-cockpit/","icon":"✉️","name":"TERINGO Neural Cockpit","badge":"MAIL TOOLS","accent":"#a855f7","desc":"Cockpit de gestión de correo y herramientas de organización.","tech":["Gestión de correo","Organización","Conectores bajo autorización"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/traductor-pro/","icon":"🌐","name":"Traductor PRO","badge":"HISTÓRICO","accent":"#10b981","desc":"Traductor neural multiproveedor, conservado como proyecto histórico.","tech":["Proyecto histórico","Documentación"],"category":"Histórico","status":"Histórico · cerrado"},{"href":"/uiep/","icon":"🌐","name":"UIEP","badge":"INTELLIGENCE","accent":"#a855f7","desc":"Universal Intelligence Engine Platform y catálogo de recursos de IA.","tech":["Recursos","Dive","Configuración de modelos"],"category":"IA y agentes","status":"Frontend disponible"},{"href":"/intercompiler-3d/","icon":"🧊","name":"Intercompiler 3D","badge":"IDE 3D","accent":"#06b6d4","desc":"Interfaz espacial de desarrollo y visualización de dependencias.","tech":["Grafo de dependencias","Interfaz espacial","Exploración del código"],"category":"Soporte IT y desarrollo","status":"Frontend disponible"},{"href":"/it-english-coach/","icon":"🇬🇧","name":"IT English Coach","badge":"LANGUAGE AI","accent":"#00FFCC","desc":"Plataforma de inglés técnico orientada a profesionales IT.","tech":["PWA","Node.js","Multi-LLM","Web Speech"],"category":"Soporte IT y desarrollo","status":"Frontend disponible"},{"href":"/moko-tools/","icon":"🛠️","name":"Moko Tools","badge":"DEV TOOLS","accent":"#14b8a6","desc":"Directorio curado de herramientas y recursos de desarrollo.","tech":["React 19","Vite 7","Tailwind","167 Tools"],"category":"Soporte IT y desarrollo","status":"Frontend disponible"},{"href":"/suite-soporte/","icon":"🛡️","name":"Suite de Soporte","badge":"IT SUPPORT","accent":"#06b6d4","desc":"Suite de soporte y resolución de incidencias informáticas.","tech":["Línea Cero","Radar L2","Procedimientos y resolución IA"],"category":"Soporte IT y desarrollo","status":"Frontend disponible"},{"href":"/manuel-alvarez-cv/","icon":"👨‍💻","name":"Manuel Álvarez · CV","badge":"CV","accent":"#3b82f6","desc":"Perfil profesional de Manuel Álvarez Diánez, soporte IT, sistemas y desarrollo.","tech":["SMR","Soporte IT","Redes","SAP"],"category":"Portfolio y catálogos","status":"CV vigente"},{"href":"/mano-electrica-azul/","icon":"📱","name":"Calendario Maya · Mano Eléctrica Azul","badge":"MOBILE APP","accent":"#10b981","desc":"Calendario Maya Mano Eléctrica Azul, aplicación Android.","tech":["React Native","Expo Go","Android","Google Play"],"category":"Mística y bienestar","status":"App móvil"},{"href":"/dream-os/","icon":"🌙","name":"Dream_OS","badge":"ONIRIC","accent":"#c084fc","desc":"Interpretación simbólica y reflexión sobre los sueños, diario y consulta asistida.","tech":["Al Despertar","Entrelíneas","Noctario"],"category":"Mística y bienestar","status":"Versión 4.0.5"},{"href":"/frecuencia-107/","icon":"🌀","name":"La Frecuencia 107","badge":"ATLAS PERSONAL","accent":"#c084fc","desc":"Espacio de sincronario, energía diaria, reflexión y biblioteca personal.","tech":["Hoy y ciclos","Brújula y refugio","Bóveda autenticada"],"category":"Mística y bienestar","status":"Acceso protegido"},{"href":"/oraculo-del-no-tiempo/","icon":"🃏","name":"Oráculo del No Tiempo","badge":"ORÁCULO","accent":"#c084fc","desc":"Experiencia sensorial del Oráculo del No Tiempo, con sellos y tonos.","tech":["33 cartas","Lectura simbólica","Experiencia sensorial"],"category":"Mística y bienestar","status":"Acceso protegido"},{"href":"/tarot-maya/","icon":"🌞","name":"Tarot Maya","badge":"TAROT MAYA","accent":"#c084fc","desc":"Exploración del Tzolkin, oráculo y tiradas.","tech":["Tzolkin","Oráculo","Tiradas"],"category":"Mística y bienestar","status":"Frontend disponible"},{"href":"/tarot-rws/","icon":"🃏","name":"Tarot Rider-Waite-Smith","badge":"TAROT RWS","accent":"#c084fc","desc":"Manual y práctica de las 78 cartas Rider-Waite-Smith.","tech":["Arcanos","Manual","Práctica"],"category":"Mística y bienestar","status":"Frontend disponible"},{"href":"/tu-energia-maya/","icon":"🌀","name":"Tu Energía Maya","badge":"MAYA","accent":"#f59e0b","desc":"Kin diario, sincronario y energía maya.","tech":["Web App","JavaScript","Tzolkin","Cosmología"],"category":"Mística y bienestar","status":"Frontend disponible"},{"href":"/txafitnesspro/","icon":"🏋️","name":"TxaFitnessPro","badge":"FITNESS AI","accent":"#a855f7","desc":"Plataforma de entrenamiento y nutrición.","tech":["Next.js 15","React 19","Tailwind","PostgreSQL"],"category":"Mística y bienestar","status":"Frontend disponible"},{"href":"/beca-laud-band/","icon":"🎸","name":"Beca Laud Band","badge":"MÚSICA","accent":"#f472b6","desc":"Presentación de música en directo para eventos.","tech":["Música en directo","Presentación","Eventos"],"category":"Arte, música y diseño","status":"Frontend disponible"},{"href":"/cuentos-magicos/","icon":"🦄","name":"Cuentos Mágicos","badge":"CREATIVE AI","accent":"#fbbf24","desc":"Narrador interactivo de cuentos personalizados con API propia.","tech":["Next.js","BYOK","PWA","Web Speech API"],"category":"Arte, música y diseño","status":"Frontend disponible"},{"href":"/invitaciones-digitales/","icon":"🎂","name":"Invitaciones digitales","badge":"DISEÑO FAMILIAR","accent":"#f472b6","desc":"Proyectos de invitación digital y experiencias audiovisuales familiares.","tech":["Diseño","Invitaciones","Acceso personal"],"category":"Arte, música y diseño","status":"Acceso protegido"},{"href":"/edelweiss/","icon":"👶","name":"Edelweiss · estimulación visual","badge":"VISION PLAY","accent":"#ec4899","desc":"Experiencia de estimulación visual infantil.","tech":["React 18","Tailwind","Framer Motion","PWA"],"category":"Arte, música y diseño","status":"Acceso protegido"},{"href":"/foz-soundpro/","icon":"🎛️","name":"FoZ SoundPro","badge":"BEATMAKER","accent":"#f472b6","desc":"Estudio musical de beats, looper, mezcla y patrones asistidos por IA.","tech":["Beats","Looper","Mezcla e IA"],"category":"Arte, música y diseño","status":"Versión 1.9.0"},{"href":"/jartos-de-tu-pelo/","icon":"✂️","name":"Jartos de tu Pelo","badge":"WEB COMERCIAL","accent":"#f472b6","desc":"Web de barbería y DJ, proyecto independiente del antiguo JartosDTo.","tech":["Barbería","Identidad visual","Servicios"],"category":"Arte, música y diseño","status":"Frontend disponible"},{"href":"/mequi3d/","icon":"🏘️","name":"Mequi3D","badge":"3D VISUAL","accent":"#f472b6","desc":"Visor 3D del Poble Vell de Mequinenza.","tech":["Visor 3D","Patrimonio","Exploración"],"category":"Arte, música y diseño","status":"Frontend disponible"},{"href":"/cuadrante-de-horarios/","icon":"📅","name":"Cuadrante de horarios","badge":"HORARIOS","accent":"#f59e0b","desc":"Herramienta de planificación de cuadrantes de trabajo.","tech":["Turnos","Planificación","Organización"],"category":"Formación y productividad","status":"Frontend disponible"},{"href":"/expositator-rte/","icon":"🗣️","name":"Expositator RTE","badge":"EVALUATOR","accent":"#10b981","desc":"Interfaz para preparar y evaluar exposiciones orales.","tech":["PWA","Speech API","Vision API","JavaScript"],"category":"Formación y productividad","status":"Frontend disponible"},{"href":"/learning-lab/","icon":"📚","name":"Learning Lab · Manu","badge":"FORMACIÓN","accent":"#f59e0b","desc":"Planificador personal de formación, IA, datos y programación.","tech":["Itinerarios","Cursos","Seguimiento"],"category":"Formación y productividad","status":"Acceso protegido"},{"href":"/taskflow/","icon":"✅","name":"TaskFlow Pro","badge":"PRODUCTIVITY","accent":"#f59e0b","desc":"Herramienta de gestión y organización de tareas.","tech":["React 18","MUI 5","Zustand","PWA"],"category":"Formación y productividad","status":"Frontend disponible"},{"href":"/beca-laud/","icon":"🎼","name":"Beca Laud","badge":"BECA LAUD","accent":"#10b981","desc":"Experiencia web del proyecto Beca Laud, diferenciada del CRM y de la banda.","tech":["Presentación","Proyecto","Navegación"],"category":"Negocio y gestión","status":"Frontend disponible"},{"href":"/beca-laud-crm/","icon":"📋","name":"Beca Laud CRM","badge":"BECA LAUD CRM","accent":"#10b981","desc":"Espacio de gestión CRM del proyecto Beca Laud.","tech":["Gestión","CRM","Acceso autorizado"],"category":"Negocio y gestión","status":"Acceso protegido"},{"href":"/buscador-de-perfumes-ean/","icon":"🔎","name":"Buscador de Perfumes EAN","badge":"EAN","accent":"#10b981","desc":"Buscador de perfumes por códigos EAN.","tech":["Búsqueda EAN","Consulta","Identificación"],"category":"Negocio y gestión","status":"Frontend disponible"},{"href":"/gas-station/","icon":"⛽","name":"Gas Station","badge":"OPS PWA","accent":"#f97316","desc":"Interfaz operativa de gestión para estación de servicio.","tech":["PWA","FastAPI","SQLite","Service Worker"],"category":"Negocio y gestión","status":"Frontend disponible"},{"href":"/industrialpro/","icon":"⚙️","name":"IndustrialPro","badge":"INDUSTRY","accent":"#3b82f6","desc":"Gestión industrial, procesos productivos y mantenimiento.","tech":["FastAPI","React","Tailwind","SQLite"],"category":"Negocio y gestión","status":"Frontend disponible"},{"href":"/logisearch/","icon":"🔍","name":"LogiSearch","badge":"LOGISTICS AI","accent":"#00E5FF","desc":"Buscador logístico inteligente, rutas y herramientas de cotización.","tech":["React 19","TypeScript","Supabase","Tavily"],"category":"Negocio y gestión","status":"Frontend disponible"},{"href":"/logitrack-almacen/","icon":"📦","name":"LogiTrack Almacén","badge":"LOGISTICS","accent":"#0ea5e9","desc":"Caso de estudio de gestión de almacén y operaciones.","tech":["Trello","Kanban","Operaciones","Supply Chain"],"category":"Negocio y gestión","status":"Caso de estudio"},{"href":"/mapfre/","icon":"🛡️","name":"MAPFRE · Peritación","badge":"INSURANCE","accent":"#e60028","desc":"Demostración de OCR y peritación de siniestros; acceso pendiente de revisión de datos.","tech":["OCR","Peritación","Gestión documental"],"category":"Negocio y gestión","status":"Acceso protegido"},{"href":"/nikolina-gestion/","icon":"🍽️","name":"Nikolina Gestión","badge":"GESTIÓN","accent":"#10b981","desc":"Panel de gestión de restauración con acceso protegido.","tech":["Gestión","Paneles","Acceso autorizado"],"category":"Negocio y gestión","status":"Acceso protegido"},{"href":"/perfume-trading/","icon":"💼","name":"Perfume Trading","badge":"TRADING B2B","accent":"#f43f5e","desc":"Interfaz ERP de trading B2B de perfumería.","tech":["ERP","Prisma","Next.js","B2B Trading"],"category":"Negocio y gestión","status":"Frontend disponible"},{"href":"/web-restaurante-atenea/","icon":"🏛️","name":"Restaurante Atenea","badge":"GASTRONOMY","accent":"#c4b5fd","desc":"Web y presentación del restaurante Atenea.","tech":["HTML5","CSS3","JavaScript","Reservas"],"category":"Negocio y gestión","status":"Frontend disponible"},{"href":"/combipro/","icon":"⚽","name":"CombiPro","badge":"SPORTS DATA","accent":"#f97316","desc":"Análisis de combinaciones y agenda deportiva; herramienta informativa.","tech":["React 19","MUI 7","Framer Motion","API-Football"],"category":"Investigación y datos","status":"Frontend disponible"},{"href":"/elitescout/","icon":"✈️","name":"EliteScout","badge":"TRAVEL AI","accent":"#D4AF37","desc":"Buscador semántico de viajes y productos.","tech":["Next.js 16","Tavily API","Groq Llama","Gemini API"],"category":"Investigación y datos","status":"Frontend disponible"},{"href":"/conspiracy-projects/","icon":"🔭","name":"Global Conspiracy Projects","badge":"RESEARCH","accent":"#38bdf8","desc":"Hub de investigación audiovisual y documentación temática.","tech":["Investigación","Documentación","Audiovisual"],"category":"Investigación y datos","status":"Frontend disponible"},{"href":"/probabilix/","icon":"📊","name":"ProbabiliX","badge":"HISTÓRICO","accent":"#94a3b8","desc":"Laboratorio de auditoría estadística y análisis histórico; proyecto cerrado.","tech":["Proyecto histórico","Documentación"],"category":"Histórico","status":"Histórico · cerrado"}];
 
 /* ═══ RENDER CARDS ═══ */
 const grid=document.getElementById('app-grid');
-APPS.forEach((a,i)=>{
-grid.innerHTML+=`
+const categories=['IA y agentes','Soporte IT y desarrollo','Arte, música y diseño','Mística y bienestar','Formación y productividad','Negocio y gestión','Investigación y datos','Infraestructura y servicios','Portfolio y catálogos','Histórico'];
+const categoryNav=document.getElementById('category-nav');
+const groupId=i=>'categoria-'+(i+1);
+categories.forEach((category,index)=>{
+ const list=APPS.filter(a=>a.category===category);
+ categoryNav.insertAdjacentHTML('beforeend',`<a href="#${groupId(index)}">${category} · ${list.length}</a>`);
+ const group=document.createElement('section');
+ group.className='catalog-group';group.id=groupId(index);
+ group.innerHTML=`<h3 class="catalog-heading">${category}<span>${list.length}</span></h3><div class="app-grid"></div>`;
+ grid.appendChild(group);
+ const groupGrid=group.querySelector('.app-grid');
+ list.forEach((a,i)=>{
+ groupGrid.innerHTML+=`
 <a href="${a.href}" class="app-card" style="--card-accent:${a.accent}" data-delay="${i*60}" data-umami-event="Launch App" data-umami-event-app="${a.name}">
   <div class="card-inner">
     <div class="card-header">
@@ -340,11 +328,12 @@ grid.innerHTML+=`
     <p class="card-desc">${a.desc}</p>
     <div class="card-tech">${a.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
     <div class="card-footer">
-      <div class="card-status"><span class="status-dot"></span> Online</div>
+      <div class="card-status"><span class="status-dot" style="background:#8491a8;animation:none"></span> ${a.status}</div>
       <span class="card-arrow">→</span>
     </div>
   </div>
 </a>`;
+ });
 });
 
 /* ═══ CARD GLOW FOLLOW ═══ */
@@ -647,7 +636,7 @@ let selectedCmdIndex = 0;
 
 function renderCmdResults(query) {
     const q = query.toLowerCase();
-    const filtered = APPS.filter(a => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.badge.toLowerCase().includes(q) || a.tech.some(t => t.toLowerCase().includes(q)));
+    const filtered = APPS.filter(a => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.badge.toLowerCase().includes(q) || a.category.toLowerCase().includes(q) || a.tech.some(t => t.toLowerCase().includes(q)));
     
     if(filtered.length === 0) {
         cmdResults.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--text-muted)">No hay coincidencias.</div>`;
@@ -828,45 +817,7 @@ document.querySelectorAll('.app-card').forEach(card => {
 });
 
 // ══════════════════════════════════════════════════════
-// LIVE STATUS BADGES (fetches /__health)
-// ══════════════════════════════════════════════════════
-(function() {
-  const HREF_TO_BACKEND = {
-    '/livekit-nikolina/': 'nikolina-api-hub',
-    '/elitescout/': 'elitescout-server',
-    '/traductor-pro/': 'traductor-pro',
-    '/msbross/': 'msbross-backend',
-    '/iaputa-os/': 'iaputa-backend',
-    '/cuentos-magicos/': 'cuentos-magicos',
-    '/web-restaurante-atenea/': 'web-restaurante-atenea',
-    '/jartosdto/': 'jartosdto-backend',
-    '/gas-station/': 'gas-station',
-    '/perfume-trading/': 'perfume-trading',
-    '/mapfre/': 'mapfre-infocol',
-    '/txafitnesspro/': 'txa-fitness-pro',
-  };
-
-  fetch('/__health').then(r => r.json()).then(data => {
-    document.querySelectorAll('.app-card').forEach(card => {
-      const href = card.getAttribute('href');
-      const backend = HREF_TO_BACKEND[href];
-      const dot = card.querySelector('.status-dot');
-      const statusEl = card.querySelector('.card-status');
-      if (!dot || !statusEl) return;
-
-      if (!backend) {
-        // Static app — always online
-        dot.style.background = 'var(--accent-3)';
-        return;
-      }
-
-      const isUp = data.backends && data.backends[backend] === 'up';
-      dot.style.background = isUp ? 'var(--accent-3)' : '#ef4444';
-      dot.style.animation = isUp ? 'pulse 2s infinite' : 'none';
-      statusEl.lastChild.textContent = isUp ? ' Online' : ' Offline';
-    });
-  }).catch(() => { /* Silent fail — dots stay default green */ });
-})();
+// El estado de cada servicio se consulta dentro de su aplicación.
 
 // ══════════════════════════════════════════════════════
 // COMMAND PALETTE (Cmd+K / Ctrl+K)
@@ -969,7 +920,7 @@ document.querySelectorAll('.app-card').forEach(card => {
     if (!t) return APPS;
     return APPS.filter(a =>
       a.name.toLowerCase().includes(t) ||
-      a.badge.toLowerCase().includes(t) ||
+      a.badge.toLowerCase().includes(t) || a.category.toLowerCase().includes(t) ||
       a.desc.toLowerCase().includes(t) ||
       a.tech.some(te => te.toLowerCase().includes(t))
     );
@@ -1002,12 +953,12 @@ document.querySelectorAll('.app-card').forEach(card => {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').then(registration => {
-          console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          console.log('ServiceWorker registration successful with scope: ', registration?.scope || "no registrado");
         }, err => {
           console.log('ServiceWorker registration failed: ', err);
         });
       });
     }
   </script>
-</body>
+        </body>
 </html>

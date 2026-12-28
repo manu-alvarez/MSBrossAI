@@ -1,0 +1,1766 @@
+{
+  "version": "2026.12.28",
+  "families": 63,
+  "cards": 60,
+  "projects_services": 59,
+  "navigation_structures": 3,
+  "items": [
+    {
+      "id": 1,
+      "name": "Agent Forge",
+      "card": {
+        "href": "/agent-forge/",
+        "icon": "🧩",
+        "name": "Agent Forge",
+        "badge": "AGENT DESIGN",
+        "accent": "#a855f7",
+        "desc": "Constructor de agentes de IA y definición de sus instrucciones.",
+        "tech": [
+          "Generación de agentes",
+          "Diseño de instrucciones",
+          "Configuración de perfiles"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/agent-forge/",
+      "alternative": null,
+      "features": [
+        "Generación de agentes",
+        "Diseño de instrucciones",
+        "Configuración de perfiles"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 2,
+      "name": "AI Agent Builder PRO",
+      "card": {
+        "href": "/ai-agent-builder-pro/",
+        "icon": "🤖",
+        "name": "AI Agent Builder PRO",
+        "badge": "AGENT BUILDER",
+        "accent": "#a855f7",
+        "desc": "Herramienta para diseñar agentes de inteligencia artificial.",
+        "tech": [
+          "Configuración de agentes",
+          "Diseño de instrucciones",
+          "Flujo de creación"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/agent-builder-pro/",
+      "alternative": null,
+      "features": [
+        "Configuración de agentes",
+        "Diseño de instrucciones",
+        "Flujo de creación"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 3,
+      "name": "App Generator",
+      "card": {
+        "href": "/app-generator/",
+        "icon": "⚡",
+        "name": "App Generator",
+        "badge": "DEV AI",
+        "accent": "#f472b6",
+        "desc": "Generador de aplicaciones web con editor y vista previa.",
+        "tech": [
+          "React 19",
+          "Vite",
+          "Gemini API",
+          "Iframe"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/app-generator/",
+      "alternative": "https://msbross.me/app/app-generator/",
+      "features": [
+        "Constructor web",
+        "Vista previa",
+        "IA configurable"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 4,
+      "name": "IA personal MSB",
+      "card": {
+        "href": "/ia-personal/",
+        "icon": "🔑",
+        "name": "IA personal MSB",
+        "badge": "ACCESO PERSONAL",
+        "accent": "#64748b",
+        "desc": "Activación y vinculación de dispositivos para el asistente personal.",
+        "tech": [
+          "Vincular dispositivo",
+          "Sesión autenticada",
+          "Separación de la IA pública"
+        ],
+        "category": "Infraestructura y servicios",
+        "status": "Acceso protegido"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/personal-ai/",
+      "alternative": null,
+      "features": [
+        "Vincular dispositivo",
+        "Sesión autenticada",
+        "Separación de la IA pública"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 5,
+      "name": "IAProd OS",
+      "card": {
+        "href": "/iaprod-os/",
+        "icon": "🧠",
+        "name": "IAProd OS",
+        "badge": "IA OS",
+        "accent": "#a855f7",
+        "desc": "Entorno IAProd OS. Plataforma diferenciada del antiguo IAPuta OS.",
+        "tech": [
+          "Interfaz de IA",
+          "Componentes del sistema",
+          "Integración pendiente de verificar"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/iaprod-os/",
+      "alternative": null,
+      "features": [
+        "Interfaz de IA",
+        "Componentes del sistema",
+        "Integración pendiente de verificar"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 6,
+      "name": "IAPuta OS",
+      "card": {
+        "href": "/iaputa-os/",
+        "icon": "🤖",
+        "name": "IAPuta OS",
+        "badge": "HISTÓRICO",
+        "accent": "#8b5cf6",
+        "desc": "Proyecto histórico de asistente IA soberano. No está en servicio.",
+        "tech": [
+          "Proyecto histórico",
+          "Documentación"
+        ],
+        "category": "Histórico",
+        "status": "Histórico · cerrado"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Asistente IA",
+        "Interfaz 3D",
+        "Histórico del desarrollo"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 7,
+      "name": "JartosDTo",
+      "card": {
+        "href": "/jartosdto/",
+        "icon": "🧠",
+        "name": "JartosDTo",
+        "badge": "HISTÓRICO",
+        "accent": "#8b5cf6",
+        "desc": "Plataforma anterior de chat IA y RAG. Proyecto cerrado.",
+        "tech": [
+          "Proyecto histórico",
+          "Documentación"
+        ],
+        "category": "Histórico",
+        "status": "Histórico · cerrado"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Chat IA",
+        "RAG",
+        "Histórico del desarrollo"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 8,
+      "name": "LiteLLM",
+      "card": {
+        "href": "/litellm/",
+        "icon": "🔀",
+        "name": "LiteLLM",
+        "badge": "INFRAESTRUCTURA",
+        "accent": "#64748b",
+        "desc": "Servicio de enrutamiento de modelos de inteligencia artificial de uso interno.",
+        "tech": [
+          "Router de modelos",
+          "APIs compatibles",
+          "Acceso autenticado"
+        ],
+        "category": "Infraestructura y servicios",
+        "status": "Acceso protegido"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Router de modelos",
+        "APIs compatibles",
+        "Acceso autenticado"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 9,
+      "name": "MSB Free Gateway",
+      "card": {
+        "href": "/msb-free-gateway/",
+        "icon": "🛰️",
+        "name": "MSB Free Gateway",
+        "badge": "INFRAESTRUCTURA",
+        "accent": "#64748b",
+        "desc": "Gateway de IA que selecciona opciones gratuitas y modelos locales.",
+        "tech": [
+          "Catálogo de modelos",
+          "Fallback",
+          "Acceso autenticado"
+        ],
+        "category": "Infraestructura y servicios",
+        "status": "Acceso protegido"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Catálogo de modelos",
+        "Fallback",
+        "Acceso autenticado"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 10,
+      "name": "MSBross Chat UI",
+      "card": {
+        "href": "/msbross/",
+        "icon": "💬",
+        "name": "MSBross Chat UI",
+        "badge": "ASSISTANT",
+        "accent": "#a855f7",
+        "desc": "Interfaz conversacional del ecosistema MSBross.",
+        "tech": [
+          "Python",
+          "Flask",
+          "Gemini API",
+          "SQLite"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/app/msbross/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/msbross/",
+      "features": [
+        "Chat",
+        "Contexto",
+        "Integración de modelos"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 11,
+      "name": "Multi-Agent Orchestrator",
+      "card": {
+        "href": "/multi-agent-orchestrator/",
+        "icon": "🕸️",
+        "name": "Multi-Agent Orchestrator",
+        "badge": "MULTIAGENT",
+        "accent": "#a855f7",
+        "desc": "Interfaz de orquestación de agentes y tareas.",
+        "tech": [
+          "Agentes",
+          "Orquestación",
+          "Flujos de trabajo"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/multi-agent-orch/",
+      "alternative": null,
+      "features": [
+        "Agentes",
+        "Orquestación",
+        "Flujos de trabajo"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 12,
+      "name": "Nikolina",
+      "card": {
+        "href": "/livekit-nikolina/",
+        "icon": "🎙️",
+        "name": "Nikolina",
+        "badge": "VOICE AI",
+        "accent": "#06b6d4",
+        "desc": "Asistente conversacional de voz con LiveKit.",
+        "tech": [
+          "LiveKit",
+          "Gemini 2.5",
+          "FastAPI",
+          "React 18"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/MSB/apps/livekit-nikolina/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/livekit-nikolina/",
+      "features": [
+        "Conversación",
+        "Audio en directo",
+        "Servicio de voz"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 13,
+      "name": "Omnidev OS / MPO",
+      "card": {
+        "href": "/omnidev-os-mpo/",
+        "icon": "🧬",
+        "name": "Omnidev OS / MPO",
+        "badge": "META-PROMPT",
+        "accent": "#a855f7",
+        "desc": "Entorno Omnidev OS y Meta-Prompt Orchestrator.",
+        "tech": [
+          "Diseño de prompts",
+          "Orquestación",
+          "Herramientas de desarrollo"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/omnidev-os/",
+      "alternative": null,
+      "features": [
+        "Diseño de prompts",
+        "Orquestación",
+        "Herramientas de desarrollo"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 14,
+      "name": "OpenBot",
+      "card": {
+        "href": "/openbot/",
+        "icon": "🤝",
+        "name": "OpenBot",
+        "badge": "AGENTES",
+        "accent": "#64748b",
+        "desc": "Plataforma externa de agentes con espacios autenticados independientes.",
+        "tech": [
+          "Agentes",
+          "Habilidades",
+          "Acceso con cuenta"
+        ],
+        "category": "Infraestructura y servicios",
+        "status": "Acceso protegido"
+      },
+      "target": "https://openbot.run/app",
+      "alternative": null,
+      "features": [
+        "Agentes",
+        "Habilidades",
+        "Acceso con cuenta"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 15,
+      "name": "OpenWebUI",
+      "card": {
+        "href": "/openwebui/",
+        "icon": "💬",
+        "name": "OpenWebUI",
+        "badge": "IA LOCAL",
+        "accent": "#64748b",
+        "desc": "Interfaz de chat y gestión de modelos de IA locales.",
+        "tech": [
+          "Conversación",
+          "Modelos locales",
+          "Acceso autenticado"
+        ],
+        "category": "Infraestructura y servicios",
+        "status": "Acceso protegido"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Conversación",
+        "Modelos locales",
+        "Acceso autenticado"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 16,
+      "name": "PromptCombo",
+      "card": {
+        "href": "/promptcombo/",
+        "icon": "🧪",
+        "name": "PromptCombo",
+        "badge": "PROMPTS",
+        "accent": "#a855f7",
+        "desc": "Generador y combinador de prompts y artefactos.",
+        "tech": [
+          "Combinaciones",
+          "Artefactos",
+          "Repositorio propio"
+        ],
+        "category": "IA y agentes",
+        "status": "Versión 2.4.1"
+      },
+      "target": "https://manuelalvarez.dev/PromptCombo/",
+      "alternative": null,
+      "features": [
+        "Combinaciones",
+        "Artefactos",
+        "Repositorio propio"
+      ],
+      "repo": "PromptCombo",
+      "version": "2.4.1",
+      "existing": false
+    },
+    {
+      "id": 17,
+      "name": "PromptForge Studio",
+      "card": {
+        "href": "/promptforge-studio/",
+        "icon": "✒️",
+        "name": "PromptForge Studio",
+        "badge": "PROMPT STUDIO",
+        "accent": "#a855f7",
+        "desc": "Estudio para elaborar y compilar prompts.",
+        "tech": [
+          "Composición",
+          "Estructuración",
+          "Flujo de generación"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/prompt-generator/",
+      "alternative": null,
+      "features": [
+        "Composición",
+        "Estructuración",
+        "Flujo de generación"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 18,
+      "name": "Sr. Smith",
+      "card": {
+        "href": "/agente-smith/",
+        "icon": "🕶️",
+        "name": "Sr. Smith",
+        "badge": "ENGINEERING",
+        "accent": "#a855f7",
+        "desc": "Plano de control y herramientas de ingeniería agéntica.",
+        "tech": [
+          "Ingeniería",
+          "Orquestación",
+          "Documentación"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/Agent-Sr-Smith/",
+      "alternative": null,
+      "features": [
+        "Ingeniería",
+        "Orquestación",
+        "Documentación"
+      ],
+      "repo": "Agent-Sr-Smith",
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 19,
+      "name": "TERINGO Neural Cockpit",
+      "card": {
+        "href": "/teringo-neural-cockpit/",
+        "icon": "✉️",
+        "name": "TERINGO Neural Cockpit",
+        "badge": "MAIL TOOLS",
+        "accent": "#a855f7",
+        "desc": "Cockpit de gestión de correo y herramientas de organización.",
+        "tech": [
+          "Gestión de correo",
+          "Organización",
+          "Conectores bajo autorización"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/teringo/",
+      "alternative": null,
+      "features": [
+        "Gestión de correo",
+        "Organización",
+        "Conectores bajo autorización"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 20,
+      "name": "Traductor PRO",
+      "card": {
+        "href": "/traductor-pro/",
+        "icon": "🌐",
+        "name": "Traductor PRO",
+        "badge": "HISTÓRICO",
+        "accent": "#10b981",
+        "desc": "Traductor neural multiproveedor, conservado como proyecto histórico.",
+        "tech": [
+          "Proyecto histórico",
+          "Documentación"
+        ],
+        "category": "Histórico",
+        "status": "Histórico · cerrado"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Traducción",
+        "OCR",
+        "Histórico del desarrollo"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 21,
+      "name": "UIEP",
+      "card": {
+        "href": "/uiep/",
+        "icon": "🌐",
+        "name": "UIEP",
+        "badge": "INTELLIGENCE",
+        "accent": "#a855f7",
+        "desc": "Universal Intelligence Engine Platform y catálogo de recursos de IA.",
+        "tech": [
+          "Recursos",
+          "Dive",
+          "Configuración de modelos"
+        ],
+        "category": "IA y agentes",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/uiep/",
+      "alternative": null,
+      "features": [
+        "Recursos",
+        "Dive",
+        "Configuración de modelos"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 22,
+      "name": "Intercompiler 3D",
+      "card": {
+        "href": "/intercompiler-3d/",
+        "icon": "🧊",
+        "name": "Intercompiler 3D",
+        "badge": "IDE 3D",
+        "accent": "#06b6d4",
+        "desc": "Interfaz espacial de desarrollo y visualización de dependencias.",
+        "tech": [
+          "Grafo de dependencias",
+          "Interfaz espacial",
+          "Exploración del código"
+        ],
+        "category": "Soporte IT y desarrollo",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/intercompiler/",
+      "alternative": null,
+      "features": [
+        "Grafo de dependencias",
+        "Interfaz espacial",
+        "Exploración del código"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 23,
+      "name": "IT English Coach",
+      "card": {
+        "href": "/it-english-coach/",
+        "icon": "🇬🇧",
+        "name": "IT English Coach",
+        "badge": "LANGUAGE AI",
+        "accent": "#00FFCC",
+        "desc": "Plataforma de inglés técnico orientada a profesionales IT.",
+        "tech": [
+          "PWA",
+          "Node.js",
+          "Multi-LLM",
+          "Web Speech"
+        ],
+        "category": "Soporte IT y desarrollo",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/app/it-english-coach/",
+      "alternative": null,
+      "features": [
+        "Reading",
+        "Listening",
+        "Temario técnico"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 24,
+      "name": "Moko Tools",
+      "card": {
+        "href": "/moko-tools/",
+        "icon": "🛠️",
+        "name": "Moko Tools",
+        "badge": "DEV TOOLS",
+        "accent": "#14b8a6",
+        "desc": "Directorio curado de herramientas y recursos de desarrollo.",
+        "tech": [
+          "React 19",
+          "Vite 7",
+          "Tailwind",
+          "167 Tools"
+        ],
+        "category": "Soporte IT y desarrollo",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/app/moko-tools/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/moko-tools/",
+      "features": [
+        "Directorio",
+        "Categorías",
+        "Herramientas"
+      ],
+      "repo": "MOKO-TOOLS",
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 25,
+      "name": "Suite de Soporte",
+      "card": {
+        "href": "/suite-soporte/",
+        "icon": "🛡️",
+        "name": "Suite de Soporte",
+        "badge": "IT SUPPORT",
+        "accent": "#06b6d4",
+        "desc": "Suite de soporte y resolución de incidencias informáticas.",
+        "tech": [
+          "Línea Cero",
+          "Radar L2",
+          "Procedimientos y resolución IA"
+        ],
+        "category": "Soporte IT y desarrollo",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/apps/suite-soporte/",
+      "alternative": null,
+      "features": [
+        "Línea Cero",
+        "Radar L2",
+        "Procedimientos y resolución IA"
+      ],
+      "repo": "suite-soporte",
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 26,
+      "name": "Manuel Álvarez · CV",
+      "card": {
+        "href": "/manuel-alvarez-cv/",
+        "icon": "👨‍💻",
+        "name": "Manuel Álvarez · CV",
+        "badge": "CV",
+        "accent": "#3b82f6",
+        "desc": "Perfil profesional de Manuel Álvarez Diánez, soporte IT, sistemas y desarrollo.",
+        "tech": [
+          "SMR",
+          "Soporte IT",
+          "Redes",
+          "SAP"
+        ],
+        "category": "Portfolio y catálogos",
+        "status": "CV vigente"
+      },
+      "target": "https://manuelalvarez.dev/CV-Manuel_Alvarez_Dianez.pdf",
+      "alternative": null,
+      "features": [
+        "Currículum",
+        "Experiencia",
+        "Portfolio profesional"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 30,
+      "name": "Calendario Maya · Mano Eléctrica Azul",
+      "card": {
+        "href": "/mano-electrica-azul/",
+        "icon": "📱",
+        "name": "Calendario Maya · Mano Eléctrica Azul",
+        "badge": "MOBILE APP",
+        "accent": "#10b981",
+        "desc": "Calendario Maya Mano Eléctrica Azul, aplicación Android.",
+        "tech": [
+          "React Native",
+          "Expo Go",
+          "Android",
+          "Google Play"
+        ],
+        "category": "Mística y bienestar",
+        "status": "App móvil"
+      },
+      "target": "https://play.google.com/store/apps/details?id=com.manoelectricaazul.app",
+      "alternative": null,
+      "features": [
+        "Sincronario",
+        "Kin",
+        "Exploración del Tzolkin"
+      ],
+      "repo": "CalendarioMaya-ManoElectricaAzul",
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 31,
+      "name": "Dream_OS",
+      "card": {
+        "href": "/dream-os/",
+        "icon": "🌙",
+        "name": "Dream_OS",
+        "badge": "ONIRIC",
+        "accent": "#c084fc",
+        "desc": "Interpretación simbólica y reflexión sobre los sueños, diario y consulta asistida.",
+        "tech": [
+          "Al Despertar",
+          "Entrelíneas",
+          "Noctario"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Versión 4.0.5"
+      },
+      "target": "https://manuelalvarez.dev/Dream_OS/",
+      "alternative": null,
+      "features": [
+        "Al Despertar",
+        "Entrelíneas",
+        "Noctario"
+      ],
+      "repo": "Dream_OS",
+      "version": "4.0.5",
+      "existing": false
+    },
+    {
+      "id": 32,
+      "name": "La Frecuencia 107",
+      "card": {
+        "href": "/frecuencia-107/",
+        "icon": "🌀",
+        "name": "La Frecuencia 107",
+        "badge": "ATLAS PERSONAL",
+        "accent": "#c084fc",
+        "desc": "Espacio de sincronario, energía diaria, reflexión y biblioteca personal.",
+        "tech": [
+          "Hoy y ciclos",
+          "Brújula y refugio",
+          "Bóveda autenticada"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Acceso protegido"
+      },
+      "target": "https://manuelalvarez.dev/Frecuencia-107/",
+      "alternative": null,
+      "features": [
+        "Hoy y ciclos",
+        "Brújula y refugio",
+        "Bóveda autenticada"
+      ],
+      "repo": "Frecuencia-107",
+      "version": "1.4.2",
+      "existing": false
+    },
+    {
+      "id": 33,
+      "name": "Oráculo del No Tiempo",
+      "card": {
+        "href": "/oraculo-del-no-tiempo/",
+        "icon": "🃏",
+        "name": "Oráculo del No Tiempo",
+        "badge": "ORÁCULO",
+        "accent": "#c084fc",
+        "desc": "Experiencia sensorial del Oráculo del No Tiempo, con sellos y tonos.",
+        "tech": [
+          "33 cartas",
+          "Lectura simbólica",
+          "Experiencia sensorial"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Acceso protegido"
+      },
+      "target": "https://manuelalvarez.dev/oraculo/",
+      "alternative": null,
+      "features": [
+        "33 cartas",
+        "Lectura simbólica",
+        "Experiencia sensorial"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 34,
+      "name": "Tarot Maya",
+      "card": {
+        "href": "/tarot-maya/",
+        "icon": "🌞",
+        "name": "Tarot Maya",
+        "badge": "TAROT MAYA",
+        "accent": "#c084fc",
+        "desc": "Exploración del Tzolkin, oráculo y tiradas.",
+        "tech": [
+          "Tzolkin",
+          "Oráculo",
+          "Tiradas"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/Tarot-Maya/",
+      "alternative": null,
+      "features": [
+        "Tzolkin",
+        "Oráculo",
+        "Tiradas"
+      ],
+      "repo": "Tarot-Maya",
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 35,
+      "name": "Tarot Rider-Waite-Smith",
+      "card": {
+        "href": "/tarot-rws/",
+        "icon": "🃏",
+        "name": "Tarot Rider-Waite-Smith",
+        "badge": "TAROT RWS",
+        "accent": "#c084fc",
+        "desc": "Manual y práctica de las 78 cartas Rider-Waite-Smith.",
+        "tech": [
+          "Arcanos",
+          "Manual",
+          "Práctica"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/tarot-rws/",
+      "alternative": null,
+      "features": [
+        "Arcanos",
+        "Manual",
+        "Práctica"
+      ],
+      "repo": "tarot-rws",
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 36,
+      "name": "Tu Energía Maya",
+      "card": {
+        "href": "/tu-energia-maya/",
+        "icon": "🌀",
+        "name": "Tu Energía Maya",
+        "badge": "MAYA",
+        "accent": "#f59e0b",
+        "desc": "Kin diario, sincronario y energía maya.",
+        "tech": [
+          "Web App",
+          "JavaScript",
+          "Tzolkin",
+          "Cosmología"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/TuEnergiaMaya/",
+      "alternative": "https://msbross.me/app/tu-energia-maya/",
+      "features": [
+        "Kin diario",
+        "Sincronario",
+        "Energía maya"
+      ],
+      "repo": "TuEnergiaMaya",
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 37,
+      "name": "TxaFitnessPro",
+      "card": {
+        "href": "/txafitnesspro/",
+        "icon": "🏋️",
+        "name": "TxaFitnessPro",
+        "badge": "FITNESS AI",
+        "accent": "#a855f7",
+        "desc": "Plataforma de entrenamiento y nutrición.",
+        "tech": [
+          "Next.js 15",
+          "React 19",
+          "Tailwind",
+          "PostgreSQL"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Frontend disponible"
+      },
+      "target": "https://api.msbross.me/app/txafitnesspro/",
+      "alternative": null,
+      "features": [
+        "Entrenamiento",
+        "Nutrición",
+        "Gestión personal"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 38,
+      "name": "Beca Laud Band",
+      "card": {
+        "href": "/beca-laud-band/",
+        "icon": "🎸",
+        "name": "Beca Laud Band",
+        "badge": "MÚSICA",
+        "accent": "#f472b6",
+        "desc": "Presentación de música en directo para eventos.",
+        "tech": [
+          "Música en directo",
+          "Presentación",
+          "Eventos"
+        ],
+        "category": "Arte, música y diseño",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/beca-laud-band/",
+      "alternative": null,
+      "features": [
+        "Música en directo",
+        "Presentación",
+        "Eventos"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 39,
+      "name": "Cuentos Mágicos",
+      "card": {
+        "href": "/cuentos-magicos/",
+        "icon": "🦄",
+        "name": "Cuentos Mágicos",
+        "badge": "CREATIVE AI",
+        "accent": "#fbbf24",
+        "desc": "Narrador interactivo de cuentos personalizados con API propia.",
+        "tech": [
+          "Next.js",
+          "BYOK",
+          "PWA",
+          "Web Speech API"
+        ],
+        "category": "Arte, música y diseño",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/MSB/apps/cuentos-magicos/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/cuentos-magicos/",
+      "features": [
+        "Relatos",
+        "Imágenes",
+        "Audio"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 40,
+      "name": "Invitaciones digitales",
+      "card": {
+        "href": "/invitaciones-digitales/",
+        "icon": "🎂",
+        "name": "Invitaciones digitales",
+        "badge": "DISEÑO FAMILIAR",
+        "accent": "#f472b6",
+        "desc": "Proyectos de invitación digital y experiencias audiovisuales familiares.",
+        "tech": [
+          "Diseño",
+          "Invitaciones",
+          "Acceso personal"
+        ],
+        "category": "Arte, música y diseño",
+        "status": "Acceso protegido"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Diseño",
+        "Invitaciones",
+        "Acceso personal"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 41,
+      "name": "Edelweiss · estimulación visual",
+      "card": {
+        "href": "/edelweiss/",
+        "icon": "👶",
+        "name": "Edelweiss · estimulación visual",
+        "badge": "VISION PLAY",
+        "accent": "#ec4899",
+        "desc": "Experiencia de estimulación visual infantil.",
+        "tech": [
+          "React 18",
+          "Tailwind",
+          "Framer Motion",
+          "PWA"
+        ],
+        "category": "Arte, música y diseño",
+        "status": "Acceso protegido"
+      },
+      "target": "https://msbross.me/app/edelweiss/",
+      "alternative": null,
+      "features": [
+        "Modos visuales",
+        "Interacción",
+        "Control parental"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 42,
+      "name": "FoZ SoundPro",
+      "card": {
+        "href": "/foz-soundpro/",
+        "icon": "🎛️",
+        "name": "FoZ SoundPro",
+        "badge": "BEATMAKER",
+        "accent": "#f472b6",
+        "desc": "Estudio musical de beats, looper, mezcla y patrones asistidos por IA.",
+        "tech": [
+          "Beats",
+          "Looper",
+          "Mezcla e IA"
+        ],
+        "category": "Arte, música y diseño",
+        "status": "Versión 1.9.0"
+      },
+      "target": "https://manuelalvarez.dev/FoZ-SoundPro/",
+      "alternative": null,
+      "features": [
+        "Beats",
+        "Looper",
+        "Mezcla e IA"
+      ],
+      "repo": "FoZ-SoundPro",
+      "version": "1.9.0",
+      "existing": false
+    },
+    {
+      "id": 43,
+      "name": "Jartos de tu Pelo",
+      "card": {
+        "href": "/jartos-de-tu-pelo/",
+        "icon": "✂️",
+        "name": "Jartos de tu Pelo",
+        "badge": "WEB COMERCIAL",
+        "accent": "#f472b6",
+        "desc": "Web de barbería y DJ, proyecto independiente del antiguo JartosDTo.",
+        "tech": [
+          "Barbería",
+          "Identidad visual",
+          "Servicios"
+        ],
+        "category": "Arte, música y diseño",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/jartos-de-tu-pelo/",
+      "alternative": null,
+      "features": [
+        "Barbería",
+        "Identidad visual",
+        "Servicios"
+      ],
+      "repo": "jartos-de-tu-pelo",
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 44,
+      "name": "Mequi3D",
+      "card": {
+        "href": "/mequi3d/",
+        "icon": "🏘️",
+        "name": "Mequi3D",
+        "badge": "3D VISUAL",
+        "accent": "#f472b6",
+        "desc": "Visor 3D del Poble Vell de Mequinenza.",
+        "tech": [
+          "Visor 3D",
+          "Patrimonio",
+          "Exploración"
+        ],
+        "category": "Arte, música y diseño",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/Mequi3D/",
+      "alternative": null,
+      "features": [
+        "Visor 3D",
+        "Patrimonio",
+        "Exploración"
+      ],
+      "repo": "Mequi3D",
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 45,
+      "name": "Cuadrante de horarios",
+      "card": {
+        "href": "/cuadrante-de-horarios/",
+        "icon": "📅",
+        "name": "Cuadrante de horarios",
+        "badge": "HORARIOS",
+        "accent": "#f59e0b",
+        "desc": "Herramienta de planificación de cuadrantes de trabajo.",
+        "tech": [
+          "Turnos",
+          "Planificación",
+          "Organización"
+        ],
+        "category": "Formación y productividad",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/cuadrante-horarios/",
+      "alternative": null,
+      "features": [
+        "Turnos",
+        "Planificación",
+        "Organización"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 46,
+      "name": "Expositator RTE",
+      "card": {
+        "href": "/expositator-rte/",
+        "icon": "🗣️",
+        "name": "Expositator RTE",
+        "badge": "EVALUATOR",
+        "accent": "#10b981",
+        "desc": "Interfaz para preparar y evaluar exposiciones orales.",
+        "tech": [
+          "PWA",
+          "Speech API",
+          "Vision API",
+          "JavaScript"
+        ],
+        "category": "Formación y productividad",
+        "status": "Frontend disponible"
+      },
+      "target": "https://api.msbross.me/app/expositator-rte/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/expositator-rte/",
+      "features": [
+        "Exposición oral",
+        "Evaluación",
+        "Interacción"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 47,
+      "name": "Learning Lab · Manu",
+      "card": {
+        "href": "/learning-lab/",
+        "icon": "📚",
+        "name": "Learning Lab · Manu",
+        "badge": "FORMACIÓN",
+        "accent": "#f59e0b",
+        "desc": "Planificador personal de formación, IA, datos y programación.",
+        "tech": [
+          "Itinerarios",
+          "Cursos",
+          "Seguimiento"
+        ],
+        "category": "Formación y productividad",
+        "status": "Acceso protegido"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Itinerarios",
+        "Cursos",
+        "Seguimiento"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 48,
+      "name": "TaskFlow Pro",
+      "card": {
+        "href": "/taskflow/",
+        "icon": "✅",
+        "name": "TaskFlow Pro",
+        "badge": "PRODUCTIVITY",
+        "accent": "#f59e0b",
+        "desc": "Herramienta de gestión y organización de tareas.",
+        "tech": [
+          "React 18",
+          "MUI 5",
+          "Zustand",
+          "PWA"
+        ],
+        "category": "Formación y productividad",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/app/taskflow/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/taskflow/",
+      "features": [
+        "Tareas",
+        "Categorías",
+        "Organización"
+      ],
+      "repo": "TaskFlowPro",
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 49,
+      "name": "Beca Laud",
+      "card": {
+        "href": "/beca-laud/",
+        "icon": "🎼",
+        "name": "Beca Laud",
+        "badge": "BECA LAUD",
+        "accent": "#10b981",
+        "desc": "Experiencia web del proyecto Beca Laud, diferenciada del CRM y de la banda.",
+        "tech": [
+          "Presentación",
+          "Proyecto",
+          "Navegación"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/beca-laud/",
+      "alternative": null,
+      "features": [
+        "Presentación",
+        "Proyecto",
+        "Navegación"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 50,
+      "name": "Beca Laud CRM",
+      "card": {
+        "href": "/beca-laud-crm/",
+        "icon": "📋",
+        "name": "Beca Laud CRM",
+        "badge": "BECA LAUD CRM",
+        "accent": "#10b981",
+        "desc": "Espacio de gestión CRM del proyecto Beca Laud.",
+        "tech": [
+          "Gestión",
+          "CRM",
+          "Acceso autorizado"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Acceso protegido"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Gestión",
+        "CRM",
+        "Acceso autorizado"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 51,
+      "name": "Buscador de Perfumes EAN",
+      "card": {
+        "href": "/buscador-de-perfumes-ean/",
+        "icon": "🔎",
+        "name": "Buscador de Perfumes EAN",
+        "badge": "EAN",
+        "accent": "#10b981",
+        "desc": "Buscador de perfumes por códigos EAN.",
+        "tech": [
+          "Búsqueda EAN",
+          "Consulta",
+          "Identificación"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/MSB/apps/perfume-ean/",
+      "alternative": null,
+      "features": [
+        "Búsqueda EAN",
+        "Consulta",
+        "Identificación"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 52,
+      "name": "Gas Station",
+      "card": {
+        "href": "/gas-station/",
+        "icon": "⛽",
+        "name": "Gas Station",
+        "badge": "OPS PWA",
+        "accent": "#f97316",
+        "desc": "Interfaz operativa de gestión para estación de servicio.",
+        "tech": [
+          "PWA",
+          "FastAPI",
+          "SQLite",
+          "Service Worker"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Frontend disponible"
+      },
+      "target": "https://api.msbross.me/app/gas-station/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/gas-station/",
+      "features": [
+        "Operaciones",
+        "Gestión",
+        "PWA"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 53,
+      "name": "IndustrialPro",
+      "card": {
+        "href": "/industrialpro/",
+        "icon": "⚙️",
+        "name": "IndustrialPro",
+        "badge": "INDUSTRY",
+        "accent": "#3b82f6",
+        "desc": "Gestión industrial, procesos productivos y mantenimiento.",
+        "tech": [
+          "FastAPI",
+          "React",
+          "Tailwind",
+          "SQLite"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Frontend disponible"
+      },
+      "target": "https://api.msbross.me/app/industrialpro/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/industrialpro/",
+      "features": [
+        "Procesos",
+        "Mantenimiento",
+        "Gestión"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 54,
+      "name": "LogiSearch",
+      "card": {
+        "href": "/logisearch/",
+        "icon": "🔍",
+        "name": "LogiSearch",
+        "badge": "LOGISTICS AI",
+        "accent": "#00E5FF",
+        "desc": "Buscador logístico inteligente, rutas y herramientas de cotización.",
+        "tech": [
+          "React 19",
+          "TypeScript",
+          "Supabase",
+          "Tavily"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/apps/logisearch/",
+      "alternative": "https://msbross.me/apps/logisearch/",
+      "features": [
+        "Rutas",
+        "Calculadora CBM",
+        "Cotización"
+      ],
+      "repo": "LogiSearch",
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 55,
+      "name": "LogiTrack Almacén",
+      "card": {
+        "href": "/logitrack-almacen/",
+        "icon": "📦",
+        "name": "LogiTrack Almacén",
+        "badge": "LOGISTICS",
+        "accent": "#0ea5e9",
+        "desc": "Caso de estudio de gestión de almacén y operaciones.",
+        "tech": [
+          "Trello",
+          "Kanban",
+          "Operaciones",
+          "Supply Chain"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Caso de estudio"
+      },
+      "target": "https://trello.com/b/IRVpzuUt/logitrack-operaciones-de-almacen",
+      "alternative": null,
+      "features": [
+        "Almacén",
+        "Kanban",
+        "Operaciones"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 56,
+      "name": "MAPFRE · Peritación",
+      "card": {
+        "href": "/mapfre/",
+        "icon": "🛡️",
+        "name": "MAPFRE · Peritación",
+        "badge": "INSURANCE",
+        "accent": "#e60028",
+        "desc": "Demostración de OCR y peritación de siniestros; acceso pendiente de revisión de datos.",
+        "tech": [
+          "OCR",
+          "Peritación",
+          "Gestión documental"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Acceso protegido"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "OCR",
+        "Peritación",
+        "Gestión documental"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 57,
+      "name": "Nikolina Gestión",
+      "card": {
+        "href": "/nikolina-gestion/",
+        "icon": "🍽️",
+        "name": "Nikolina Gestión",
+        "badge": "GESTIÓN",
+        "accent": "#10b981",
+        "desc": "Panel de gestión de restauración con acceso protegido.",
+        "tech": [
+          "Gestión",
+          "Paneles",
+          "Acceso autorizado"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Acceso protegido"
+      },
+      "target": "https://nikolina-gestion.msbross.me/",
+      "alternative": null,
+      "features": [
+        "Gestión",
+        "Paneles",
+        "Acceso autorizado"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 58,
+      "name": "Perfume Trading",
+      "card": {
+        "href": "/perfume-trading/",
+        "icon": "💼",
+        "name": "Perfume Trading",
+        "badge": "TRADING B2B",
+        "accent": "#f43f5e",
+        "desc": "Interfaz ERP de trading B2B de perfumería.",
+        "tech": [
+          "ERP",
+          "Prisma",
+          "Next.js",
+          "B2B Trading"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Frontend disponible"
+      },
+      "target": "https://api.msbross.me/app/perfume-trading/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/perfume-trading/",
+      "features": [
+        "ERP",
+        "Catálogo",
+        "Gestión B2B"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 59,
+      "name": "Restaurante Atenea",
+      "card": {
+        "href": "/web-restaurante-atenea/",
+        "icon": "🏛️",
+        "name": "Restaurante Atenea",
+        "badge": "GASTRONOMY",
+        "accent": "#c4b5fd",
+        "desc": "Web y presentación del restaurante Atenea.",
+        "tech": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Reservas"
+        ],
+        "category": "Negocio y gestión",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/app/web-restaurante-atenea/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/web-restaurante-atenea/",
+      "features": [
+        "Presentación",
+        "Menú",
+        "Reservas"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 60,
+      "name": "CombiPro",
+      "card": {
+        "href": "/combipro/",
+        "icon": "⚽",
+        "name": "CombiPro",
+        "badge": "SPORTS DATA",
+        "accent": "#f97316",
+        "desc": "Análisis de combinaciones y agenda deportiva; herramienta informativa.",
+        "tech": [
+          "React 19",
+          "MUI 7",
+          "Framer Motion",
+          "API-Football"
+        ],
+        "category": "Investigación y datos",
+        "status": "Frontend disponible"
+      },
+      "target": "https://msbross.me/MSB/apps/combipro/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/combipro/",
+      "features": [
+        "Agenda",
+        "Análisis",
+        "Datos deportivos"
+      ],
+      "repo": "CombiPro",
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 61,
+      "name": "EliteScout",
+      "card": {
+        "href": "/elitescout/",
+        "icon": "✈️",
+        "name": "EliteScout",
+        "badge": "TRAVEL AI",
+        "accent": "#D4AF37",
+        "desc": "Buscador semántico de viajes y productos.",
+        "tech": [
+          "Next.js 16",
+          "Tavily API",
+          "Groq Llama",
+          "Gemini API"
+        ],
+        "category": "Investigación y datos",
+        "status": "Frontend disponible"
+      },
+      "target": "https://api.msbross.me/app/elitescout/",
+      "alternative": null,
+      "features": [
+        "Viajes",
+        "Búsqueda",
+        "Productos"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": true
+    },
+    {
+      "id": 62,
+      "name": "Global Conspiracy Projects",
+      "card": {
+        "href": "/conspiracy-projects/",
+        "icon": "🔭",
+        "name": "Global Conspiracy Projects",
+        "badge": "RESEARCH",
+        "accent": "#38bdf8",
+        "desc": "Hub de investigación audiovisual y documentación temática.",
+        "tech": [
+          "Investigación",
+          "Documentación",
+          "Audiovisual"
+        ],
+        "category": "Investigación y datos",
+        "status": "Frontend disponible"
+      },
+      "target": "https://manuelalvarez.dev/Conspiracy-Projects/",
+      "alternative": null,
+      "features": [
+        "Investigación",
+        "Documentación",
+        "Audiovisual"
+      ],
+      "repo": "Conspiracy-Projects",
+      "version": null,
+      "existing": false
+    },
+    {
+      "id": 63,
+      "name": "ProbabiliX",
+      "card": {
+        "href": "/probabilix/",
+        "icon": "📊",
+        "name": "ProbabiliX",
+        "badge": "HISTÓRICO",
+        "accent": "#94a3b8",
+        "desc": "Laboratorio de auditoría estadística y análisis histórico; proyecto cerrado.",
+        "tech": [
+          "Proyecto histórico",
+          "Documentación"
+        ],
+        "category": "Histórico",
+        "status": "Histórico · cerrado"
+      },
+      "target": null,
+      "alternative": null,
+      "features": [
+        "Análisis histórico",
+        "Estadística",
+        "Auditoría"
+      ],
+      "repo": null,
+      "version": null,
+      "existing": false
+    }
+  ]
+}
