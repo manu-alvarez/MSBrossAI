@@ -1,33 +1,33 @@
-import fs from "fs";
-import { Client } from "basic-ftp";
-import path from "path";
+#!/usr/bin/env node
+// Build the exact two-stage Nominalia release. Upload through the authenticated
+// HTTPS File Manager: /www-msbross, first unzip catalog-fichas.zip, then replace
+// index.html. No FTP credentials or insecure connections are used.
+import { readFileSync, statSync, mkdirSync, copyFileSync, unlinkSync, existsSync } from 'node:fs';
+import { dirname, resolve, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
-const HOST = "msbross.me";
-const USER = "manu@msbross.me";
-const PASS = process.env.NOMINALIA_FTP_PASSWORD;
-const APPS = ["gas-station", "industrialpro", "traductor", "logisearch"];
-
-async function main() {
-  console.log("Deploying intermediate pages...\n");
-  const client = new Client();
-  client.ftp.verbose = false;
-  try {
-    await client.access({ host: HOST, user: USER, password: PASS, secure: true });
-    console.log("Connected\n");
-
-    for (const app of APPS) {
-      const localFile = path.resolve(`/Users/manu/Desktop/MSBrossAI/www/${app}/index.html`);
-      const remoteDir = `/www/${app}/`;
-      await client.ensureDir(remoteDir);
-      await client.uploadFrom(localFile, `${remoteDir}index.html`);
-      console.log(`  ✓ ${app}`);
-    }
-  } catch (err) {
-    console.error(`Error: ${err.message}`);
-  } finally {
-    client.close();
-  }
-  console.log("\nDone.");
+const web = resolve(dirname(fileURLToPath(import.meta.url)), '../www');
+const out = resolve(process.argv[2] || join(tmpdir(), 'msbross-catalog-release'));
+const catalog = JSON.parse(readFileSync(join(web, 'catalogo.json'), 'utf8'));
+const paths = catalog.items.map(item => {
+  const match = /^\/([a-z0-9-]+)\/$/.exec(item.card.href);
+  if (!match) throw new Error('Invalid catalog path: ' + item.card.href);
+  return match[1] + '/index.html';
+});
+if (paths.length !== catalog.cards || new Set(paths).size !== paths.length) {
+  throw new Error('Catalog count does not match the unique card routes');
 }
-
-main();
+const entries = ['catalogo.json', ...paths];
+for (const name of ['index.html', ...entries]) {
+  if (!statSync(join(web, name)).isFile()) throw new Error('Missing: ' + name);
+}
+mkdirSync(out, { recursive: true });
+const archive = join(out, 'catalog-fichas.zip');
+if (existsSync(archive)) unlinkSync(archive);
+const zip = spawnSync('zip', ['-q', archive, ...entries], { cwd: web, stdio: 'inherit' });
+if (zip.error || zip.status !== 0) throw new Error('Cannot create ZIP: install zip and retry');
+copyFileSync(join(web, 'index.html'), join(out, 'index.html'));
+console.log('Prepared ' + entries.length + ' files plus homepage in ' + out);
+console.log('Nominalia HTTPS File Manager: www-msbross. Upload and unzip catalog-fichas.zip; verify; then upload index.html last.');
