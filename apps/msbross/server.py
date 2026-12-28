@@ -315,7 +315,7 @@ class MSBrOSsHandler(http.server.SimpleHTTPRequestHandler):
             for key_to_use in keys_pool:
                 if success:
                     break
-                print(f"[MSBrOSs] Dynamic Routing: model={model_to_use} | key={key_to_use[:12]}...")
+                print(f"[MSBrOSs] Dynamic Routing: model={model_to_use}")
                 url = "https://openrouter.ai/api/v1/chat/completions"
                 headers = {
                     "Authorization": f"Bearer {key_to_use}",
@@ -368,9 +368,8 @@ class MSBrOSsHandler(http.server.SimpleHTTPRequestHandler):
                     print(f"[MSBrOSs] Connection exception: {str(e)}")
 
         if not success:
-            fallback_msg = "Adele: Mis satélites de conexión a la red neuronal han perdido cobertura temporalmente, pero mi núcleo local sigue operando. Dame un minuto para restablecer los protocolos."
-            yield {'type': 'text', 'content': fallback_msg}
-            full = fallback_msg
+            yield {'type': 'error', 'content': 'No hay proveedor de inferencia disponible. No se ha generado una respuesta.'}
+            return
 
         add_message(conv_id, 'assistant', full)
 
@@ -467,7 +466,7 @@ if __name__ == '__main__':
 
     print(f'MSBrOSs AI Server running on http://0.0.0.0:{PORT}')
     print(f'iPhone: http://192.168.1.34:{PORT}')
-    print(f'Models: {len(AVAILABLE_MODELS)} | OpenRouter: active')
+    print(f'Model catalog: {len(AVAILABLE_MODELS)} | inference not verified')
     print()
 
     socketserver.TCPServer.allow_reuse_address = True

@@ -3,7 +3,8 @@
 class MSBrOSsAI {
   constructor() {
     this.models = [];
-    this.currentModel = 'or/deepseek-v4';
+    this.currentModel = null;
+    this.backendReady = false;
     this.conversations = {};
     this.currentConvId = null;
     this.isLoading = false;
@@ -15,7 +16,8 @@ class MSBrOSsAI {
     this.cacheDOM();
     this.bindEvents();
     await this.loadModels();
-    this.loadConversations();
+    if (this.backendReady) this.loadConversations();
+    else this.loadCachedConversations();
     this.registerSW();
     if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
   }
@@ -166,26 +168,24 @@ class MSBrOSsAI {
   }
 
   async loadModels() {
-    // Use pre-injected config if available (instant, no network needed)
-    if (window.MODELS_CONFIG && window.MODELS_CONFIG.length) {
-      this.models = window.MODELS_CONFIG;
-    } else {
-      const FALLBACK = [
-        { id: 'or/deepseek-v4',      name: 'DeepSeek V4 Flash',      provider: 'OpenRouter', free: true },
-        { id: 'or/gemma-4-26b',      name: 'Gemma 4 26B',            provider: 'OpenRouter', free: true },
-        { id: 'or/qwen3-80b',        name: 'Qwen 3 80B',             provider: 'OpenRouter', free: true },
-        { id: 'or/minimax-m2.5',     name: 'MiniMax M2.5',           provider: 'OpenRouter', free: true },
-        { id: 'or/nemotron-30b',     name: 'Nemotron 3 30B',         provider: 'OpenRouter', free: true },
-      ];
-      try {
-        const ctrl = new AbortController();
-        setTimeout(() => ctrl.abort(), 3000); // 3s timeout max
-        const resp = await fetch('/_msbross/api/models', { signal: ctrl.signal });
-        if (!resp.ok) throw new Error();
-        this.models = await resp.json();
-        if (!Array.isArray(this.models) || !this.models.length) throw new Error();
-      } catch { this.models = FALLBACK; }
-    }
+    this.models = [];
+    this.backendReady = false;
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), 3000);
+    try {
+      const resp = await fetch('/_msbross/api/models', {
+        signal: ctrl.signal, cache: 'no-store'
+      });
+      if (!resp.ok) throw new Error('Backend HTTP ' + resp.status);
+      const models = await resp.json();
+      if (!Array.isArray(models) || !models.length || !models.every(m =>
+        typeof m.id === 'string' && typeof m.name === 'string' && typeof m.provider === 'string'
+      )) throw new Error('Catálogo inválido o vacío');
+      this.models = models;
+      this.backendReady = true;
+    } catch (e) {
+      console.warn('Model catalog unavailable', e);
+    } finally { clearTimeout(timeout); }
     // Populate hidden native select (for sendMessage compatibility)
     this.el.modelSelect.innerHTML = '';
     for (const m of this.models) {
@@ -193,11 +193,15 @@ class MSBrOSsAI {
       opt.value = m.id; opt.textContent = m.name;
       this.el.modelSelect.appendChild(opt);
     }
-    if (!this.currentModel) this.currentModel = this.models[0]?.id;
+    if (!this.models.some(m => m.id === this.currentModel)) this.currentModel = this.models[0]?.id || null;
     this.el.modelSelect.value = this.currentModel;
     // Build visual custom picker
     this.initPicker(this.models);
-    this.el.statusBadge.textContent = `SISTEMA: EN LÍNEA (✦ ${this.models.length} modelos)`;
+    this.el.statusBadge.textContent = this.backendReady
+      ? 'CATÁLOGO CONECTADO · inferencia sin verificar'
+      : 'BACKEND NO DISPONIBLE';
+    this.el.sendBtn.disabled = !this.backendReady;
+    if (this.el.stitchBtn) this.el.stitchBtn.disabled = !this.backendReady;
   }
 
   initPicker(models) {
@@ -239,14 +243,27 @@ class MSBrOSsAI {
 
     // Set initial label
     const first = models.find(m => m.id === this.currentModel) || models[0];
-    if (first) label.textContent = first.name;
+    label.textContent = first ? first.name : "Sin modelos conectados";
 
     // Toggle open/close
     current.addEventListener('click', (e) => {
       e.stopPropagation();
-      picker.classList.toggle('open');
+      if (models.length) picker.classList.toggle('open');
     });
     document.addEventListener('click', () => picker.classList.remove('open'));
+  }
+
+  loadCachedConversations() {
+    try {
+      this.conversations = JSON.parse(localStorage.getItem('msbross-convs') || '{}');
+      this.renderChatList();
+    } catch { this.conversations = {}; }
+  }
+
+  requireBackend() {
+    if (this.backendReady && this.currentModel) return true;
+    this.showToast('Servicio de modelos no disponible. No se ha enviado ninguna solicitud.');
+    return false;
   }
 
   async loadConversations() {
@@ -348,7 +365,7 @@ class MSBrOSsAI {
   async generateStitch() {
     const prompt = this.el.input.value.trim();
     if (!prompt && !this.currentAudio) return;
-    if (this.isLoading) return;
+    if (this.isLoading || !this.requireBackend()) return;
 
     this.el.input.value = '';
     this.appendMessage('user', prompt + ' *(Generar UI con Stitch)*');
@@ -391,13 +408,13 @@ class MSBrOSsAI {
       typingDiv.remove();
 
       if (!resp.ok) {
-        this.appendMessage('assistant', 'Error en la generación de Stitch');
-        return;
+        throw new Error('HTTP ' + resp.status);
       }
 
       const reader = resp.body.getReader();
       const dec = new TextDecoder();
       let fullContent = '';
+      let streamError = '';
       
       let bubble = document.createElement('div');
       bubble.className = 'msg a';
@@ -420,12 +437,18 @@ class MSBrOSsAI {
                 fullContent += chunk.content;
                 bd.innerHTML = "Generando UI con Stitch...<br><i>(El código no se mostrará aquí, se abrirá el visor al terminar)</i>";
                 this.scrollToBottom();
+              } else if (chunk.type === 'error') {
+                streamError = String(chunk.content || 'Error del proveedor');
               }
             } catch {}
           }
         }
       }
 
+      if (streamError || !fullContent.trim()) {
+        bubble.remove();
+        throw new Error(streamError || 'El servidor no produjo código');
+      }
       conv.messages.push({ role: 'assistant', content: fullContent, timestamp: Date.now() });
       this.saveConversations();
       
@@ -442,19 +465,16 @@ class MSBrOSsAI {
       // Show in iframe
       bd.innerHTML = `UI generada con éxito. <a href="#" onclick="document.getElementById('stitch-viewer').classList.add('open');return false;">Abrir visor</a>`;
       this.el.stitchViewer.classList.add('open');
-      const doc = this.el.stitchFrame.contentDocument || this.el.stitchFrame.contentWindow.document;
-      doc.open();
-      doc.write(htmlCode);
-      doc.close();
+      this.el.stitchFrame.srcdoc = htmlCode;
 
-    } catch (e) { typingDiv.remove(); this.showToast('Error de conexión Stitch'); }
+    } catch (e) { typingDiv.remove(); this.showToast('Stitch: no se pudo generar la interfaz.'); }
 
     this.isLoading = false; this.el.sendBtn.disabled = false; this.el.stitchBtn.disabled = false;
   }
 
   async sendMessage() {
     const text = this.el.input.value.trim();
-    if ((!text && !this.currentAudio) || this.isLoading) return;
+    if ((!text && !this.currentAudio) || this.isLoading || !this.requireBackend()) return;
 
     this.el.input.value = '';
     this.appendMessage('user', text || '🎙️ *(Audio)*');
@@ -491,6 +511,7 @@ class MSBrOSsAI {
       });
 
       typingDiv.remove();
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
 
       const msgDiv = document.createElement('div');
       msgDiv.className = 'msg a';
@@ -498,6 +519,7 @@ class MSBrOSsAI {
       this.el.messages.appendChild(msgDiv);
       const bubble = msgDiv.querySelector('.b');
       let fullContent = '';
+      let streamError = '';
 
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();
@@ -521,17 +543,21 @@ class MSBrOSsAI {
                 bubble.innerHTML = this.renderContent(fullContent);
                 this.scrollToBottom();
               } else if (chunk.type === 'error') {
-                bubble.innerHTML = `<span style="color:var(--md-error)">Error: ${chunk.content}</span>`;
+                streamError = String(chunk.content || "Error del proveedor");
               }
             } catch {}
           }
         }
       }
 
+      if (streamError || !fullContent.trim()) {
+        msgDiv.remove();
+        throw new Error(streamError || 'El servidor no produjo una respuesta real');
+      }
       conv.messages.push({ role: 'assistant', content: fullContent, timestamp: Date.now() });
       this.saveConversations();
       this.speakAdele(fullContent);
-    } catch (e) { typingDiv.remove(); this.showToast('Error de conexión'); }
+    } catch (e) { typingDiv.remove(); this.showToast('No se pudo obtener una respuesta del modelo.'); }
 
     this.isLoading = false; this.el.sendBtn.disabled = false;
   }

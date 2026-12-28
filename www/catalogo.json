@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.2",
+  "version": "2026.12.28.3",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -323,7 +323,7 @@
         "name": "MSBross Chat UI",
         "badge": "ASSISTANT",
         "accent": "#4fc3f7",
-        "desc": "Interfaz conversacional pendiente de conectar a modelos reales.",
+        "desc": "Chat con acceso personal mediante sesión vinculada; backend público pendiente.",
         "tech": [
           "Python",
           "Flask",
@@ -331,13 +331,13 @@
           "SQLite"
         ],
         "category": "En revisión",
-        "status": "Backend no conectado",
+        "status": "IA personal · público pendiente",
         "secondary": "#ffd700",
         "paletteVerified": true,
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": null,
+      "target": "https://manuelalvarez.dev/MSB/apps/msbross/",
       "alternative": null,
       "features": [
         "Chat",
@@ -347,8 +347,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "El listado de modelos devuelve 404. La interfaz incluye respuestas simuladas; no se ofrece como asistente real hasta conectar el Gateway.",
-      "launch_label": null
+      "verification": "Interfaz sin respuestas simuladas. El acceso personal requiere una sesión vinculada en manuelalvarez.dev; el backend público sigue pendiente y no se ha probado inferencia.",
+      "launch_label": "ABRIR CHAT PERSONAL"
     },
     {
       "id": 11,
@@ -1681,7 +1681,7 @@
         "name": "LogiSearch",
         "badge": "LOGISTICS AI",
         "accent": "#00f7e5",
-        "desc": "Herramientas logísticas con generación y módulos de búsqueda pendientes de reactivar.",
+        "desc": "Herramientas logísticas, generación e imágenes, catálogo oficial europeo y búsqueda web pendiente.",
         "tech": [
           "React 19",
           "TypeScript",
@@ -1704,7 +1704,7 @@
       "repo": "LogiSearch",
       "version": null,
       "existing": true,
-      "verification": "Backend en línea para generación e imágenes; búsqueda y datasets no están disponibles. No se certifica el resto de integraciones.",
+      "verification": "Backend en línea para generación e imágenes. Catálogo oficial europeo restablecido mediante acceso directo desde el navegador, verificado con resultados reales. La búsqueda web de Tavily sigue pendiente de verificar su cuota; no se certifica el resto de integraciones.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
