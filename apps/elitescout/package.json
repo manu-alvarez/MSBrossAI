@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "NEXT_SERVER_MODE=true next build",
     "start": "next start",
     "lint": "eslint",
-    "build:server": "NEXT_SERVER_MODE=true next build",
+    "build:server": "npm run build",
     "start:server": "bash ./start-server.sh",
     "test:compare": "node --experimental-strip-types --test tests/compare-total.test.mjs"
   },

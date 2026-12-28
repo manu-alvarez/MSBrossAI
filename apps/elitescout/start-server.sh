@@ -14,4 +14,4 @@ try {
  process.exit(1);
 }
 NODE
-exec npx --no-install next start -p "${PORT:-8003}"
+exec npx --no-install next start -H "${ELITESCOUT_BIND_HOST:-127.0.0.1}" -p "${PORT:-8003}"
