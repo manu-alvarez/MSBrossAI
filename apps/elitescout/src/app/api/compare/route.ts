@@ -1,12 +1,10 @@
 /**
  * POST /api/compare
- * Builds comparison matrix and generates AI verdict via Gemini.
+ * Builds a deterministic comparison matrix from supplied observations; no inference.
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { generateJSON, isConfigured } from "@/lib/engines/gemini";
-import { groqJSON, isGroqConfigured } from "@/lib/engines/groq";
-import { COMPARISON_VERDICT_PROMPT } from "@/lib/agents/prompts";
+import { verifiedTotalDecision } from "@/lib/compare-total";
 import type { MatrixRow } from "@/types/schema";
 import type { CompareRequest, CompareApiResponse } from "@/types/api";
 
@@ -37,7 +35,7 @@ export async function POST(req: NextRequest) {
     const body: CompareRequest = await req.json();
     const { products } = body;
 
-    if (!products || products.length < 2) {
+    if (!Array.isArray(products) || products.length < 2 || products.length > 50) {
       return NextResponse.json<CompareApiResponse>(
         { success: false, error: "At least 2 products required" },
         { status: 400 }
@@ -84,46 +82,13 @@ export async function POST(req: NextRequest) {
       values: Object.fromEntries(products.map(p => [p.id, `${p.opportunityScore}/100`])),
       winnerId: selectWinner(products.map(p => [p.id, p.opportunityScore]), "max"),
     });
-    const comparableTotals = sameCurrency && totalEntries.every(([,value]) => value !== null);
 
-    // ━━━ AI VERDICT (Groq > Gemini) ━━━
-    let aiVerdict = "";
-    let winnerId = "";
-    let reasons: string[] = [];
-
-    const hasLLM = isGroqConfigured() || isConfigured();
-
-    if (hasLLM) {
-      try {
-        const productSummaries = products.map((p) => JSON.stringify({
-          id: p.id,
-          title: p.title,
-          price: p.price,
-          shipping: p.shipping,
-          ratings: p.ratings,
-          opportunityScore: p.opportunityScore,
-          source: p.source.name,
-        }, null, 2)).join("\n\n");
-
-        type VerdictResult = { verdict: string; winnerId: string; reasons: string[] };
-        let verdict: VerdictResult;
-
-        if (isGroqConfigured()) {
-          verdict = await groqJSON<VerdictResult>(COMPARISON_VERDICT_PROMPT, productSummaries);
-        } else {
-          verdict = await generateJSON<VerdictResult>(COMPARISON_VERDICT_PROMPT, productSummaries);
-        }
-
-        aiVerdict = `Análisis orientativo de IA${comparableTotals ? "" : " · costes incompletos o monedas no comparables"}: ${verdict.verdict}`;
-        winnerId = comparableTotals && products.some(p => p.id === verdict.winnerId) ? verdict.winnerId : "";
-        reasons = verdict.reasons;
-      } catch (e) {
-        console.error("AI verdict generation failed:", e);
-        aiVerdict = "Análisis AI no disponible en este momento.";
-      }
-    } else {
-      aiVerdict = "Configure GROQ_API_KEY o GEMINI_API_KEY para análisis con IA.";
-    }
+    const decision = verifiedTotalDecision(totalEntries, sameCurrency);
+    const aiVerdict = decision.winnerId
+      ? "Comparación de costes aportados (sin IA). El resultado corresponde al menor total entre datos completos y de la misma moneda. No se verificaron precios externamente."
+      : "No se determina ganador: faltan importes comparables, existe empate o hay monedas diferentes. No se han inventado precios ni realizado inferencia.";
+    const winnerId = decision.winnerId;
+    const reasons = decision.reasons;
 
     return NextResponse.json<CompareApiResponse>({
       success: true,
@@ -135,7 +100,7 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("Compare API error:", error);
+    console.error("Compare API rejected malformed observations");
     return NextResponse.json<CompareApiResponse>(
       { success: false, error: "Comparison failed" },
       { status: 500 }

@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:server": "NEXT_SERVER_MODE=true next build",
+    "start:server": "bash ./start-server.sh",
+    "test:compare": "node --experimental-strip-types --test tests/compare-total.test.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
