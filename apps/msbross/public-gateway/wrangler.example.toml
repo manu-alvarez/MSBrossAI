@@ -1,0 +1,17 @@
+# Copy to wrangler.toml only after free plan and bindings are verified.
+name = "msbross-public-chat"
+main = "worker.mjs"
+compatibility_date = "2026-12-28"
+
+[vars]
+PUBLIC_CHAT_FREE_VERIFIED = "false"
+PUBLIC_CHAT_DAILY_NEURONS = "10000"
+PUBLIC_TURNSTILE_SITEKEY = ""
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "QUOTAS"
+database_name = "msbross-public-chat-quota"
+database_id = "REPLACE_WITH_D1_ID"

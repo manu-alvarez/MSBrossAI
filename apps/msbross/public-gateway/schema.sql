@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS public_chat_neurons (day TEXT PRIMARY KEY, used INTEGER NOT NULL CHECK(used >= 0));
