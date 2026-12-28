@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.8",
+  "version": "2026.12.28.9",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -54,7 +54,7 @@
           "Diseño de instrucciones",
           "Flujo de creación"
         ],
-        "category": "En revisión",
+        "category": "IA y agentes",
         "status": "BYOK gratuito · conexión preparada",
         "secondary": "#818cf8",
         "paletteVerified": true,
@@ -90,7 +90,7 @@
           "Gemini API",
           "Iframe"
         ],
-        "category": "En revisión",
+        "category": "IA y agentes",
         "status": "IA personal y BYOK gratuito preparados",
         "secondary": "#d946ef",
         "paletteVerified": true,
@@ -159,7 +159,7 @@
           "Componentes del sistema",
           "Integración pendiente de verificar"
         ],
-        "category": "En revisión",
+        "category": "IA y agentes",
         "status": "Vista previa sin backend",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
@@ -193,7 +193,7 @@
           "Proyecto histórico",
           "Documentación"
         ],
-        "category": "Histórico",
+        "category": "Archivo de proyectos",
         "status": "Histórico · cerrado",
         "secondary": "#a855f7",
         "paletteVerified": true,
@@ -226,7 +226,7 @@
           "Proyecto histórico",
           "Documentación"
         ],
-        "category": "Histórico",
+        "category": "Archivo de proyectos",
         "status": "Histórico · cerrado",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
@@ -260,7 +260,7 @@
           "APIs compatibles",
           "Acceso autenticado"
         ],
-        "category": "En revisión",
+        "category": "Infraestructura y servicios",
         "status": "API interna · acceso por verificar",
         "secondary": "#94a3b8",
         "paletteVerified": false,
@@ -330,7 +330,7 @@
           "Gemini API",
           "SQLite"
         ],
-        "category": "En revisión",
+        "category": "IA y agentes",
         "status": "IA personal · público pendiente",
         "secondary": "#ffd700",
         "paletteVerified": true,
@@ -365,7 +365,7 @@
           "Orquestación",
           "Flujos de trabajo"
         ],
-        "category": "Demostraciones",
+        "category": "IA y agentes",
         "status": "Prototipo local",
         "secondary": "#534bae",
         "paletteVerified": true,
@@ -401,7 +401,7 @@
           "FastAPI",
           "React 18"
         ],
-        "category": "En revisión",
+        "category": "IA y agentes",
         "status": "Frontend voz disponible · sesión pendiente",
         "secondary": "#f9e29b",
         "paletteVerified": true,
@@ -436,7 +436,7 @@
           "Orquestación",
           "Herramientas de desarrollo"
         ],
-        "category": "Demostraciones",
+        "category": "IA y agentes",
         "status": "Prototipo de configuración",
         "secondary": "#1e293b",
         "paletteVerified": true,
@@ -675,7 +675,7 @@
           "Proyecto histórico",
           "Documentación"
         ],
-        "category": "Histórico",
+        "category": "Archivo de proyectos",
         "status": "Histórico · cerrado",
         "secondary": "#00ffff",
         "paletteVerified": true,
@@ -709,7 +709,7 @@
           "Dive",
           "Configuración de modelos"
         ],
-        "category": "Demostraciones",
+        "category": "IA y agentes",
         "status": "Demo pública · BYOK",
         "secondary": "#22d3ee",
         "paletteVerified": true,
@@ -849,7 +849,7 @@
           "Radar L2",
           "Procedimientos y resolución IA"
         ],
-        "category": "Demostraciones",
+        "category": "Soporte IT y desarrollo",
         "status": "Demo · datos ficticios",
         "secondary": "#84b6ff",
         "paletteVerified": true,
@@ -1195,7 +1195,7 @@
           "PWA",
           "Web Speech API"
         ],
-        "category": "En revisión",
+        "category": "Arte, música y diseño",
         "status": "BYOK · generación por verificar",
         "secondary": "#fbbf24",
         "paletteVerified": true,
@@ -1567,21 +1567,21 @@
     },
     {
       "id": 51,
-      "name": "Buscador de Perfumes EAN",
+      "name": "L’Essence · Buscador EAN",
       "card": {
         "href": "/buscador-de-perfumes-ean/",
         "icon": "🔎",
-        "name": "Buscador de Perfumes EAN",
+        "name": "L’Essence · Buscador EAN",
         "badge": "EAN",
         "accent": "#8a2be2",
-        "desc": "Consulta de códigos EAN de cosmética y perfumería en catálogo abierto.",
+        "desc": "Buscador de perfumería por código EAN. Acceso temporal a la versión anterior hasta recuperar el frontend original de L’Essence.",
         "tech": [
           "Búsqueda EAN",
           "Consulta",
           "Identificación"
         ],
         "category": "Negocio y gestión",
-        "status": "Consulta abierta · cobertura limitada",
+        "status": "Versión EAN anterior disponible",
         "secondary": "#f59e0b",
         "paletteVerified": true,
         "stage": "partial",
@@ -1597,7 +1597,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Fuente Open Beauty Facts sin API privada, entrada EAN validada y contenido sanitizado. API consultable; un perfume de prueba no figuraba en su catálogo. No ofrece cobertura universal de perfumería.",
+      "verification": "Acceso actual a la versión EAN anterior (Open Beauty Facts), con entrada validada y cobertura limitada. La versión Next.js Luxury Catalog de L’Essence se está recuperando desde el entorno macOS; no se presenta la anterior como la nueva.",
       "launch_label": "ABRIR BUSCADOR"
     },
     {
@@ -1616,7 +1616,7 @@
           "SQLite",
           "Service Worker"
         ],
-        "category": "Demostraciones",
+        "category": "Negocio y gestión",
         "status": "Demo local · sin sincronización",
         "secondary": "#fd9958",
         "paletteVerified": true,
@@ -1652,7 +1652,7 @@
           "Tailwind",
           "SQLite"
         ],
-        "category": "Demostraciones",
+        "category": "Negocio y gestión",
         "status": "Demo local · sin sincronización",
         "secondary": "#06b6d4",
         "paletteVerified": true,
@@ -1757,7 +1757,7 @@
           "Peritación",
           "Gestión documental"
         ],
-        "category": "En revisión",
+        "category": "Negocio y gestión",
         "status": "Protección del servidor pendiente",
         "secondary": "#00f0ff",
         "paletteVerified": true,
@@ -1827,7 +1827,7 @@
           "Next.js",
           "B2B Trading"
         ],
-        "category": "Demostraciones",
+        "category": "Negocio y gestión",
         "status": "Demo · datos de ejemplo",
         "secondary": "#fb7185",
         "paletteVerified": true,
@@ -1898,7 +1898,7 @@
           "Framer Motion",
           "API-Football"
         ],
-        "category": "En revisión",
+        "category": "Investigación y datos",
         "status": "Datos deportivos pendientes de validación",
         "secondary": "#fd9958",
         "paletteVerified": true,
@@ -1934,7 +1934,7 @@
           "Groq Llama",
           "Gemini API"
         ],
-        "category": "En revisión",
+        "category": "Investigación y datos",
         "status": "Interfaz operativa · búsqueda pendiente",
         "secondary": "#00e5ff",
         "paletteVerified": true,
@@ -1995,20 +1995,22 @@
         "href": "/probabilix/",
         "icon": "📊",
         "name": "ProbabiliX",
-        "badge": "HISTÓRICO",
-        "accent": "#64748b",
-        "desc": "Laboratorio de auditoría estadística y análisis histórico; proyecto cerrado.",
+        "badge": "LABORATORIO",
+        "accent": "#51edfc",
+        "desc": "Laboratorio de análisis histórico, auditoría probabilística y revisión de datos oficiales de SELAE.",
         "tech": [
-          "Proyecto histórico",
-          "Documentación"
+          "Estadística",
+          "Históricos",
+          "Backtesting"
         ],
-        "category": "Histórico",
-        "status": "Histórico · cerrado",
-        "secondary": "#94a3b8",
-        "paletteVerified": false,
-        "stage": "historical"
+        "category": "Investigación y datos",
+        "status": "Auditoría estadística operativa",
+        "secondary": "#c0aaff",
+        "paletteVerified": true,
+        "stage": "verified",
+        "originalCategory": "Investigación y datos"
       },
-      "target": null,
+      "target": "https://probabilix-laboratorio.divinebard132.chatgpt.site/#datos-oficiales",
       "alternative": null,
       "features": [
         "Análisis histórico",
@@ -2016,10 +2018,10 @@
         "Auditoría"
       ],
       "repo": null,
-      "version": null,
+      "version": "0.9.5",
       "existing": false,
-      "verification": "Proyecto cerrado por decisión del propietario; ficha de referencia, sin ejecución ni reactivación.",
-      "launch_label": null
+      "verification": "Versión 0.9.5 pública. Análisis retrospectivo comprobado con 74 sorteos evaluados, cálculos probabilísticos y datos de Euromillones y EuroDreams actualizados. Otros históricos son parciales; no predice resultados futuros.",
+      "launch_label": "ABRIR LABORATORIO"
     }
   ],
   "source_families": 63,
@@ -2033,5 +2035,6 @@
       "to": "/beca-laud/",
       "owner_access": "/acceso/index.php?app=beca-laud-crm"
     }
-  ]
+  ],
+  "display_policy": "Todas las fichas visibles de inicio; categorías temáticas y estado por tarjeta."
 }
