@@ -30,14 +30,14 @@ export async function POST(req: NextRequest) {
     const body: SearchRequest = await req.json();
     const { query, filters, layers = [1, 2, 3], type = "product", origin, destination, transportMode } = body;
 
-    const isTravel = type === "travel" || query.toLowerCase().includes("viaje") || query.toLowerCase().includes("vuelo");
-
-    if (!query?.trim()) {
+    if (typeof query !== "string" || !query.trim()) {
       return NextResponse.json<SearchApiResponse>(
         { success: false, error: "Query is required" },
         { status: 400 }
       );
     }
+
+    const isTravel = type === "travel" || query.toLowerCase().includes("viaje") || query.toLowerCase().includes("vuelo");
 
     const layerStatuses: LayerStatus[] = [
       { layer: 1, status: "idle", resultCount: 0 },
@@ -157,10 +157,7 @@ export async function POST(req: NextRequest) {
               if (scraped.title) product.title = scraped.title;
               if (scraped.rating) product.ratings.score = scraped.rating;
               if (scraped.inStock !== null) product.stock = scraped.inStock;
-              // Shipping verified by direct scraping
-              if (scraped.source === "json-ld" || scraped.source === "meta") {
-                product.shipping.cost = 0; // JSON-LD usually means free
-              }
+              // Structured price metadata does not verify shipping. Keep unknown costs null.
               enrichedCount++;
             }
           }
@@ -226,26 +223,26 @@ export async function POST(req: NextRequest) {
                 const packProducts: Product[] = synthesizedPacks.map((pack, i) => ({
                   id: `travel-pack-${Date.now()}-${i}`,
                   title: pack.title,
-                  description: pack.description,
+                  description: `${pack.description || ""} · Propuesta orientativa generada por IA${typeof pack.price === "number" && Number.isFinite(pack.price) && pack.price > 0 ? ` (importe estimado: ${pack.price} EUR)` : ""}. Precio y disponibilidad sin confirmar.`,
                   price: {
-                    current: pack.price || 0,
+                    current: 0,
                     currency: "EUR",
                     historical: [],
                     lowestEver: null,
                   },
-                  shipping: { cost: 0, estimatedDays: null, hiddenFees: 0 },
+                  shipping: { cost: null, estimatedDays: null, hiddenFees: 0 },
                   source: {
-                    name: pack.sourceName || "EliteScout Travel",
-                    url: pack.sourceUrl || "#",
+                    name: "Propuesta IA · sin verificar",
+                    url: allProducts.some(p => p.source.url === pack.sourceUrl) ? pack.sourceUrl : "#",
                     layer: 3,
                     scrapedAt: new Date().toISOString(),
                   },
-                  ratings: { score: 4.5, count: 0, sentiment: null },
-                  opportunityScore: 85, // High opportunity for synthesized packs
+                  ratings: { score: null, count: 0, sentiment: null },
+                  opportunityScore: 0,
                   images: [],
                   category: "Travel Pack",
-                  tags: ["Elite", "Pack", "Viaje"],
-                  stock: true,
+                  tags: ["Estimación IA", "Pack", "Viaje"],
+                  stock: null,
                   isTravelPack: true,
                   travelInfo: {
                     origin: pack.origin || origin || "",
@@ -284,7 +281,7 @@ export async function POST(req: NextRequest) {
     // ━━━ APPLY FILTERS ━━━
     if (filters) {
       if (filters.minPrice !== undefined) {
-        allProducts = allProducts.filter((p) => p.price.current >= filters.minPrice!);
+        allProducts = allProducts.filter((p) => p.price.current > 0 && p.price.current >= filters.minPrice!);
       }
       if (filters.maxPrice !== undefined) {
         allProducts = allProducts.filter((p) => p.price.current > 0 && p.price.current <= filters.maxPrice!);
@@ -328,9 +325,8 @@ export async function POST(req: NextRequest) {
       }
     } catch (err) {
       console.error("[Python Validation Error]:", err);
-      // Fallback: manually assign top 2 as elite if python fails
-      if (allProducts.length > 0) allProducts[0] = { ...allProducts[0], isElite: true } as any;
-      if (allProducts.length > 1) allProducts[1] = { ...allProducts[1], isElite: true } as any;
+      // Without completed validation, do not mark any result as verified elite.
+      allProducts = allProducts.map(p => ({ ...p, isElite: false }));
     }
 
     const searchTime = Date.now() - startTime;

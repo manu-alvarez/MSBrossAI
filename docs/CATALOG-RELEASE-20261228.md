@@ -1,0 +1,3 @@
+# Catalog release 2026.12.28.4
+
+Catalog and app details deployed to msbross.me; runtime source changes published independently in MSB commit `36820995f4aa51acf32279c90d3b6bda345cdfef` (Agent Builder PRO, Perfume EAN, App Generator and CombiPro). The static mirror in Nominalia uses the same App Generator and CombiPro build. Chat UI mirror uses MSB commit `de7e65a8c25ec4b47334c837966f8e93e4310ffc`. The EliteScout changes in this repository are source-only until the VPS deploy is tested. The private file controller code is tracked, but personal assets, password configuration and session data are outside the web root and never included in the repository.

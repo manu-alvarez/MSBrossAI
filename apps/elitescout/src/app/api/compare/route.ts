@@ -10,6 +10,28 @@ import { COMPARISON_VERDICT_PROMPT } from "@/lib/agents/prompts";
 import type { MatrixRow } from "@/types/schema";
 import type { CompareRequest, CompareApiResponse } from "@/types/api";
 
+// Missing or incomparable values must not produce an apparent winner.
+type NumericValue = number | null;
+function knownPrice(p: CompareRequest["products"][number]): NumericValue {
+  return Number.isFinite(p.price.current) && p.price.current > 0 ? p.price.current : null;
+}
+function knownShipping(p: CompareRequest["products"][number]): NumericValue {
+  const {cost, hiddenFees} = p.shipping;
+  return typeof cost === "number" && Number.isFinite(cost) && cost >= 0 && Number.isFinite(hiddenFees) && hiddenFees >= 0 ? cost + hiddenFees : null;
+}
+function knownTotal(p: CompareRequest["products"][number]): NumericValue {
+  const price = knownPrice(p), shipping = knownShipping(p);
+  return price === null || shipping === null ? null : price + shipping;
+}
+function selectWinner(entries: [string, NumericValue][], direction: "min" | "max", comparable = true): string {
+  if (!comparable || entries.length < 2 || entries.some(([,value]) => value === null || !Number.isFinite(value))) return "";
+  const sorted = [...entries].sort((a,b) => direction === "min" ? a[1]! - b[1]! : b[1]! - a[1]!);
+  return sorted[0][1] === sorted[1][1] ? "" : sorted[0][0];
+}
+function money(value: NumericValue, currency: string): string {
+  return value === null ? "N/D" : `${value.toFixed(2)} ${currency}`;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body: CompareRequest = await req.json();
@@ -25,64 +47,48 @@ export async function POST(req: NextRequest) {
     // ━━━ BUILD COMPARISON MATRIX ━━━
     const matrix: MatrixRow[] = [];
 
-    // Price row
-    const priceValues: Record<string, number> = {};
-    products.forEach((p) => { priceValues[p.id] = p.price.current; });
-    const lowestPriceId = Object.entries(priceValues).sort(([, a], [, b]) => a - b)[0]?.[0] ?? products[0].id;
+    // Financial rows: missing values and mixed currencies are not comparable.
+    const sameCurrency = products.every(p => p.price.currency && p.price.currency === products[0].price.currency);
+    const priceEntries = products.map(p => [p.id, knownPrice(p)] as [string, NumericValue]);
+    const shippingEntries = products.map(p => [p.id, knownShipping(p)] as [string, NumericValue]);
+    const totalEntries = products.map(p => [p.id, knownTotal(p)] as [string, NumericValue]);
     matrix.push({
       metric: "Precio Actual",
-      values: Object.fromEntries(products.map((p) => [p.id, `${p.price.current} ${p.price.currency}`])),
-      winnerId: lowestPriceId,
+      values: Object.fromEntries(products.map(p => [p.id, money(knownPrice(p), p.price.currency)])),
+      winnerId: selectWinner(priceEntries, "min", sameCurrency),
     });
-
-    // Shipping row
-    const shippingValues: Record<string, number> = {};
-    products.forEach((p) => { shippingValues[p.id] = (p.shipping.cost ?? 0) + p.shipping.hiddenFees; });
-    const lowestShipId = Object.entries(shippingValues).sort(([, a], [, b]) => a - b)[0]?.[0] ?? products[0].id;
     matrix.push({
       metric: "Coste de Envío + Tasas",
-      values: Object.fromEntries(products.map((p) => [p.id, p.shipping.cost !== null ? `${((p.shipping.cost) + p.shipping.hiddenFees).toFixed(2)} ${p.price.currency}` : "N/D"])),
-      winnerId: lowestShipId,
+      values: Object.fromEntries(products.map(p => [p.id, money(knownShipping(p), p.price.currency)])),
+      winnerId: selectWinner(shippingEntries, "min", sameCurrency),
     });
-
-    // Total cost row
-    const totalValues: Record<string, number> = {};
-    products.forEach((p) => { totalValues[p.id] = p.price.current + (p.shipping.cost ?? 0) + p.shipping.hiddenFees; });
-    const lowestTotalId = Object.entries(totalValues).sort(([, a], [, b]) => a - b)[0]?.[0] ?? products[0].id;
     matrix.push({
-      metric: "Coste Total Real",
-      values: Object.fromEntries(products.map((p) => [p.id, `${(p.price.current + (p.shipping.cost ?? 0) + p.shipping.hiddenFees).toFixed(2)} ${p.price.currency}`])),
-      winnerId: lowestTotalId,
+      metric: "Coste Total (según datos disponibles)",
+      values: Object.fromEntries(products.map(p => [p.id, money(knownTotal(p), p.price.currency)])),
+      winnerId: selectWinner(totalEntries, "min", sameCurrency),
     });
-
-    // Rating row
-    const ratingValues: Record<string, number> = {};
-    products.forEach((p) => { ratingValues[p.id] = p.ratings.score ?? 0; });
-    const bestRatingId = Object.entries(ratingValues).sort(([, a], [, b]) => b - a)[0]?.[0] ?? products[0].id;
+    const ratingEntries = products.map(p => [p.id, p.ratings.score ?? null] as [string, NumericValue]);
     matrix.push({
       metric: "Rating / Valoración",
-      values: Object.fromEntries(products.map((p) => [p.id, p.ratings.score ? `${p.ratings.score}/5 (${p.ratings.count})` : "N/A"])),
-      winnerId: bestRatingId,
+      values: Object.fromEntries(products.map(p => [p.id, p.ratings.score !== null ? `${p.ratings.score}/5 (${p.ratings.count})` : "N/D"])),
+      winnerId: selectWinner(ratingEntries, "max"),
     });
-
-    // Sentiment row
+    const sentimentEntries = products.map(p => [p.id, p.ratings.sentiment?.positive ?? null] as [string, NumericValue]);
     matrix.push({
-      metric: "Sentimiento Real",
-      values: Object.fromEntries(products.map((p) => [p.id, p.ratings.sentiment ? `${p.ratings.sentiment.positive}% positivo` : "N/A"])),
-      winnerId: products.reduce((best, p) => ((p.ratings.sentiment?.positive ?? 0) > (best.ratings.sentiment?.positive ?? 0) ? p : best), products[0]).id,
+      metric: "Sentimiento Estimado",
+      values: Object.fromEntries(products.map(p => [p.id, p.ratings.sentiment ? `${p.ratings.sentiment.positive}% positivo` : "N/D"])),
+      winnerId: selectWinner(sentimentEntries, "max"),
     });
-
-    // Opportunity Score row
-    const bestScoreId = products.reduce((best, p) => (p.opportunityScore > best.opportunityScore ? p : best), products[0]).id;
     matrix.push({
-      metric: "Puntuación Oportunidad",
-      values: Object.fromEntries(products.map((p) => [p.id, `${p.opportunityScore}/100`])),
-      winnerId: bestScoreId,
+      metric: "Puntuación Oportunidad (orientativa)",
+      values: Object.fromEntries(products.map(p => [p.id, `${p.opportunityScore}/100`])),
+      winnerId: selectWinner(products.map(p => [p.id, p.opportunityScore]), "max"),
     });
+    const comparableTotals = sameCurrency && totalEntries.every(([,value]) => value !== null);
 
     // ━━━ AI VERDICT (Groq > Gemini) ━━━
     let aiVerdict = "";
-    let winnerId = bestScoreId;
+    let winnerId = "";
     let reasons: string[] = [];
 
     const hasLLM = isGroqConfigured() || isConfigured();
@@ -108,8 +114,8 @@ export async function POST(req: NextRequest) {
           verdict = await generateJSON<VerdictResult>(COMPARISON_VERDICT_PROMPT, productSummaries);
         }
 
-        aiVerdict = verdict.verdict;
-        winnerId = verdict.winnerId;
+        aiVerdict = `Análisis orientativo de IA${comparableTotals ? "" : " · costes incompletos o monedas no comparables"}: ${verdict.verdict}`;
+        winnerId = comparableTotals && products.some(p => p.id === verdict.winnerId) ? verdict.winnerId : "";
         reasons = verdict.reasons;
       } catch (e) {
         console.error("AI verdict generation failed:", e);

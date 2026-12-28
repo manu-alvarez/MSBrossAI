@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.3",
+  "version": "2026.12.28.4",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -48,14 +48,14 @@
         "name": "AI Agent Builder PRO",
         "badge": "AGENT BUILDER",
         "accent": "#6366f1",
-        "desc": "Herramienta para diseñar agentes de inteligencia artificial.",
+        "desc": "Constructor de agentes con conexión explícita a modelos gratuitos y locales.",
         "tech": [
           "Configuración de agentes",
           "Diseño de instrucciones",
           "Flujo de creación"
         ],
         "category": "En revisión",
-        "status": "BYOK · modelos por verificar",
+        "status": "BYOK gratuito · conexión preparada",
         "secondary": "#818cf8",
         "paletteVerified": true,
         "stage": "pending",
@@ -71,7 +71,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "APIs directas por clave propia; falta confirmar disponibilidad real de los modelos antes de ofrecer generación como operativa.",
+      "verification": "Catálogo oficial OpenRouter de precio cero y comprobación de cuenta sin inferencia; Ollama detecta modelos instalados. Selección explícita, sin proveedores de pago ni fallback. Pruebas técnicas superadas; falta una generación real con clave propia.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -83,7 +83,7 @@
         "name": "App Generator",
         "badge": "DEV AI",
         "accent": "#06b6d4",
-        "desc": "Generador de aplicaciones web con editor y vista previa.",
+        "desc": "Generador interactivo de aplicaciones con editor y vista previa.",
         "tech": [
           "React 19",
           "Vite",
@@ -91,7 +91,7 @@
           "Iframe"
         ],
         "category": "En revisión",
-        "status": "BYOK · IA por verificar",
+        "status": "IA personal y BYOK gratuito preparados",
         "secondary": "#d946ef",
         "paletteVerified": true,
         "stage": "pending",
@@ -107,7 +107,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "La versión canónica dispone de editor, BYOK y selector personal; falta probar la generación real. Se descarta el build alternativo antiguo.",
+      "verification": "Modo público OpenRouter Free con clave propia solo durante la sesión, consentimiento y sin fallback de pago. DeepSeek personal permanece separado. Fuente recompilada y pruebas sin inferencia superadas; falta generación real con clave y cuota.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -394,7 +394,7 @@
         "name": "Nikolina",
         "badge": "VOICE AI",
         "accent": "#d4af37",
-        "desc": "Asistente conversacional de voz con LiveKit.",
+        "desc": "Interfaz de asistente conversacional con LiveKit.",
         "tech": [
           "LiveKit",
           "Gemini 2.5",
@@ -402,7 +402,7 @@
           "React 18"
         ],
         "category": "En revisión",
-        "status": "Voz IA por verificar",
+        "status": "Frontend voz disponible · sesión pendiente",
         "secondary": "#f9e29b",
         "paletteVerified": true,
         "stage": "pending",
@@ -418,7 +418,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Frontend y recursos WebRTC accesibles. La conversación de voz completa y el servicio de modelos deben validarse.",
+      "verification": "Portada y página de voz accesibles en ambos dominios, recurso oficial LiveKit disponible. El inicio de sesión de voz, cuota y respuesta se mantienen pendientes de verificar.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
@@ -567,17 +567,17 @@
         "name": "PromptForge Studio",
         "badge": "PROMPT STUDIO",
         "accent": "#22d3ee",
-        "desc": "Estudio para elaborar y compilar prompts.",
+        "desc": "Estudio funcional para elaborar, estructurar y compilar prompts localmente.",
         "tech": [
           "Composición",
           "Estructuración",
           "Flujo de generación"
         ],
-        "category": "En revisión",
-        "status": "Integración por verificar",
+        "category": "IA y agentes",
+        "status": "Compilador local operativo",
         "secondary": "#a855f7",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "local",
         "originalCategory": "IA y agentes"
       },
       "target": "https://manuelalvarez.dev/MSB/apps/prompt-generator/",
@@ -590,8 +590,8 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Interfaz y recursos accesibles; ejecución del motor de prompts pendiente de comprobar.",
-      "launch_label": "ABRIR INTERFAZ"
+      "verification": "Compilación real comprobada con entrada de prueba: generó un prompt estructurado de 19 comprobaciones. El motor local funciona sin cuenta o cuota. La cabecera indica conexión al proxy, pero la compilación real confirma uso local; Maestro IA y servidor no validados.",
+      "launch_label": "ABRIR COMPILADOR"
     },
     {
       "id": 18,
@@ -772,18 +772,18 @@
         "name": "IT English Coach",
         "badge": "LANGUAGE AI",
         "accent": "#00ffcc",
-        "desc": "Plataforma de inglés técnico orientada a profesionales IT.",
+        "desc": "Entrenamiento de inglés técnico con lecciones, vocabulario y ejercicios.",
         "tech": [
           "PWA",
           "Node.js",
           "Multi-LLM",
           "Web Speech"
         ],
-        "category": "En revisión",
-        "status": "IA por verificar",
+        "category": "Formación y productividad",
+        "status": "Curso y ejercicios locales operativos",
         "secondary": "#00ff88",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "local",
         "originalCategory": "Soporte IT y desarrollo"
       },
       "target": "https://msbross.me/app/it-english-coach/",
@@ -796,8 +796,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Interfaz de inglés técnico disponible; proveedor de IA por clave propia y conversación no verificados.",
-      "launch_label": "ABRIR INTERFAZ"
+      "verification": "Lección A1 y ejercicio de lectura comprobados: cuatro respuestas corregidas con explicación. Tutor IA opcional requiere clave propia; no se ha probado inferencia.",
+      "launch_label": "ABRIR CURSO"
     },
     {
       "id": 24,
@@ -1574,17 +1574,17 @@
         "name": "Buscador de Perfumes EAN",
         "badge": "EAN",
         "accent": "#8a2be2",
-        "desc": "Buscador de perfumes por códigos EAN.",
+        "desc": "Consulta de códigos EAN de cosmética y perfumería en catálogo abierto.",
         "tech": [
           "Búsqueda EAN",
           "Consulta",
           "Identificación"
         ],
-        "category": "En revisión",
-        "status": "Búsqueda por verificar",
+        "category": "Negocio y gestión",
+        "status": "Consulta abierta · cobertura limitada",
         "secondary": "#f59e0b",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "partial",
         "originalCategory": "Negocio y gestión"
       },
       "target": "https://manuelalvarez.dev/MSB/apps/perfume-ean/",
@@ -1597,8 +1597,8 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Interfaz EAN con servicios de catálogo externos; resultado de consulta no verificado.",
-      "launch_label": "ABRIR INTERFAZ"
+      "verification": "Fuente Open Beauty Facts sin API privada, entrada EAN validada y contenido sanitizado. API consultable; un perfume de prueba no figuraba en su catálogo. No ofrece cobertura universal de perfumería.",
+      "launch_label": "ABRIR BUSCADOR"
     },
     {
       "id": 52,
@@ -1609,18 +1609,18 @@
         "name": "Gas Station",
         "badge": "OPS PWA",
         "accent": "#ff6600",
-        "desc": "Interfaz operativa de gestión para estación de servicio.",
+        "desc": "Simulación operativa de gestión de una estación de servicio.",
         "tech": [
           "PWA",
           "FastAPI",
           "SQLite",
           "Service Worker"
         ],
-        "category": "En revisión",
-        "status": "Backend de gestión por verificar",
+        "category": "Demostraciones",
+        "status": "Demo local · sin sincronización",
         "secondary": "#fd9958",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "demo",
         "originalCategory": "Negocio y gestión"
       },
       "target": "https://api.msbross.me/app/gas-station/",
@@ -1633,8 +1633,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "El frontend de VPS y la demo de GitHub son distintos. Persistencia y flujos operativos no comprobados.",
-      "launch_label": "ABRIR INTERFAZ"
+      "verification": "El frontal del VPS utiliza almacenamiento del navegador. La demo de GitHub es también local y dispone de recuperación de datos. El backend FastAPI/SQLite existe como código fuente, pero no está conectado a esta demo.",
+      "launch_label": "EJECUTAR DEMO"
     },
     {
       "id": 53,
@@ -1645,22 +1645,22 @@
         "name": "IndustrialPro",
         "badge": "INDUSTRY",
         "accent": "#3b82f6",
-        "desc": "Gestión industrial, procesos productivos y mantenimiento.",
+        "desc": "Simulación local de procesos industriales, mantenimiento y operaciones.",
         "tech": [
           "FastAPI",
           "React",
           "Tailwind",
           "SQLite"
         ],
-        "category": "En revisión",
-        "status": "Backend de gestión por verificar",
+        "category": "Demostraciones",
+        "status": "Demo local · sin sincronización",
         "secondary": "#06b6d4",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "demo",
         "originalCategory": "Negocio y gestión"
       },
       "target": "https://api.msbross.me/app/industrialpro/",
-      "alternative": "https://manuelalvarez.dev/MSB/apps/industrialpro/",
+      "alternative": null,
       "features": [
         "Procesos",
         "Mantenimiento",
@@ -1669,8 +1669,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Dos versiones distintas publicadas. Falta certificar operaciones y persistencia de la versión VPS.",
-      "launch_label": "ABRIR INTERFAZ"
+      "verification": "El frontal del VPS utiliza datos de muestra y almacenamiento local en el navegador; no se sincroniza. El backend FastAPI/SQLite existente no está conectado a esta versión y la alternativa antigua API no es un respaldo funcional.",
+      "launch_label": "EJECUTAR DEMO"
     },
     {
       "id": 54,
@@ -1891,7 +1891,7 @@
         "name": "CombiPro",
         "badge": "SPORTS DATA",
         "accent": "#ff6b0a",
-        "desc": "Análisis de combinaciones y agenda deportiva; herramienta informativa.",
+        "desc": "Interfaz de análisis deportivo y herramientas de consulta.",
         "tech": [
           "React 19",
           "MUI 7",
@@ -1899,14 +1899,14 @@
           "API-Football"
         ],
         "category": "En revisión",
-        "status": "Datos deportivos por verificar",
+        "status": "Datos deportivos pendientes de validación",
         "secondary": "#fd9958",
         "paletteVerified": true,
         "stage": "pending",
         "originalCategory": "Investigación y datos"
       },
-      "target": "https://msbross.me/MSB/apps/combipro/",
-      "alternative": "https://manuelalvarez.dev/MSB/apps/combipro/",
+      "target": "https://manuelalvarez.dev/MSB/apps/combipro/",
+      "alternative": null,
       "features": [
         "Agenda",
         "Análisis",
@@ -1915,7 +1915,7 @@
       "repo": "CombiPro",
       "version": null,
       "existing": true,
-      "verification": "Interfaz y endpoints declarados; análisis de datos externos no comprobado. No se han ejecutado apuestas ni predicciones.",
+      "verification": "Los servicios Calendar, Quotes y Explain admiten solo el dominio canónico manuelalvarez.dev; se ha corregido el acceso desde el catálogo. Las consultas de datos e inferencia no se han probado.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
@@ -1927,7 +1927,7 @@
         "name": "EliteScout",
         "badge": "TRAVEL AI",
         "accent": "#d4af37",
-        "desc": "Buscador semántico de viajes y productos.",
+        "desc": "Interfaz de búsqueda de viajes y productos.",
         "tech": [
           "Next.js 16",
           "Tavily API",
@@ -1935,7 +1935,7 @@
           "Gemini API"
         ],
         "category": "En revisión",
-        "status": "Búsqueda IA por verificar",
+        "status": "Interfaz operativa · búsqueda pendiente",
         "secondary": "#00e5ff",
         "paletteVerified": true,
         "stage": "pending",
@@ -1951,7 +1951,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Frontend Next.js disponible. Buscador y proveedores no comprobados con consultas reales.",
+      "verification": "Frontend Next.js y navegación Productos/Viajes accesibles. El backend de búsqueda no está verificado en producción; no usar resultados como precios o disponibilidad confirmados.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
