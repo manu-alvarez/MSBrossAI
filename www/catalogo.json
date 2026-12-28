@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.10",
+  "version": "2026.12.29.11",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -1751,20 +1751,20 @@
         "name": "MAPFRE · Peritación",
         "badge": "INSURANCE",
         "accent": "#d81e05",
-        "desc": "Demostración de OCR y peritación de siniestros; acceso pendiente de revisión de datos.",
+        "desc": "Entorno de peritación y gestión documental con acceso autenticado.",
         "tech": [
           "OCR",
           "Peritación",
           "Gestión documental"
         ],
         "category": "Negocio y gestión",
-        "status": "Protección del servidor pendiente",
+        "status": "Acceso protegido · HTTPS",
         "secondary": "#00f0ff",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "protected",
         "originalCategory": "Negocio y gestión"
       },
-      "target": null,
+      "target": "https://api.msbross.me/app/mapfre",
       "alternative": null,
       "features": [
         "OCR",
@@ -1774,8 +1774,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "El origen VPS necesita autenticación real del servidor antes de abrir acceso desde el catálogo. La aplicación y datos no se han modificado; no se presenta como protegida.",
-      "launch_label": null
+      "verification": "Autenticación de origen verificada por HTTPS. Se ha retirado la copia pública alternativa y se han bloqueado los accesos directos. El backend y sus datos no se han modificado. Las funciones internas no se han probado con expedientes.",
+      "launch_label": "ABRIR ACCESO PROTEGIDO"
     },
     {
       "id": 57,
