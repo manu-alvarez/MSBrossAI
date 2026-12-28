@@ -2,7 +2,7 @@
 // Build the exact two-stage Nominalia release. Upload through the authenticated
 // HTTPS File Manager: /www-msbross, first unzip catalog-fichas.zip, then replace
 // index.html. No FTP credentials or insecure connections are used.
-// The PHP launcher requires a separate private configuration outside the web root; never include it in this archive.
+// The PHP launcher requires a separate private configuration outside the web root; never include it or any private app asset in this archive.
 import { readFileSync, statSync, mkdirSync, copyFileSync, unlinkSync, existsSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -25,7 +25,7 @@ const aliases = (catalog.consolidated_aliases || []).map(alias => {
   if (!match) throw new Error('Invalid consolidated route: ' + alias.from);
   return match[1] + '/index.html';
 });
-const entries = ['catalogo.json', ...paths, ...aliases, 'acceso/index.php'];
+const entries = ['catalogo.json', ...paths, ...aliases, 'acceso/index.php', 'acceso/privado/index.php', 'app/edelweiss/index.html'];
 if (new Set(entries).size !== entries.length) throw new Error('Duplicate release route');
 for (const name of ['index.html', ...entries]) {
   if (!statSync(join(web, name)).isFile()) throw new Error('Missing: ' + name);
