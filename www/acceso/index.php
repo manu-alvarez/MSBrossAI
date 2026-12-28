@@ -1,6 +1,17 @@
 <?php
 declare(strict_types=1);
 header('Cache-Control: no-store, private');
+// Public experiences are intentionally no longer gated at the catalog.
+$publicApps=[
+    'beca-laud-crm'=>'https://manuelalvarez.dev/MSB/apps/beca-laud-crm/',
+    'oraculo-del-no-tiempo'=>'https://manuelalvarez.dev/oraculo/'
+];
+$requestedApp=$_GET['app']??'';
+if (is_string($requestedApp) && isset($publicApps[$requestedApp])) {
+    header('Location: '.$publicApps[$requestedApp],true,303);
+    exit;
+}
+
 header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");

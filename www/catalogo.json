@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.5",
+  "version": "2026.12.28.6",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -1023,12 +1023,12 @@
           "Experiencia sensorial"
         ],
         "category": "Mística y bienestar",
-        "status": "Experiencia sensorial",
+        "status": "Experiencia sensorial pública",
         "secondary": "#ba9658",
         "paletteVerified": true,
-        "stage": "protected"
+        "stage": "public"
       },
-      "target": "/acceso/index.php?app=oraculo-del-no-tiempo",
+      "target": "https://manuelalvarez.dev/oraculo/",
       "alternative": null,
       "features": [
         "33 cartas",
@@ -1038,8 +1038,8 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Acceso desde catálogo con clave; se mantiene la autenticación y experiencia propia de Sites.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "verification": "Versión sensorial pública, sin clave adicional del catálogo.",
+      "launch_label": "ABRIR ORÁCULO"
     },
     {
       "id": 34,
@@ -1560,9 +1560,9 @@
       "submodules": [
         "Presentación",
         "Banda",
-        "Gestión local (acceso personal)"
+        "Gestión local (acceso directo)"
       ],
-      "verification": "Portada de artista, Beca Laud Band y gestión local accesibles desde un único punto. Vídeo de fondo original restaurado; CRM guarda datos solo en el dispositivo y no tiene autenticación propia.",
+      "verification": "Portada de artista, Beca Laud Band y gestión local accesibles sin clave. Vídeo de fondo original restaurado; CRM guarda datos solo en el navegador y dispositivo, sin sincronización.",
       "launch_label": "ABRIR PLATAFORMA"
     },
     {
