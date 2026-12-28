@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.7",
+  "version": "2026.12.28.8",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -160,13 +160,13 @@
           "Integración pendiente de verificar"
         ],
         "category": "En revisión",
-        "status": "Backend pendiente",
+        "status": "Vista previa sin backend",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": null,
+      "target": "https://manuelalvarez.dev/iaprod-os/",
       "alternative": null,
       "features": [
         "Interfaz de IA",
@@ -176,8 +176,8 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Frontend publicado, sin contrato de backend funcional verificado. No reactivar IAPuta OS.",
-      "launch_label": null
+      "verification": "Vista previa con estética original, sin chat o voz simulados y sin acceso a claves compartidas. El backend no responde; se conserva el código original sin ejecutarlo.",
+      "launch_label": "ABRIR VISTA PREVIA"
     },
     {
       "id": 6,
@@ -408,8 +408,8 @@
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://msbross.me/MSB/apps/livekit-nikolina/",
-      "alternative": "https://manuelalvarez.dev/MSB/apps/livekit-nikolina/",
+      "target": "https://manuelalvarez.dev/nikolina/",
+      "alternative": "https://msbross.me/MSB/apps/livekit-nikolina/",
       "features": [
         "Conversación",
         "Audio en directo",
@@ -418,7 +418,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Portada y página de voz accesibles en ambos dominios, recurso oficial LiveKit disponible. El inicio de sesión de voz, cuota y respuesta se mantienen pendientes de verificar.",
+      "verification": "Portada, página de voz y widget oficial LiveKit accesibles. Sesión de voz, respuesta y cuota aún no verificadas; no se inició ninguna conversación.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
@@ -624,7 +624,7 @@
       "repo": "Agent-Sr-Smith",
       "version": null,
       "existing": false,
-      "verification": "Generación de descargables por dispositivo. No se ha certificado un runtime de agentes autónomos.",
+      "verification": "Cinco pruebas oficiales del generador local aprobadas: scaffolding CLI, API local, biblioteca y proyectos móviles. Runtime autónomo remoto y descarga completa no certificados.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -821,8 +821,8 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://msbross.me/app/moko-tools/",
-      "alternative": "https://manuelalvarez.dev/MSB/apps/moko-tools/",
+      "target": "https://manuelalvarez.dev/moko-tools/",
+      "alternative": "https://msbross.me/app/moko-tools/",
       "features": [
         "Directorio",
         "Categorías",
@@ -831,7 +831,7 @@
       "repo": "MOKO-TOOLS",
       "version": null,
       "existing": true,
-      "verification": "Catálogo de recursos y herramientas. Cada herramienta externa mantiene su propio acceso.",
+      "verification": "Directorio de 167 recursos y filtro por texto comprobados; la búsqueda Notion reduce los resultados correctamente. Cada recurso externo mantiene su propio acceso.",
       "launch_label": "ABRIR DIRECTORIO"
     },
     {
@@ -1072,7 +1072,7 @@
       "repo": "Tarot-Maya",
       "version": null,
       "existing": false,
-      "verification": "Interfaz y recursos accesibles. Lecturas simbólicas, sin validación de IA remota.",
+      "verification": "Tirada guía, reparto, revelación de cartas, resultado e historial comprobados en navegador aislado, sin consulta IA ni audio.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1106,7 +1106,7 @@
       "repo": "tarot-rws",
       "version": null,
       "existing": false,
-      "verification": "Manual y práctica disponibles en frontend; sin evidencia de servicio IA remoto.",
+      "verification": "Carta diaria revelada, racha y persistencia de carta verificadas en pruebas locales, sin IA remota.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1141,7 +1141,7 @@
       "repo": "TuEnergiaMaya",
       "version": null,
       "existing": true,
-      "verification": "Versión canónica de la web disponible; cálculos calendáricos locales. Servicios externos según su propia disponibilidad.",
+      "verification": "Calculadora Kin validada sobre el bundle publicado: referencia, avance diario, día fuera de cuenta bisiesto y 365 fechas en rango 1–260. Servicios IA externos no probados.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1176,7 +1176,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Interfaz actual sin cuenta, con datos locales. No se ha validado PostgreSQL, sincronización ni IA personalizada.",
+      "verification": "Selector muscular y rutinas por ejercicios, series y descansos comprobados. El interfaz indica uso local; guardado definitivo, sincronización e IA personalizada no se han probado.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1212,7 +1212,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "La web indica uso de tu propia API; no se ha probado una nueva generación ni modificado el proyecto.",
+      "verification": "Portada y creador accesibles; usa claves propias y consentimiento explícito. No se generó cuento. Algunos modelos de moderación e imagen tienen coste; comprobar el saldo propio antes de generar.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -1336,10 +1336,10 @@
           "Servicios"
         ],
         "category": "Arte, música y diseño",
-        "status": "Web de presentación",
+        "status": "Prototipo comercial",
         "secondary": "#ff4d00",
         "paletteVerified": true,
-        "stage": "public"
+        "stage": "demo"
       },
       "target": "https://manuelalvarez.dev/jartos-de-tu-pelo/",
       "alternative": null,
@@ -1351,8 +1351,8 @@
       "repo": "jartos-de-tu-pelo",
       "version": null,
       "existing": false,
-      "verification": "Web de barbería independiente del antiguo JartosDTo; no se ha probado reserva o venta.",
-      "launch_label": "ABRIR WEB"
+      "verification": "Filtros de servicios y galería interactiva verificados; contenido, fotos, datos de negocio y textos legales provisionales. Reserva online pendiente; demo comercial independiente de JartosDTo.",
+      "launch_label": "ABRIR DEMO"
     },
     {
       "id": 44,
@@ -1385,7 +1385,7 @@
       "repo": "Mequi3D",
       "version": null,
       "existing": false,
-      "verification": "Visor y recursos visuales accesibles; no requiere inferencia IA comprobada.",
+      "verification": "Fototeca corregida: 440 referencias en categorías y paginación por lotes de 80. Apertura, filtros y visor fotográfico verificados en pruebas locales. Render 3D físico del dispositivo pendiente.",
       "launch_label": "ABRIR VISOR"
     },
     {
@@ -1454,7 +1454,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Práctica de exposición y cámara en el navegador; evaluación IA remota no verificada en esta versión.",
+      "verification": "Interfaz de práctica accesible. El navegador de comprobación no dispone de cámara/micrófono autorizados; falta verificar grabación física y evaluación IA remota.",
       "launch_label": "ABRIR PRÁCTICA"
     },
     {
@@ -1523,7 +1523,7 @@
       "repo": "TaskFlowPro",
       "version": null,
       "existing": true,
-      "verification": "Frontend y gestión de tareas local; integración WhatsApp y servicios remotos no probados.",
+      "verification": "Creación de misión y formulario de tarea comprobados en navegador, sin guardar datos de prueba. Gestión local; WhatsApp y servicios remotos no validados.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -1547,7 +1547,7 @@
         "paletteVerified": true,
         "stage": "verified"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/beca-laud/?v=20261228.2",
+      "target": "https://manuelalvarez.dev/beca-laud/",
       "alternative": null,
       "features": [
         "Artista y banda",
@@ -1562,7 +1562,7 @@
         "Banda",
         "Gestión local (acceso directo)"
       ],
-      "verification": "Portada de artista, Beca Laud Band y gestión local accesibles sin clave. Vídeo de fondo original restaurado; CRM guarda datos solo en el navegador y dispositivo, sin sincronización.",
+      "verification": "Portada, banda y CRM local reunidos desde una entrada pública. Recursos audiovisuales originales conservados; la gestión guarda datos en el navegador, sin sincronización entre dispositivos.",
       "launch_label": "ABRIR PLATAFORMA"
     },
     {
@@ -1844,7 +1844,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "La versión abierta muestra datos de muestra sin cuenta; ERP persistente y operación de negocio no validados.",
+      "verification": "Muestra de precios y conversión USD/EUR funcionales en la interfaz. Datos de demostración sin cuenta; ERP persistente y operación comercial no validados.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -1864,13 +1864,13 @@
           "Reservas"
         ],
         "category": "Negocio y gestión",
-        "status": "Web de presentación",
+        "status": "Web informativa · reservas pendientes",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "public"
       },
-      "target": "https://msbross.me/app/web-restaurante-atenea/",
-      "alternative": "https://manuelalvarez.dev/MSB/apps/web-restaurante-atenea/",
+      "target": "https://manuelalvarez.dev/web-restaurante-atenea/",
+      "alternative": "https://msbross.me/app/web-restaurante-atenea/",
       "features": [
         "Presentación",
         "Menú",
@@ -1879,7 +1879,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Frontend accesible; reservas y ventas no se han probado.",
+      "verification": "Carta, navegación, imágenes y contacto público accesibles. Formulario de reservas y voz deshabilitados hasta verificar el servidor; no simula confirmaciones ni envía claves compartidas.",
       "launch_label": "ABRIR WEB"
     },
     {

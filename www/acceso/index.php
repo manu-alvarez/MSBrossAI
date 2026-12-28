@@ -3,7 +3,7 @@ declare(strict_types=1);
 header('Cache-Control: no-store, private');
 // Public experiences are intentionally no longer gated at the catalog.
 $publicApps=[
-    'beca-laud-crm'=>'https://manuelalvarez.dev/MSB/apps/beca-laud-crm/',
+    'beca-laud-crm'=>'https://manuelalvarez.dev/beca-laud-crm/',
     'oraculo-del-no-tiempo'=>'https://manuelalvarez.dev/oraculo/'
 ];
 $requestedApp=$_GET['app']??'';

@@ -1,3 +1,5 @@
-# Catalog release 2026.12.28.4
+# Catálogo 2026.12.28.8
 
-Catalog and app details deployed to msbross.me; runtime source changes published independently in MSB commit `36820995f4aa51acf32279c90d3b6bda345cdfef` (Agent Builder PRO, Perfume EAN, App Generator and CombiPro). The static mirror in Nominalia uses the same App Generator and CombiPro build. Chat UI mirror uses MSB commit `de7e65a8c25ec4b47334c837966f8e93e4310ffc`. The EliteScout changes in this repository are source-only until the VPS deploy is tested. The private file controller code is tracked, but personal assets, password configuration and session data are outside the web root and never included in the repository.
+58 fichas; revisión de 51 accesos HTTP 200 y siete fichas previamente sin lanzamiento. Segunda tanda de siete rutas limpias verificada en GitHub Pages (24 totales), publicación c14293be. Fuente MSB: 448aa9ab; IAProd y Atenea quedan como vistas informativas sin respuestas o reservas simuladas. Mequi3D 440 fotografías en dd143df. Las funciones locales se distinguen de los servicios IA, voz o sincronización no verificados. Cuentos Mágicos conserva el export existente y no se modifica su PWA.
+
+La versión de Nominalia 2026.12.28.8 se prepara para despliegue: el archivo de Atenea bajo www/app es una copia de distribución del HTML corregido por MSB 5f05d667, no una fuente editable independiente. Se mantiene la sesión y la configuración privada fuera de la raíz web. No se incluyen credenciales ni datos personales. La instalación en hosting está pendiente de una sesión válida.
