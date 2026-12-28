@@ -1751,31 +1751,31 @@
         "name": "MAPFRE · Peritación",
         "badge": "INSURANCE",
         "accent": "#d81e05",
-        "desc": "Entorno de peritación y gestión documental con acceso autenticado.",
+        "desc": "Demostración interactiva de peritación y gestión documental con datos ficticios.",
         "tech": [
           "OCR",
           "Peritación",
           "Gestión documental"
         ],
         "category": "Negocio y gestión",
-        "status": "Acceso protegido · HTTPS",
+        "status": "Demostración pública · sin clave",
         "secondary": "#00f0ff",
         "paletteVerified": true,
-        "stage": "protected",
+        "stage": "demo",
         "originalCategory": "Negocio y gestión"
       },
-      "target": "https://api.msbross.me/app/mapfre",
+      "target": "/mapfre/demo/",
       "alternative": null,
       "features": [
-        "OCR",
-        "Peritación",
-        "Gestión documental"
+        "OCR simulado",
+        "Análisis de expedientes de ejemplo",
+        "Informe de prueba"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Autenticación de origen verificada por HTTPS. Se ha retirado la copia pública alternativa y se han bloqueado los accesos directos. El backend y sus datos no se han modificado. Las funciones internas no se han probado con expedientes.",
-      "launch_label": "ABRIR ACCESO PROTEGIDO"
+      "verification": "Demostración autónoma recuperada del diseño original. No contiene datos personales, no conecta a MAPFRE y no emite dictámenes reales.",
+      "launch_label": "EJECUTAR DEMO"
     },
     {
       "id": 57,
