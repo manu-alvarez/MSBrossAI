@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.9",
+  "version": "2026.12.29.10",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -1567,22 +1567,22 @@
     },
     {
       "id": 51,
-      "name": "L’Essence · Buscador EAN",
+      "name": "L’Essence",
       "card": {
         "href": "/buscador-de-perfumes-ean/",
         "icon": "🔎",
-        "name": "L’Essence · Buscador EAN",
+        "name": "L’Essence",
         "badge": "EAN",
-        "accent": "#8a2be2",
-        "desc": "Buscador de perfumería por código EAN. Acceso temporal a la versión anterior hasta recuperar el frontend original de L’Essence.",
+        "accent": "#d9a514",
+        "desc": "Catálogo de fragancias por nombre, marca y EAN-13, con diseño original recuperado y datos abiertos.",
         "tech": [
-          "Búsqueda EAN",
-          "Consulta",
-          "Identificación"
+          "EAN-13",
+          "Catálogo abierto",
+          "Escáner"
         ],
         "category": "Negocio y gestión",
-        "status": "Versión EAN anterior disponible",
-        "secondary": "#f59e0b",
+        "status": "Frontend recuperado · catálogo abierto",
+        "secondary": "#955be3",
         "paletteVerified": true,
         "stage": "partial",
         "originalCategory": "Negocio y gestión"
@@ -1590,15 +1590,15 @@
       "target": "https://manuelalvarez.dev/perfume-ean/",
       "alternative": null,
       "features": [
-        "Búsqueda EAN",
-        "Consulta",
-        "Identificación"
+        "EAN-13",
+        "Catálogo abierto",
+        "Escáner"
       ],
-      "repo": null,
-      "version": null,
-      "existing": false,
-      "verification": "Acceso actual a la versión EAN anterior (Open Beauty Facts), con entrada validada y cobertura limitada. La versión Next.js Luxury Catalog de L’Essence se está recuperando desde el entorno macOS; no se presenta la anterior como la nueva.",
-      "launch_label": "ABRIR BUSCADOR"
+      "repo": "https://github.com/manu-alvarez/MSB/tree/main/apps/perfume-ean",
+      "version": "Recuperación 2026.12.29",
+      "existing": true,
+      "verification": "Estilos originales recuperados del navegador; interfaz y búsqueda reconstruidas. Consultas por nombre y EAN verificadas en la fuente Open Beauty Facts. Cobertura parcial; perfil olfativo, enriquecimiento IA y backend original pendientes. Escáner incluido, sin prueba de cámara física.",
+      "launch_label": "ABRIR L’ESSENCE"
     },
     {
       "id": 52,

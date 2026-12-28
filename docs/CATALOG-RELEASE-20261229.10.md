@@ -1,0 +1,3 @@
+# Catálogo 2026.12.29.10 — L’Essence
+
+El catálogo conserva 58 fichas y 10 categorías. Actualiza únicamente la ficha, los colores y la página intermedia de L’Essence. El CSS se recuperó del navegador del equipo original y el frontend se reconstruyó sobre esos estilos. La búsqueda por nombre y EAN ha recibido respuestas reales HTTP 200 de Open Beauty Facts. La cámara física, el análisis experto IA y el backend anterior no están verificados. La publicación de la aplicación y del catálogo fue autorizada el 29/12/2026; este commit sincroniza los tres archivos públicos preparados; se verificará la instalación de Nominalia después de que termine el despliegue Pages.
