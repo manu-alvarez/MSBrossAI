@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.6",
+  "version": "2026.12.28.7",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -26,7 +26,7 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/agent-forge/",
+      "target": "https://manuelalvarez.dev/agent-forge/",
       "alternative": null,
       "features": [
         "Generación de agentes",
@@ -61,7 +61,7 @@
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/agent-builder-pro/",
+      "target": "https://manuelalvarez.dev/ai-agent-builder-pro/",
       "alternative": null,
       "features": [
         "Configuración de agentes",
@@ -97,7 +97,7 @@
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/app-generator/",
+      "target": "https://manuelalvarez.dev/app-generator/",
       "alternative": "https://msbross.me/app/app-generator/",
       "features": [
         "Constructor web",
@@ -337,7 +337,7 @@
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/msbross/",
+      "target": "https://manuelalvarez.dev/msbross-chat/",
       "alternative": null,
       "features": [
         "Chat",
@@ -372,7 +372,7 @@
         "stage": "demo",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/multi-agent-orch/",
+      "target": "https://manuelalvarez.dev/multi-agent-orchestrator/",
       "alternative": null,
       "features": [
         "Agentes",
@@ -443,7 +443,7 @@
         "stage": "demo",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/omnidev-os/",
+      "target": "https://manuelalvarez.dev/omnidev-os/",
       "alternative": null,
       "features": [
         "Diseño de prompts",
@@ -580,7 +580,7 @@
         "stage": "local",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/prompt-generator/",
+      "target": "https://manuelalvarez.dev/promptforge-studio/",
       "alternative": null,
       "features": [
         "Composición",
@@ -648,7 +648,7 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/teringo/",
+      "target": "https://manuelalvarez.dev/teringo/",
       "alternative": null,
       "features": [
         "Gestión de correo",
@@ -716,7 +716,7 @@
         "stage": "demo",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/uiep/",
+      "target": "https://manuelalvarez.dev/uiep/",
       "alternative": null,
       "features": [
         "Recursos",
@@ -750,7 +750,7 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/intercompiler/",
+      "target": "https://manuelalvarez.dev/intercompiler-3d/",
       "alternative": null,
       "features": [
         "Grafo de dependencias",
@@ -856,7 +856,7 @@
         "stage": "demo",
         "originalCategory": "Soporte IT y desarrollo"
       },
-      "target": "https://manuelalvarez.dev/apps/suite-soporte/",
+      "target": "https://manuelalvarez.dev/suite-soporte/",
       "alternative": null,
       "features": [
         "Línea Cero",
@@ -1409,7 +1409,7 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/cuadrante-horarios/",
+      "target": "https://manuelalvarez.dev/cuadrante-horarios/",
       "alternative": null,
       "features": [
         "Turnos",
@@ -1587,7 +1587,7 @@
         "stage": "partial",
         "originalCategory": "Negocio y gestión"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/perfume-ean/",
+      "target": "https://manuelalvarez.dev/perfume-ean/",
       "alternative": null,
       "features": [
         "Búsqueda EAN",
@@ -1694,7 +1694,7 @@
         "paletteVerified": true,
         "stage": "partial"
       },
-      "target": "https://manuelalvarez.dev/apps/logisearch/",
+      "target": "https://manuelalvarez.dev/logisearch/",
       "alternative": "https://msbross.me/apps/logisearch/",
       "features": [
         "Rutas",
@@ -1905,7 +1905,7 @@
         "stage": "pending",
         "originalCategory": "Investigación y datos"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/combipro/",
+      "target": "https://manuelalvarez.dev/combipro/",
       "alternative": null,
       "features": [
         "Agenda",
