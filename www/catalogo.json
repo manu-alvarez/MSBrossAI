@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28.4",
+  "version": "2026.12.28.5",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -1230,14 +1230,14 @@
           "Invitaciones",
           "Acceso personal"
         ],
-        "category": "En revisión",
-        "status": "Privacidad del origen pendiente",
+        "category": "Arte, música y diseño",
+        "status": "Acceso privado verificado",
         "secondary": "#94a3b8",
         "paletteVerified": false,
-        "stage": "pending",
+        "stage": "protected",
         "originalCategory": "Arte, música y diseño"
       },
-      "target": null,
+      "target": "/acceso/index.php?app=invitaciones-digitales",
       "alternative": null,
       "features": [
         "Diseño",
@@ -1247,8 +1247,8 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Se conserva la ficha sin acceso público a las invitaciones familiares. Debe protegerse la web original y no solo su enlace.",
-      "launch_label": null
+      "verification": "Archivos servidos exclusivamente mediante sesión autenticada en el nuevo hosting. El repositorio original es privado y sus Pages públicas se han retirado.",
+      "launch_label": "EJECUTAR PRIVADO"
     },
     {
       "id": 41,
@@ -1266,14 +1266,14 @@
           "Framer Motion",
           "PWA"
         ],
-        "category": "En revisión",
-        "status": "Acceso privado por revisar",
+        "category": "Arte, música y diseño",
+        "status": "Acceso privado verificado",
         "secondary": "#0ea5e9",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "protected",
         "originalCategory": "Arte, música y diseño"
       },
-      "target": null,
+      "target": "/acceso/index.php?app=edelweiss",
       "alternative": null,
       "features": [
         "Modos visuales",
@@ -1283,8 +1283,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Aplicación visual infantil: se conserva la ficha, pero el acceso al origen necesita protección real; el catálogo no expone datos personales.",
-      "launch_label": null
+      "verification": "Archivos autenticados y verificados uno a uno. La copia pública del hosting se ha retirado y la ruta anterior de GitHub redirige al acceso privado.",
+      "launch_label": "EJECUTAR PRIVADO"
     },
     {
       "id": 42,
@@ -1758,7 +1758,7 @@
           "Gestión documental"
         ],
         "category": "En revisión",
-        "status": "Privacidad del origen pendiente",
+        "status": "Protección del servidor pendiente",
         "secondary": "#00f0ff",
         "paletteVerified": true,
         "stage": "pending",
@@ -1774,7 +1774,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "La aplicación de peritación existe, pero no se ha verificado una puerta de acceso real ni datos anonimizados. No se enlaza hasta proteger el origen.",
+      "verification": "El origen VPS necesita autenticación real del servidor antes de abrir acceso desde el catálogo. La aplicación y datos no se han modificado; no se presenta como protegida.",
       "launch_label": null
     },
     {
