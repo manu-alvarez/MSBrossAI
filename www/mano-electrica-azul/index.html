@@ -16,7 +16,7 @@
             --card-hover: rgba(255,255,255,0.08); 
             --text: #f8fafc; 
             --text-muted: #64748b; 
-            --accent: #10b981; 
+            --accent: #0a7ea4; --accent-secondary: #a1cedc; 
             --accent-glow: rgba(16,185,129,0.3);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,7 +39,7 @@
 
         .container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 2rem; min-height: 100vh; display: flex; flex-direction: column; }
         .header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); }
-        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--accent), #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
         .title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
         .badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.3rem 0.8rem; border-radius: 100px; background: var(--accent); color: #000; }
         .back-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 100px; color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; }
@@ -147,6 +147,10 @@
 .cursor-hover .custom-cursor { width: 0; height: 0; }
 .cursor-hover .cursor-trail { width: 54px; height: 54px; background: rgba(255,255,255,0.05); border-color: var(--text); box-shadow: 0 0 20px var(--accent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
 
+
+.logo{background-image:linear-gradient(135deg,var(--accent),var(--accent-secondary));}
+.orb-2{background:var(--accent-secondary)}
+.status-dot{background:#10b981}
 </style>
 </head>
 <body>
@@ -168,24 +172,10 @@
         </nav>
 
         <main class="content">
-<div class="status-card" style="padding:1rem;margin-bottom:1rem"><strong>App móvil</strong><p style="color:var(--text-muted);margin-top:.45rem">Calendario Maya Mano Eléctrica Azul, aplicación Android. · Estado del catálogo actualizado.</p></div>
-            <div class="status-card animate-in">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <span class="status-dot"></span>
-                    <span style="font-weight: 600;">Mano Eléctrica Azul</span>
-                    <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">v1.2</span>
-                </div>
-                <p style="color: var(--text-muted); line-height: 1.6;">
-                    Aplicación móvil nativa multiplataforma de exploración y aprendizaje astrológico basada en el calendario maya Tzolkin. Desarrollada con tecnologías de alto rendimiento y publicada oficialmente para dispositivos móviles.
-                </p>
-            </div>
 
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <a href="https://play.google.com/store/apps/details?id=com.manoelectricaazul.app" target="_blank" rel="noopener noreferrer" class="run-btn">
-                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z"/></svg>
-                    DESCARGAR DE GOOGLE PLAY
-                </a>
-            </div>
+            <div class="status-card animate-in"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem"><span class="status-dot"></span><strong>Aplicación móvil · ficha Play</strong></div><p style="color:var(--text);line-height:1.6">Calendario Maya Mano Eléctrica Azul, aplicación Android.</p><p style="color:var(--text-muted);font-size:.9rem;margin-top:.7rem;line-height:1.6">Versión móvil disponible mediante su ficha de Google Play; no se ha probado la instalación en esta revisión.</p></div>
+
+            <div style="text-align:center;margin-bottom:2rem"><a href="https://play.google.com/store/apps/details?id=com.manoelectricaazul.app" class="run-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> ABRIR GOOGLE PLAY</a></div>
 
             <div class="feature-grid">
                 <div class="feature-card animate-in" style="animation-delay: 0.0s;">

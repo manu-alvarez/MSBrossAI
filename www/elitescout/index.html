@@ -16,7 +16,7 @@
             --card-hover: rgba(255,255,255,0.08); 
             --text: #f8fafc; 
             --text-muted: #A0A0A0; 
-            --accent: #D4AF37; 
+            --accent: #d4af37; --accent-secondary: #00e5ff; 
             --accent-cyan: #FFD700;
             --accent-glow: rgba(212, 175, 55, 0.2);
         }
@@ -148,6 +148,10 @@
 .cursor-hover .custom-cursor { width: 0; height: 0; }
 .cursor-hover .cursor-trail { width: 54px; height: 54px; background: rgba(255,255,255,0.05); border-color: var(--text); box-shadow: 0 0 20px var(--accent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
 
+
+.logo{background-image:linear-gradient(135deg,var(--accent),var(--accent-secondary));}
+.orb-2{background:var(--accent-secondary)}
+.status-dot{background:#f59e0b}
 </style>
 </head>
 <body>
@@ -169,26 +173,12 @@
         </nav>
 
         <main class="content">
-<div class="status-card" style="padding:1rem;margin-bottom:1rem"><strong>Frontend disponible</strong><p style="color:var(--text-muted);margin-top:.45rem">Buscador semántico de viajes y productos. · Backends y funciones no verificados en esta revisión.</p></div>
-            <div class="status-card animate-in">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <span class="status-dot"></span>
-                    <span style="font-weight: 600;">EliteScout</span>
-                    <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent-cyan);">ACTIVO</span>
-                </div>
-                <p style="color: var(--text-muted); line-height: 1.6;">
-                    Buscador semántico avanzado de viajes y productos mediante inteligencia artificial de última generación. Compara rutas, vuelos y transportes terrestres calculando consumos, peajes y estimaciones de hotel con precisión.
-                </p>
-            </div>
 
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <a href="https://api.msbross.me/app/elitescout/" class="run-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    EJECUTAR APLICACIÓN
-                </a>
-            </div>
+            <div class="status-card animate-in"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem"><span class="status-dot"></span><strong>Búsqueda IA por verificar</strong></div><p style="color:var(--text);line-height:1.6">Buscador semántico de viajes y productos.</p><p style="color:var(--text-muted);font-size:.9rem;margin-top:.7rem;line-height:1.6">Frontend Next.js disponible. Buscador y proveedores no comprobados con consultas reales.</p></div>
 
-            <div class="feature-grid">
+            <div style="text-align:center;margin-bottom:2rem"><a href="https://api.msbross.me/app/elitescout/" class="run-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> ABRIR INTERFAZ</a></div>
+
+            <h3 style="color:var(--text-muted);font-size:.95rem;margin-top:1.5rem">Alcance original del proyecto · no todas las funciones están verificadas</h3><div class="feature-grid">
                 <div class="feature-card animate-in" style="animation-delay: 0.0s;">
                     <div class="feature-card-inner">
                         <div class="feature-icon">🔍</div>

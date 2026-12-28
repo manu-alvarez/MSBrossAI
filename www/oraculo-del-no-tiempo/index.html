@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #030712; --card-bg: rgba(255,255,255,0.03); --card-border: rgba(255,255,255,0.06); --card-hover: rgba(255,255,255,0.08); --text: #f8fafc; --text-muted: #64748b; --accent: #c084fc; }
+        :root { --bg: #030712; --card-bg: rgba(255,255,255,0.03); --card-border: rgba(255,255,255,0.06); --card-hover: rgba(255,255,255,0.08); --text: #f8fafc; --text-muted: #64748b; --accent: #e8c98f; --accent-secondary: #ba9658; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
         
@@ -29,7 +29,7 @@
 
         .container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 2rem; min-height: 100vh; display: flex; flex-direction: column; }
         .header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); }
-        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--accent), #48CAE4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
         .title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
         .badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.3rem 0.8rem; border-radius: 100px; background: var(--accent); color: #030712; }
         .back-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 100px; color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; }
@@ -136,6 +136,10 @@
 .cursor-hover .custom-cursor { width: 0; height: 0; }
 .cursor-hover .cursor-trail { width: 54px; height: 54px; background: rgba(255,255,255,0.05); border-color: var(--text); box-shadow: 0 0 20px var(--accent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
 
+
+.logo{background-image:linear-gradient(135deg,var(--accent),var(--accent-secondary));}
+.orb-2{background:var(--accent-secondary)}
+.status-dot{background:#60a5fa}
 </style>
 </head>
 <body>
@@ -156,7 +160,7 @@
             <a href="/" class="back-btn">← Volver al Ecosistema</a>
         </nav>
 
-        <main class="content"><div class="status-card animate-in"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem"><span class="status-dot"></span><strong>Acceso protegido</strong></div><p style="color:var(--text-muted);line-height:1.6">Experiencia sensorial del Oráculo del No Tiempo, con sellos y tonos.</p><p style="color:var(--text-muted);font-size:.85rem;margin-top:.7rem">Ficha de proyecto. El acceso publicado no certifica por sí solo todos sus servicios.</p></div><div style="text-align:center;margin-bottom:2rem"><a href="https://manuelalvarez.dev/oraculo/" class="run-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> ACCESO AUTORIZADO</a></div><div class="feature-grid"><div class="feature-card animate-in" style="animation-delay:0.0s"><div class="feature-card-inner"><div class="feature-icon">🃏</div><div class="feature-title">33 cartas</div><div class="feature-desc">Experiencia sensorial del Oráculo del No Tiempo, con sellos y tonos.</div></div></div><div class="feature-card animate-in" style="animation-delay:0.1s"><div class="feature-card-inner"><div class="feature-icon">🃏</div><div class="feature-title">Lectura simbólica</div><div class="feature-desc">Área del proyecto · consultar la aplicación y su documentación.</div></div></div><div class="feature-card animate-in" style="animation-delay:0.2s"><div class="feature-card-inner"><div class="feature-icon">🃏</div><div class="feature-title">Experiencia sensorial</div><div class="feature-desc">Área del proyecto · consultar la aplicación y su documentación.</div></div></div></div></main>
+        <main class="content"><div class="status-card animate-in"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem"><span class="status-dot"></span><strong>Experiencia sensorial</strong></div><p style="color:var(--text);line-height:1.6">Experiencia sensorial del Oráculo del No Tiempo, con sellos y tonos.</p><p style="color:var(--text-muted);font-size:.9rem;margin-top:.7rem;line-height:1.6">Acceso desde catálogo con clave; se mantiene la autenticación y experiencia propia de Sites.</p></div><div style="text-align:center;margin-bottom:2rem"><a href="/acceso/index.php?app=oraculo-del-no-tiempo" class="run-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> EJECUTAR APLICACIÓN</a></div><div class="feature-grid"><div class="feature-card animate-in" style="animation-delay:0.0s"><div class="feature-card-inner"><div class="feature-icon">🃏</div><div class="feature-title">33 cartas</div><div class="feature-desc">Experiencia sensorial del Oráculo del No Tiempo, con sellos y tonos.</div></div></div><div class="feature-card animate-in" style="animation-delay:0.1s"><div class="feature-card-inner"><div class="feature-icon">🃏</div><div class="feature-title">Lectura simbólica</div><div class="feature-desc">Área del proyecto · consultar la aplicación y su documentación.</div></div></div><div class="feature-card animate-in" style="animation-delay:0.2s"><div class="feature-card-inner"><div class="feature-icon">🃏</div><div class="feature-title">Experiencia sensorial</div><div class="feature-desc">Área del proyecto · consultar la aplicación y su documentación.</div></div></div></div></main>
 
         <footer class="footer">
             <p>MSBrossAI © 2026 — Oráculo del No Tiempo</p>
