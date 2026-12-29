@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.12",
+  "version": "2026.12.29.13",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -21,7 +21,7 @@
           "Configuración de perfiles"
         ],
         "category": "IA y agentes",
-        "status": "Herramienta local",
+        "status": "Constructor local + IA opcional",
         "secondary": "#ffca46",
         "paletteVerified": true,
         "stage": "local"
@@ -36,7 +36,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Constructor ejecutado en navegador, con tres fases y almacenamiento local; no ejecuta agentes autónomos en servidor.",
+      "verification": "Compilación de perfil, instrucciones y artefactos; revisión de configuración por IA gratuita con consentimiento. Exportación local conservada.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -55,7 +55,7 @@
           "Flujo de creación"
         ],
         "category": "IA y agentes",
-        "status": "BYOK gratuito · conexión preparada",
+        "status": "Editor y prueba textual + IA opcional",
         "secondary": "#818cf8",
         "paletteVerified": true,
         "stage": "pending",
@@ -71,7 +71,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Catálogo oficial OpenRouter de precio cero y comprobación de cuenta sin inferencia; Ollama detecta modelos instalados. Selección explícita, sin proveedores de pago ni fallback. Pruebas técnicas superadas; falta una generación real con clave propia.",
+      "verification": "Validación local de configuración, importación protegida y prueba textual con proveedor gratuito o propio; no equivale a ejecución autónoma.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -85,13 +85,15 @@
         "accent": "#06b6d4",
         "desc": "Generador interactivo de aplicaciones con editor y vista previa.",
         "tech": [
-          "React 19",
-          "Vite",
-          "Gemini API",
-          "Iframe"
+          "Brief con IA",
+          "Plantilla local",
+          "Preview aislada",
+          "Descargar HTML",
+          "Copiar código",
+          "Diseño adaptable"
         ],
         "category": "IA y agentes",
-        "status": "IA personal y BYOK gratuito preparados",
+        "status": "Editor y plantilla local + IA opcional",
         "secondary": "#d946ef",
         "paletteVerified": true,
         "stage": "pending",
@@ -100,14 +102,17 @@
       "target": "https://manuelalvarez.dev/app-generator/",
       "alternative": "https://msbross.me/app/app-generator/",
       "features": [
-        "Constructor web",
-        "Vista previa",
-        "IA configurable"
+        "Brief con IA",
+        "Plantilla local",
+        "Preview aislada",
+        "Descargar HTML",
+        "Copiar código",
+        "Diseño adaptable"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Modo público OpenRouter Free con clave propia solo durante la sesión, consentimiento y sin fallback de pago. DeepSeek personal permanece separado. Fuente recompilada y pruebas sin inferencia superadas; falta generación real con clave y cuota.",
+      "verification": "Plantilla interactiva local, edición, preview aislada y descarga. Asistencia gratuita para preparar el proyecto; generación extensa con proveedor propio.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -155,12 +160,12 @@
         "accent": "#3b82f6",
         "desc": "Entorno IAProd OS. Plataforma diferenciada del antiguo IAPuta OS.",
         "tech": [
-          "Interfaz de IA",
-          "Componentes del sistema",
-          "Integración pendiente de verificar"
+          "Conversación textual",
+          "Proveedor propio",
+          "Exportar y borrar"
         ],
         "category": "IA y agentes",
-        "status": "Vista previa sin backend",
+        "status": "Chat textual funcional + IA opcional",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "pending",
@@ -169,14 +174,14 @@
       "target": "https://manuelalvarez.dev/iaprod-os/",
       "alternative": null,
       "features": [
-        "Interfaz de IA",
-        "Componentes del sistema",
-        "Integración pendiente de verificar"
+        "Conversación textual",
+        "Proveedor propio",
+        "Exportar y borrar"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Vista previa con estética original, sin chat o voz simulados y sin acceso a claves compartidas. El backend no responde; se conserva el código original sin ejecutarlo.",
+      "verification": "Conversación y exportación de historial, con IA gratuita o proveedor propio. Voz y visión no se anuncian como activas.",
       "launch_label": "ABRIR VISTA PREVIA"
     },
     {
@@ -325,13 +330,14 @@
         "accent": "#4fc3f7",
         "desc": "Chat público con IA gratuita y protección antiabuso; la IA personal sigue separada.",
         "tech": [
-          "Python",
-          "Flask",
-          "Gemini API",
-          "SQLite"
+          "Cloudflare Workers AI",
+          "Llama 3.3 70B",
+          "D1",
+          "Turnstile",
+          "JavaScript/PWA"
         ],
         "category": "IA y agentes",
-        "status": "Backend público gratuito · en línea",
+        "status": "Backend público configurado",
         "secondary": "#ffd700",
         "paletteVerified": true,
         "stage": "partial",
@@ -347,7 +353,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Backend Cloudflare Free desplegado y verificado por HTTPS; interfaz pública y Turnstile comprobados. La inferencia real queda pendiente de verificación humana. Cuota gratuita compartida, sin pago.",
+      "verification": "Worker Cloudflare Free desplegado y verificado por HTTPS; interfaz pública y Turnstile comprobados. Inferencia real sujeta a la verificación humana y cuota del servicio.",
       "launch_label": "EJECUTAR CHAT"
     },
     {
@@ -366,7 +372,7 @@
           "Flujos de trabajo"
         ],
         "category": "IA y agentes",
-        "status": "Prototipo local",
+        "status": "Planificador multiagente local + IA opcional",
         "secondary": "#534bae",
         "paletteVerified": true,
         "stage": "demo",
@@ -382,7 +388,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Configuración de flujos y almacenamiento local; no existe evidencia de ejecución multiagente remota.",
+      "verification": "Roles, dependencias, plan validado y exportable. Asesoría IA gratuita por elección; no ejecuta acciones remotas ficticias.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -396,13 +402,15 @@
         "accent": "#d4af37",
         "desc": "Interfaz de asistente conversacional con LiveKit.",
         "tech": [
-          "LiveKit",
-          "Gemini 2.5",
-          "FastAPI",
-          "React 18"
+          "Widget de voz",
+          "Consulta de ejemplo",
+          "Carta interactiva",
+          "Estado de conexión",
+          "Privacidad de voz",
+          "Gestión independiente"
         ],
         "category": "IA y agentes",
-        "status": "Frontend voz disponible · sesión pendiente",
+        "status": "Frontend y widget de voz · conexión bajo demanda",
         "secondary": "#f9e29b",
         "paletteVerified": true,
         "stage": "pending",
@@ -411,14 +419,17 @@
       "target": "https://manuelalvarez.dev/nikolina/",
       "alternative": "https://msbross.me/MSB/apps/livekit-nikolina/",
       "features": [
-        "Conversación",
-        "Audio en directo",
-        "Servicio de voz"
+        "Widget de voz",
+        "Consulta de ejemplo",
+        "Carta interactiva",
+        "Estado de conexión",
+        "Privacidad de voz",
+        "Gestión independiente"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Portada, página de voz y widget oficial LiveKit accesibles. Sesión de voz, respuesta y cuota aún no verificadas; no se inició ninguna conversación.",
+      "verification": "Carta de muestra y widget oficial LiveKit; estados de carga y error reales. No se certifican conexión previa ni cifrado E2EE; sin reservas reales.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
@@ -437,7 +448,7 @@
           "Herramientas de desarrollo"
         ],
         "category": "IA y agentes",
-        "status": "Prototipo de configuración",
+        "status": "Compilador local + IA opcional",
         "secondary": "#1e293b",
         "paletteVerified": true,
         "stage": "demo",
@@ -453,7 +464,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Interfaz de configuración y monitor; runtime de orquestación no certificado.",
+      "verification": "Esquemas y relaciones JSON/Markdown reales; exportación y revisión de texto opcional por IA. No simula commits, despliegues ni operaciones remotas.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -540,7 +551,7 @@
           "Repositorio propio"
         ],
         "category": "IA y agentes",
-        "status": "Herramienta local · 2.4.1",
+        "status": "Compilador local operativo",
         "secondary": "#ff00ff",
         "paletteVerified": true,
         "stage": "local"
@@ -555,7 +566,7 @@
       "repo": "PromptCombo",
       "version": "2.4.1",
       "existing": false,
-      "verification": "Interfaz local con 8 familias, sugerencias por palabras clave y plantillas; no es un modelo generativo.",
+      "verification": "Generación de plantillas y artefactos en un archivo autónomo; las referencias de ejemplo forman parte de las plantillas, no son recursos rotos.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -574,7 +585,7 @@
           "Flujo de generación"
         ],
         "category": "IA y agentes",
-        "status": "Compilador local operativo",
+        "status": "Compilador local + IA opcional",
         "secondary": "#a855f7",
         "paletteVerified": true,
         "stage": "local",
@@ -590,7 +601,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Compilación real comprobada con entrada de prueba: generó un prompt estructurado de 19 comprobaciones. El motor local funciona sin cuenta o cuota. La cabecera indica conexión al proxy, pero la compilación real confirma uso local; Maestro IA y servidor no validados.",
+      "verification": "Compilación offline, validación y vista XML segura. Conexión IA pública gratuita explícita, estados veraces.",
       "launch_label": "ABRIR COMPILADOR"
     },
     {
@@ -609,7 +620,7 @@
           "Documentación"
         ],
         "category": "IA y agentes",
-        "status": "Herramienta de ingeniería",
+        "status": "Wizard local + IA opcional",
         "secondary": "#e7b15a",
         "paletteVerified": true,
         "stage": "local"
@@ -624,7 +635,7 @@
       "repo": "Agent-Sr-Smith",
       "version": null,
       "existing": false,
-      "verification": "Cinco pruebas oficiales del generador local aprobadas: scaffolding CLI, API local, biblioteca y proyectos móviles. Runtime autónomo remoto y descarga completa no certificados.",
+      "verification": "Generación de configuración y artefactos; asesoría pública gratuita o proveedor propio de coste cero, sin fingir ejecución de agentes remotos.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -643,7 +654,7 @@
           "Conectores bajo autorización"
         ],
         "category": "IA y agentes",
-        "status": "Herramienta local",
+        "status": "Herramienta local corregida",
         "secondary": "#22c373",
         "paletteVerified": true,
         "stage": "local"
@@ -658,7 +669,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Clasifica correo importado EML/TXT y aplica reglas locales. Sin conexión de buzones, IA remota ni envío de mensajes.",
+      "verification": "Clasificación y borradores locales, contadores coherentes. No envía correos ni datos personales de forma automática.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -705,12 +716,12 @@
         "accent": "#7c9bff",
         "desc": "Universal Intelligence Engine Platform y catálogo de recursos de IA.",
         "tech": [
-          "Recursos",
-          "Dive",
-          "Configuración de modelos"
+          "Constructor guiado",
+          "Grafo y exportación",
+          "Revisión IA opcional"
         ],
         "category": "IA y agentes",
-        "status": "Demo pública · BYOK",
+        "status": "Constructor guiado + revisión IA opcional",
         "secondary": "#22d3ee",
         "paletteVerified": true,
         "stage": "demo",
@@ -719,14 +730,14 @@
       "target": "https://manuelalvarez.dev/uiep/",
       "alternative": null,
       "features": [
-        "Recursos",
-        "Dive",
-        "Configuración de modelos"
+        "Constructor guiado",
+        "Grafo y exportación",
+        "Revisión IA opcional"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Demo pública y módulos WASM/Dive disponibles. Uso de modelos con claves propias, sin inferencia comprobada en esta revisión.",
+      "verification": "Tres contratos guiados, grafo de dependencias, detección de ciclos, JSON y ZIP, respaldo local. Revisión IA en página independiente con texto elegido y consentimiento.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -741,11 +752,11 @@
         "desc": "Interfaz espacial de desarrollo y visualización de dependencias.",
         "tech": [
           "Grafo de dependencias",
-          "Interfaz espacial",
+          "Visualización 2D y 3D",
           "Exploración del código"
         ],
         "category": "Soporte IT y desarrollo",
-        "status": "Visor publicado",
+        "status": "Grafo local 2D/3D y análisis de imports",
         "secondary": "#a855f7",
         "paletteVerified": true,
         "stage": "local"
@@ -754,13 +765,13 @@
       "alternative": null,
       "features": [
         "Grafo de dependencias",
-        "Interfaz espacial",
+        "Visualización 2D y 3D",
         "Exploración del código"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Interfaz espacial de exploración y grafo; no se ha verificado compilación de proyectos en servidor.",
+      "verification": "Grafo determinista y visualización 2D funcional sin WebGL; importa JS/TS y detecta referencias textuales localmente. No promete AST ni compilaciones remotas.",
       "launch_label": "ABRIR VISOR"
     },
     {
@@ -774,13 +785,15 @@
         "accent": "#00ffcc",
         "desc": "Entrenamiento de inglés técnico con lecciones, vocabulario y ejercicios.",
         "tech": [
-          "PWA",
-          "Node.js",
-          "Multi-LLM",
-          "Web Speech"
+          "Tutor gratuito",
+          "Listening y vocabulario",
+          "Role-play IT",
+          "Temario IT",
+          "PWA local",
+          "Datos de práctica"
         ],
         "category": "Formación y productividad",
-        "status": "Curso y ejercicios locales operativos",
+        "status": "Curso local + tutor IA gratuita",
         "secondary": "#00ff88",
         "paletteVerified": true,
         "stage": "local",
@@ -789,14 +802,17 @@
       "target": "https://msbross.me/app/it-english-coach/",
       "alternative": null,
       "features": [
-        "Reading",
-        "Listening",
-        "Temario técnico"
+        "Tutor gratuito",
+        "Listening y vocabulario",
+        "Role-play IT",
+        "Temario IT",
+        "PWA local",
+        "Datos de práctica"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Lección A1 y ejercicio de lectura comprobados: cuatro respuestas corregidas con explicación. Tutor IA opcional requiere clave propia; no se ha probado inferencia.",
+      "verification": "Doce módulos y ejercicios locales; tutor gratuito bajo consentimiento y verificación, además del soporte de proveedor propio. La disponibilidad depende de la cuota.",
       "launch_label": "ABRIR CURSO"
     },
     {
@@ -810,13 +826,15 @@
         "accent": "#14b8a6",
         "desc": "Directorio curado de herramientas y recursos de desarrollo.",
         "tech": [
-          "React 19",
-          "Vite 7",
-          "Tailwind",
-          "167 Tools"
+          "167 herramientas",
+          "Búsqueda por texto",
+          "Favoritos",
+          "Bento Grid",
+          "Temas visuales",
+          "Acceso web"
         ],
         "category": "Soporte IT y desarrollo",
-        "status": "Directorio publicado",
+        "status": "Directorio local actualizado",
         "secondary": "#22c55e",
         "paletteVerified": true,
         "stage": "local"
@@ -824,14 +842,17 @@
       "target": "https://manuelalvarez.dev/moko-tools/",
       "alternative": "https://msbross.me/app/moko-tools/",
       "features": [
-        "Directorio",
-        "Categorías",
-        "Herramientas"
+        "167 herramientas",
+        "Búsqueda por texto",
+        "Favoritos",
+        "Bento Grid",
+        "Temas visuales",
+        "Acceso web"
       ],
       "repo": "MOKO-TOOLS",
       "version": null,
       "existing": true,
-      "verification": "Directorio de 167 recursos y filtro por texto comprobados; la búsqueda Notion reduce los resultados correctamente. Cada recurso externo mantiene su propio acceso.",
+      "verification": "167 herramientas, quince categorías, búsqueda sin tildes y favoritos robustos; URLs HTTPS revisadas en formato; no se garantiza la actividad de cada tercero.",
       "launch_label": "ABRIR DIRECTORIO"
     },
     {
@@ -921,7 +942,7 @@
           "Google Play"
         ],
         "category": "Mística y bienestar",
-        "status": "Aplicación móvil · ficha Play",
+        "status": "Código actualizado · Play sin cambios",
         "secondary": "#a1cedc",
         "paletteVerified": true,
         "stage": "public"
@@ -936,7 +957,7 @@
       "repo": "CalendarioMaya-ManoElectricaAzul",
       "version": null,
       "existing": true,
-      "verification": "Versión móvil disponible mediante su ficha de Google Play; no se ha probado la instalación en esta revisión.",
+      "verification": "Fechas estrictas, día bisiesto y veinte glifos empaquetados en fuente; validación Expo web correcta. Publicación Google Play permanece en la versión anterior.",
       "launch_label": "ABRIR GOOGLE PLAY"
     },
     {
@@ -955,7 +976,7 @@
           "Noctario"
         ],
         "category": "Mística y bienestar",
-        "status": "v4.0.5 · backend en línea",
+        "status": "v4.0.6 · experiencia onírica",
         "secondary": "#66f7ee",
         "paletteVerified": true,
         "stage": "verified"
@@ -970,7 +991,7 @@
       "repo": "Dream_OS",
       "version": "4.0.5",
       "existing": false,
-      "verification": "Frontend publicado y endpoint de salud de IA responde; no se ha gastado cuota en una nueva interpretación.",
+      "verification": "Interpretación narrativa, 25 fuentes y 48 fichas ampliadas; 27 pruebas y Pages verificadas. Música, dictado, diseño y backend conservados.",
       "launch_label": "EJECUTAR APLICACIÓN"
     },
     {
@@ -1057,7 +1078,7 @@
           "Tiradas"
         ],
         "category": "Mística y bienestar",
-        "status": "Herramienta publicada",
+        "status": "Cálculo y lecturas locales corregidos",
         "secondary": "#e040fb",
         "paletteVerified": true,
         "stage": "local"
@@ -1072,7 +1093,7 @@
       "repo": "Tarot-Maya",
       "version": null,
       "existing": false,
-      "verification": "Tirada guía, reparto, revelación de cartas, resultado e historial comprobados en navegador aislado, sin consulta IA ni audio.",
+      "verification": "Fechas estrictas, 29/02 especial, oráculo y cálculo probados. Publicación verificada, sin consumo IA.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1091,7 +1112,7 @@
           "Práctica"
         ],
         "category": "Mística y bienestar",
-        "status": "Herramienta publicada",
+        "status": "Lecturas e historial locales corregidos",
         "secondary": "#f3e5ab",
         "paletteVerified": true,
         "stage": "local"
@@ -1106,7 +1127,7 @@
       "repo": "tarot-rws",
       "version": null,
       "existing": false,
-      "verification": "Carta diaria revelada, racha y persistencia de carta verificadas en pruebas locales, sin IA remota.",
+      "verification": "Historial con inserción de texto segura y barajado Fisher–Yates de 78 cartas; publicación verificada.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1126,7 +1147,7 @@
           "Cosmología"
         ],
         "category": "Mística y bienestar",
-        "status": "Web publicada",
+        "status": "Calendario local + asistente IA opcional",
         "secondary": "#00c8ff",
         "paletteVerified": true,
         "stage": "local"
@@ -1141,7 +1162,7 @@
       "repo": "TuEnergiaMaya",
       "version": null,
       "existing": true,
-      "verification": "Calculadora Kin validada sobre el bundle publicado: referencia, avance diario, día fuera de cuenta bisiesto y 365 fechas en rango 1–260. Servicios IA externos no probados.",
+      "verification": "Fecha estricta y 29/02 especial; asistente local y consulta IA pública gratuita voluntaria. 22 pruebas y despliegue web verificados, sin inferencia externa de prueba.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1190,13 +1211,15 @@
         "accent": "#f59e0b",
         "desc": "Narrador interactivo de cuentos personalizados con API propia.",
         "tech": [
-          "Next.js",
-          "BYOK",
-          "PWA",
-          "Web Speech API"
+          "Texto de cuentos",
+          "Ilustraciones",
+          "Voz de lectura",
+          "Experiencia audiovisual",
+          "Modo libro",
+          "PWA y biblioteca"
         ],
         "category": "Arte, música y diseño",
-        "status": "BYOK · generación por verificar",
+        "status": "Lectura local · generación en línea",
         "secondary": "#fbbf24",
         "paletteVerified": true,
         "stage": "pending",
@@ -1205,14 +1228,17 @@
       "target": "https://msbross.me/MSB/apps/cuentos-magicos/",
       "alternative": "https://manuelalvarez.dev/MSB/apps/cuentos-magicos/",
       "features": [
-        "Relatos",
-        "Imágenes",
-        "Audio"
+        "Texto de cuentos",
+        "Ilustraciones",
+        "Voz de lectura",
+        "Experiencia audiovisual",
+        "Modo libro",
+        "PWA y biblioteca"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Portada y creador accesibles; usa claves propias y consentimiento explícito. No se generó cuento. Algunos modelos de moderación e imagen tienen coste; comprobar el saldo propio antes de generar.",
+      "verification": "Generación de cuentos con proveedor compatible; lectura e historias guardadas localmente. No se anuncia generación totalmente offline.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -1302,7 +1328,7 @@
           "Mezcla e IA"
         ],
         "category": "Arte, música y diseño",
-        "status": "v1.9.0 · puente IA en línea",
+        "status": "v1.10.0 · estudio musical",
         "secondary": "#fe0369",
         "paletteVerified": true,
         "stage": "verified"
@@ -1317,7 +1343,7 @@
       "repo": "FoZ-SoundPro",
       "version": "1.9.0",
       "existing": false,
-      "verification": "App publicada; estado del puente de IA local confirmado. La generación de patrones no se probó de nuevo.",
+      "verification": "Controles individuales por loop, mezcla adaptable, demo editable, exportación WAV y recuperación de proyecto; verificado en producción.",
       "launch_label": "EJECUTAR APLICACIÓN"
     },
     {
@@ -1336,7 +1362,7 @@
           "Servicios"
         ],
         "category": "Arte, música y diseño",
-        "status": "Prototipo comercial",
+        "status": "Demostración comercial funcional",
         "secondary": "#ff4d00",
         "paletteVerified": true,
         "stage": "demo"
@@ -1351,7 +1377,7 @@
       "repo": "jartos-de-tu-pelo",
       "version": null,
       "existing": false,
-      "verification": "Filtros de servicios y galería interactiva verificados; contenido, fotos, datos de negocio y textos legales provisionales. Reserva online pendiente; demo comercial independiente de JartosDTo.",
+      "verification": "Servicios y galería de muestra, consulta local de barbería o DJ copiable/descargable. Sin datos reales, envíos ni citas confirmadas.",
       "launch_label": "ABRIR DEMO"
     },
     {
@@ -1370,7 +1396,7 @@
           "Exploración"
         ],
         "category": "Arte, música y diseño",
-        "status": "Visor publicado",
+        "status": "Visor 3D y fototeca adaptable",
         "secondary": "#3ee2b2",
         "paletteVerified": true,
         "stage": "local"
@@ -1385,7 +1411,7 @@
       "repo": "Mequi3D",
       "version": null,
       "existing": false,
-      "verification": "Fototeca corregida: 440 referencias en categorías y paginación por lotes de 80. Apertura, filtros y visor fotográfico verificados en pruebas locales. Render 3D físico del dispositivo pendiente.",
+      "verification": "Fototeca, navegación y alternativa visual con imágenes cuando WebGL no está disponible; no simula un entorno 3D activo.",
       "launch_label": "ABRIR VISOR"
     },
     {
@@ -1404,7 +1430,7 @@
           "Organización"
         ],
         "category": "Formación y productividad",
-        "status": "Herramienta local",
+        "status": "Planificación de turnos local",
         "secondary": "#34c759",
         "paletteVerified": true,
         "stage": "local"
@@ -1419,7 +1445,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Planificación con almacenamiento del navegador. No se ha verificado sincronización externa.",
+      "verification": "Semilla vacía por defecto, ejemplos ficticios opcionales, extras dentro de jornada y parámetros ajustables. Almacenamiento local, sin sincronización prometida.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -1433,13 +1459,15 @@
         "accent": "#10b981",
         "desc": "Herramienta de práctica de exposiciones orales en el navegador.",
         "tech": [
-          "PWA",
-          "Speech API",
-          "Vision API",
-          "JavaScript"
+          "Práctica oral",
+          "Práctica textual",
+          "Evaluación",
+          "Métricas locales",
+          "Acceso web",
+          "Cronómetro"
         ],
         "category": "Formación y productividad",
-        "status": "Práctica local",
+        "status": "Práctica local de voz o texto",
         "secondary": "#f59e0b",
         "paletteVerified": true,
         "stage": "local"
@@ -1447,14 +1475,17 @@
       "target": "https://api.msbross.me/app/expositator-rte/",
       "alternative": "https://manuelalvarez.dev/MSB/apps/expositator-rte/",
       "features": [
-        "Exposición oral",
+        "Práctica oral",
+        "Práctica textual",
         "Evaluación",
-        "Interacción"
+        "Métricas locales",
+        "Acceso web",
+        "Cronómetro"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Interfaz de práctica accesible. El navegador de comprobación no dispone de cámara/micrófono autorizados; falta verificar grabación física y evaluación IA remota.",
+      "verification": "Ejercicio de práctica textual sin cámara/micrófono, manejo de compatibilidad y reconocimiento opcional. Proveedor propio para evaluación con consentimiento.",
       "launch_label": "ABRIR PRÁCTICA"
     },
     {
@@ -1502,13 +1533,15 @@
         "accent": "#06b6d4",
         "desc": "Herramienta de gestión y organización de tareas.",
         "tech": [
-          "React 18",
-          "MUI 5",
-          "Zustand",
-          "PWA"
+          "Gestión de tareas",
+          "Recordatorios locales",
+          "WhatsApp opcional",
+          "Dashboard",
+          "Búsqueda y filtros",
+          "Copia JSON"
         ],
         "category": "Formación y productividad",
-        "status": "Herramienta local",
+        "status": "Gestor local y copias JSON",
         "secondary": "#d946ef",
         "paletteVerified": true,
         "stage": "local"
@@ -1516,14 +1549,17 @@
       "target": "https://msbross.me/app/taskflow/",
       "alternative": "https://manuelalvarez.dev/MSB/apps/taskflow/",
       "features": [
-        "Tareas",
-        "Categorías",
-        "Organización"
+        "Gestión de tareas",
+        "Recordatorios locales",
+        "WhatsApp opcional",
+        "Dashboard",
+        "Búsqueda y filtros",
+        "Copia JSON"
       ],
       "repo": "TaskFlowPro",
       "version": null,
       "existing": true,
-      "verification": "Creación de misión y formulario de tarea comprobados en navegador, sin guardar datos de prueba. Gestión local; WhatsApp y servicios remotos no validados.",
+      "verification": "Tareas y recordatorios locales, exportación e importación con validación y confirmación; no exporta teléfonos ni claves.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -1581,7 +1617,7 @@
           "Escáner"
         ],
         "category": "Negocio y gestión",
-        "status": "Frontend recuperado · catálogo abierto",
+        "status": "Perfumería real + IA opcional",
         "secondary": "#955be3",
         "paletteVerified": true,
         "stage": "partial",
@@ -1597,7 +1633,7 @@
       "repo": "https://github.com/manu-alvarez/MSB/tree/main/apps/perfume-ean",
       "version": "Recuperación 2026.12.29",
       "existing": true,
-      "verification": "Estilos originales recuperados del navegador; interfaz y búsqueda reconstruidas. Consultas por nombre y EAN verificadas en la fuente Open Beauty Facts. Cobertura parcial; perfil olfativo, enriquecimiento IA y backend original pendientes. Escáner incluido, sin prueba de cámara física.",
+      "verification": "Búsqueda EAN y texto filtrada a fragancias, tres perfiles documentados por fabricante; IA explica notas verificadas al consultarla.",
       "launch_label": "ABRIR L’ESSENCE"
     },
     {
@@ -1611,13 +1647,15 @@
         "accent": "#ff6600",
         "desc": "Simulación operativa de gestión de una estación de servicio.",
         "tech": [
-          "PWA",
-          "FastAPI",
-          "SQLite",
-          "Service Worker"
+          "Inventario de ejemplo",
+          "Checklists",
+          "Turnos",
+          "Incidencias",
+          "Indicadores",
+          "Ayuda IA opcional"
         ],
         "category": "Negocio y gestión",
-        "status": "Demo local · sin sincronización",
+        "status": "Gestión local + IA opcional",
         "secondary": "#fd9958",
         "paletteVerified": true,
         "stage": "demo",
@@ -1626,14 +1664,17 @@
       "target": "https://api.msbross.me/app/gas-station/",
       "alternative": "https://manuelalvarez.dev/MSB/apps/gas-station/",
       "features": [
-        "Operaciones",
-        "Gestión",
-        "PWA"
+        "Inventario de ejemplo",
+        "Checklists",
+        "Turnos",
+        "Incidencias",
+        "Indicadores",
+        "Ayuda IA opcional"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "El frontal del VPS utiliza almacenamiento del navegador. La demo de GitHub es también local y dispone de recuperación de datos. El backend FastAPI/SQLite existe como código fuente, pero no está conectado a esta demo.",
+      "verification": "Checklist coherente por día y turno; operación ficticia local, paneles e IA de ayuda optativa sin usar datos privados.",
       "launch_label": "EJECUTAR DEMO"
     },
     {
@@ -1647,13 +1688,15 @@
         "accent": "#3b82f6",
         "desc": "Simulación local de procesos industriales, mantenimiento y operaciones.",
         "tech": [
-          "FastAPI",
-          "React",
-          "Tailwind",
-          "SQLite"
+          "Operaciones de ejemplo",
+          "Simulación",
+          "Estados",
+          "Respaldo",
+          "Panel industrial",
+          "Ayuda IA opcional"
         ],
         "category": "Negocio y gestión",
-        "status": "Demo local · sin sincronización",
+        "status": "Simulador local + IA opcional",
         "secondary": "#06b6d4",
         "paletteVerified": true,
         "stage": "demo",
@@ -1662,14 +1705,17 @@
       "target": "https://api.msbross.me/app/industrialpro/",
       "alternative": null,
       "features": [
-        "Procesos",
-        "Mantenimiento",
-        "Gestión"
+        "Operaciones de ejemplo",
+        "Simulación",
+        "Estados",
+        "Respaldo",
+        "Panel industrial",
+        "Ayuda IA opcional"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "El frontal del VPS utiliza datos de muestra y almacenamiento local en el navegador; no se sincroniza. El backend FastAPI/SQLite existente no está conectado a esta versión y la alternativa antigua API no es un respaldo funcional.",
+      "verification": "Temporizador, acceso directo a simulación y respaldo local; ningún control de maquinaria real. Ayuda IA optativa.",
       "launch_label": "EJECUTAR DEMO"
     },
     {
@@ -1683,13 +1729,15 @@
         "accent": "#00f7e5",
         "desc": "Herramientas logísticas, IA de texto e imágenes, búsqueda web Tavily y catálogo oficial europeo.",
         "tech": [
-          "React 19",
-          "TypeScript",
-          "Supabase",
-          "Tavily"
+          "Análisis IA",
+          "Comparación de tarifas",
+          "Calculadora CBM",
+          "Contenedor",
+          "Rastreo buques",
+          "Búsqueda y documentación"
         ],
         "category": "Negocio y gestión",
-        "status": "Búsqueda, texto e imagen activos",
+        "status": "Logística · calculadora y búsqueda",
         "secondary": "#87fff3",
         "paletteVerified": true,
         "stage": "partial"
@@ -1697,14 +1745,17 @@
       "target": "https://manuelalvarez.dev/logisearch/",
       "alternative": "https://msbross.me/apps/logisearch/",
       "features": [
-        "Búsqueda web Tavily",
+        "Análisis IA",
+        "Comparación de tarifas",
         "Calculadora CBM",
-        "Catálogo UE y generación"
+        "Contenedor",
+        "Rastreo buques",
+        "Búsqueda y documentación"
       ],
       "repo": "LogiSearch",
       "version": null,
       "existing": true,
-      "verification": "Backend texto, imagen y búsqueda en línea; cuenta Tavily Researcher gratuita y clave dedicada confirmadas. Catálogo oficial europeo directo; no se certifican integraciones de transporte no verificadas.",
+      "verification": "Calculadora CBM con plano escalado, altura/puerta/carga útil y distribución de pallets; Tavily y catálogo UE disponibles. Tracking de transportistas no certificado.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1718,28 +1769,29 @@
         "accent": "#64748b",
         "desc": "Caso de estudio de gestión de almacén y operaciones.",
         "tech": [
-          "Trello",
-          "Kanban",
-          "Operaciones",
-          "Supply Chain"
+          "Gestión de pedidos",
+          "Picking y packing",
+          "Indicadores",
+          "Tablero de referencia"
         ],
         "category": "Negocio y gestión",
-        "status": "Caso de estudio",
+        "status": "Kanban interactivo de demostración",
         "secondary": "#94a3b8",
         "paletteVerified": false,
         "stage": "public"
       },
-      "target": "https://trello.com/b/IRVpzuUt/logitrack-operaciones-de-almacen",
-      "alternative": null,
+      "target": "https://manuelalvarez.dev/MSB/apps/logitrack-almacen/",
+      "alternative": "https://trello.com/b/IRVpzuUt/logitrack-operaciones-de-almacen",
       "features": [
-        "Almacén",
-        "Kanban",
-        "Operaciones"
+        "Gestión de pedidos",
+        "Picking y packing",
+        "Indicadores",
+        "Tablero de referencia"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Documentación de operaciones de almacén y tablero de referencia; no es una aplicación de producción.",
+      "verification": "Tablero local de práctica con estados editables y métricas calculadas, sin depender de un tablero privado. Trello histórico como referencia.",
       "launch_label": "ABRIR CASO DE ESTUDIO"
     },
     {
@@ -1753,12 +1805,13 @@
         "accent": "#d81e05",
         "desc": "Demostración interactiva de peritación y gestión documental con datos ficticios.",
         "tech": [
-          "OCR",
-          "Peritación",
-          "Gestión documental"
+          "Desglose calculado",
+          "Expedientes de ejemplo",
+          "OCR simulado",
+          "Informe ficticio"
         ],
         "category": "Negocio y gestión",
-        "status": "Demostración pública · sin clave",
+        "status": "Demo de peritación local",
         "secondary": "#00f0ff",
         "paletteVerified": true,
         "stage": "demo",
@@ -1767,14 +1820,15 @@
       "target": "/mapfre/demo/",
       "alternative": null,
       "features": [
+        "Desglose calculado",
+        "Expedientes de ejemplo",
         "OCR simulado",
-        "Análisis de expedientes de ejemplo",
-        "Informe de prueba"
+        "Informe ficticio"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Demostración autónoma recuperada del diseño original. No contiene datos personales, no conecta a MAPFRE y no emite dictámenes reales.",
+      "verification": "Importación de texto ficticio y cálculo de desglose, indicadores derivados de ejemplos, OCR simulado e informe de muestra sin validez. No conecta a MAPFRE.",
       "launch_label": "EJECUTAR DEMO"
     },
     {
@@ -1822,13 +1876,15 @@
         "accent": "#f43f5e",
         "desc": "Demostración de interfaz ERP para perfumería con datos de muestra.",
         "tech": [
-          "ERP",
-          "Prisma",
-          "Next.js",
-          "B2B Trading"
+          "Catálogo ERP demo",
+          "Inventario de ejemplo",
+          "Socios de muestra",
+          "Cotizador local",
+          "Tipo de cambio estimativo",
+          "IA opcional"
         ],
         "category": "Negocio y gestión",
-        "status": "Demo · datos de ejemplo",
+        "status": "ERP demo + cotizador independiente",
         "secondary": "#fb7185",
         "paletteVerified": true,
         "stage": "demo",
@@ -1837,14 +1893,17 @@
       "target": "https://api.msbross.me/app/perfume-trading/",
       "alternative": "https://manuelalvarez.dev/MSB/apps/perfume-trading/",
       "features": [
-        "ERP",
-        "Catálogo",
-        "Gestión B2B"
+        "Catálogo ERP demo",
+        "Inventario de ejemplo",
+        "Socios de muestra",
+        "Cotizador local",
+        "Tipo de cambio estimativo",
+        "IA opcional"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Muestra de precios y conversión USD/EUR funcionales en la interfaz. Datos de demostración sin cuenta; ERP persistente y operación comercial no validados.",
+      "verification": "ERP de muestra conservado, cotizador local con parámetros ajustables, importes estimativos y exportación sin validez comercial. IA opcional en cotizador.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -1858,13 +1917,15 @@
         "accent": "#c4b5fd",
         "desc": "Web y presentación del restaurante Atenea.",
         "tech": [
-          "HTML5",
-          "CSS3",
-          "JavaScript",
-          "Reservas"
+          "Menú interactivo",
+          "Reserva telefónica",
+          "Preparación de consulta",
+          "Diseño inmersivo",
+          "Adaptación móvil",
+          "Contacto directo"
         ],
         "category": "Negocio y gestión",
-        "status": "Web informativa · reservas pendientes",
+        "status": "Web informativa · reserva telefónica",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "public"
@@ -1872,14 +1933,17 @@
       "target": "https://manuelalvarez.dev/web-restaurante-atenea/",
       "alternative": "https://msbross.me/app/web-restaurante-atenea/",
       "features": [
-        "Presentación",
-        "Menú",
-        "Reservas"
+        "Menú interactivo",
+        "Reserva telefónica",
+        "Preparación de consulta",
+        "Diseño inmersivo",
+        "Adaptación móvil",
+        "Contacto directo"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Carta, navegación, imágenes y contacto público accesibles. Formulario de reservas y voz deshabilitados hasta verificar el servidor; no simula confirmaciones ni envía claves compartidas.",
+      "verification": "Carta y contacto, consulta local de fecha/servicio/comensales, llamada al teléfono existente. No simula reservas web ni voz.",
       "launch_label": "ABRIR WEB"
     },
     {
@@ -1893,10 +1957,12 @@
         "accent": "#ff6b0a",
         "desc": "Interfaz de análisis deportivo y herramientas de consulta.",
         "tech": [
-          "React 19",
-          "MUI 7",
-          "Framer Motion",
-          "API-Football"
+          "Datos deportivos",
+          "Cuotas implícitas",
+          "Filtros",
+          "Información histórica",
+          "Estado de datos",
+          "Backend separado"
         ],
         "category": "Investigación y datos",
         "status": "Datos deportivos pendientes de validación",
@@ -1908,14 +1974,17 @@
       "target": "https://manuelalvarez.dev/combipro/",
       "alternative": null,
       "features": [
-        "Agenda",
-        "Análisis",
-        "Datos deportivos"
+        "Datos deportivos",
+        "Cuotas implícitas",
+        "Filtros",
+        "Información histórica",
+        "Estado de datos",
+        "Backend separado"
       ],
       "repo": "CombiPro",
       "version": null,
       "existing": true,
-      "verification": "Los servicios Calendar, Quotes y Explain admiten solo el dominio canónico manuelalvarez.dev; se ha corregido el acceso desde el catálogo. Las consultas de datos e inferencia no se han probado.",
+      "verification": "Filtros de cuotas implícitas sin etiquetas de certeza. No se certifican datos en directo ni probabilidades de victoria.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
@@ -1929,13 +1998,15 @@
         "accent": "#d4af37",
         "desc": "Comparador de ofertas introducidas por ti, con cálculo real de precio total. Búsqueda externa pendiente.",
         "tech": [
-          "Next.js 16",
-          "Tavily API",
-          "Groq Llama",
-          "Gemini API"
+          "Comparación manual",
+          "Total calculado",
+          "Búsqueda externa",
+          "Proveedores",
+          "Planificador",
+          "Backend"
         ],
         "category": "Investigación y datos",
-        "status": "Comparador operativo · búsqueda pendiente",
+        "status": "Comparador local + búsqueda externa",
         "secondary": "#00e5ff",
         "paletteVerified": true,
         "stage": "partial",
@@ -1945,13 +2016,16 @@
       "alternative": null,
       "features": [
         "Comparación manual",
-        "Precio total con portes",
-        "Búsqueda externa pendiente"
+        "Total calculado",
+        "Búsqueda externa",
+        "Proveedores",
+        "Planificador",
+        "Backend"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Backend Next.js desplegado y persistente. Comparador manual y cálculo de importes comprobados; fuentes de búsqueda y viajes pendientes de proveedor.",
+      "verification": "Comparación manual de precios y enlaces de búsqueda externos bajo elección. API interna actualmente sin búsqueda activa, sin inventar resultados.",
       "launch_label": "EJECUTAR COMPARADOR"
     },
     {
@@ -1970,7 +2044,7 @@
           "Audiovisual"
         ],
         "category": "Investigación y datos",
-        "status": "Frontend verificado",
+        "status": "Archivo documental actualizado",
         "secondary": "#fbbf24",
         "paletteVerified": true,
         "stage": "verified"
@@ -1985,7 +2059,7 @@
       "repo": "Conspiracy-Projects",
       "version": null,
       "existing": false,
-      "verification": "14 proyectos cargados en navegador; búsqueda y cronología probadas. Fondos rotos reparados y PWA aislada.",
+      "verification": "Catorce fichas clasificadas; fuentes primarias verificadas cuando existen y distinción entre documentación, hipótesis y testimonios no corroborados.",
       "launch_label": "EJECUTAR APLICACIÓN"
     },
     {
@@ -2004,7 +2078,7 @@
           "Backtesting"
         ],
         "category": "Investigación y datos",
-        "status": "Auditoría estadística operativa",
+        "status": "Auditoría estadística histórica",
         "secondary": "#c0aaff",
         "paletteVerified": true,
         "stage": "verified",
@@ -2020,7 +2094,7 @@
       "repo": null,
       "version": "0.9.5",
       "existing": false,
-      "verification": "Versión 0.9.5 pública. Análisis retrospectivo comprobado con 74 sorteos evaluados, cálculos probabilísticos y datos de Euromillones y EuroDreams actualizados. Otros históricos son parciales; no predice resultados futuros.",
+      "verification": "Análisis descriptivo de 1.096 registros Bonoloto del conjunto histórico hasta el 13/12/2026. No representa datos en directo ni permite anticipar premios.",
       "launch_label": "ABRIR LABORATORIO"
     }
   ],
