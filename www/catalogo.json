@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.29.13",
-  "families": 61,
-  "cards": 58,
-  "projects_services": 57,
+  "version": "2026.12.29.14",
+  "families": 59,
+  "cards": 56,
+  "projects_services": 55,
   "navigation_structures": 3,
   "items": [
     {
@@ -14,14 +14,14 @@
         "name": "Agent Forge",
         "badge": "AGENT DESIGN",
         "accent": "#feb43a",
-        "desc": "Constructor local de perfiles, instrucciones y diseño de agentes.",
+        "desc": "Diseño y generación de perfiles de agentes.",
         "tech": [
-          "Generación de agentes",
-          "Diseño de instrucciones",
-          "Configuración de perfiles"
+          "ADN de agente",
+          "Instrucciones",
+          "Revisión IA"
         ],
         "category": "IA y agentes",
-        "status": "Constructor local + IA opcional",
+        "status": "Constructor local + IA estructurada",
         "secondary": "#ffca46",
         "paletteVerified": true,
         "stage": "local"
@@ -29,14 +29,14 @@
       "target": "https://manuelalvarez.dev/agent-forge/",
       "alternative": null,
       "features": [
-        "Generación de agentes",
-        "Diseño de instrucciones",
-        "Configuración de perfiles"
+        "ADN de agente",
+        "Instrucciones",
+        "Revisión IA"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Compilación de perfil, instrucciones y artefactos; revisión de configuración por IA gratuita con consentimiento. Exportación local conservada.",
+      "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -48,14 +48,15 @@
         "name": "AI Agent Builder PRO",
         "badge": "AGENT BUILDER",
         "accent": "#6366f1",
-        "desc": "Constructor de agentes con conexión explícita a modelos gratuitos y locales.",
+        "desc": "Editor y constructor de perfiles de agentes.",
         "tech": [
-          "Configuración de agentes",
-          "Diseño de instrucciones",
-          "Flujo de creación"
+          "Perfil de agente",
+          "Validación local",
+          "Consulta IA",
+          "Exportación"
         ],
         "category": "IA y agentes",
-        "status": "Editor y prueba textual + IA opcional",
+        "status": "Editor + construcción con IA",
         "secondary": "#818cf8",
         "paletteVerified": true,
         "stage": "pending",
@@ -64,14 +65,15 @@
       "target": "https://manuelalvarez.dev/ai-agent-builder-pro/",
       "alternative": null,
       "features": [
-        "Configuración de agentes",
-        "Diseño de instrucciones",
-        "Flujo de creación"
+        "Perfil de agente",
+        "Validación local",
+        "Consulta IA",
+        "Exportación"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Validación local de configuración, importación protegida y prueba textual con proveedor gratuito o propio; no equivale a ejecución autónoma.",
+      "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con proveedor gratuito o propio.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -83,17 +85,16 @@
         "name": "App Generator",
         "badge": "DEV AI",
         "accent": "#06b6d4",
-        "desc": "Generador interactivo de aplicaciones con editor y vista previa.",
+        "desc": "Constructor visual de aplicaciones y prototipos.",
         "tech": [
-          "Brief con IA",
-          "Plantilla local",
-          "Preview aislada",
-          "Descargar HTML",
-          "Copiar código",
-          "Diseño adaptable"
+          "Brief de proyecto",
+          "Tablero con IA",
+          "Compilador HTML",
+          "Vista previa",
+          "Exportación"
         ],
         "category": "IA y agentes",
-        "status": "Editor y plantilla local + IA opcional",
+        "status": "Editor + generación de tablero IA",
         "secondary": "#d946ef",
         "paletteVerified": true,
         "stage": "pending",
@@ -102,17 +103,16 @@
       "target": "https://manuelalvarez.dev/app-generator/",
       "alternative": "https://msbross.me/app/app-generator/",
       "features": [
-        "Brief con IA",
-        "Plantilla local",
-        "Preview aislada",
-        "Descargar HTML",
-        "Copiar código",
-        "Diseño adaptable"
+        "Brief de proyecto",
+        "Tablero con IA",
+        "Compilador HTML",
+        "Vista previa",
+        "Exportación"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Plantilla interactiva local, edición, preview aislada y descarga. Asistencia gratuita para preparar el proyecto; generación extensa con proveedor propio.",
+      "verification": "La IA propone un JSON de tablero validado y el compilador local genera HTML interactivo, editable, con vista previa y descarga. BYOK libre conservado.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -158,64 +158,34 @@
         "name": "IAProd OS",
         "badge": "IA OS",
         "accent": "#3b82f6",
-        "desc": "Entorno IAProd OS. Plataforma diferenciada del antiguo IAPuta OS.",
+        "desc": "IAProd OS: entorno unificado que incorpora las funciones públicas recuperadas de IAPuta OS.",
         "tech": [
-          "Conversación textual",
-          "Proveedor propio",
-          "Exportar y borrar"
+          "Conversación IA",
+          "Dictado y lectura",
+          "Visión",
+          "Repositorios",
+          "Plan de desarrollo"
         ],
         "category": "IA y agentes",
-        "status": "Chat textual funcional + IA opcional",
+        "status": "Asistente IA + voz, visión y repositorios",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
-        "stage": "pending",
-        "originalCategory": "IA y agentes"
+        "stage": "partial"
       },
       "target": "https://manuelalvarez.dev/iaprod-os/",
       "alternative": null,
       "features": [
-        "Conversación textual",
-        "Proveedor propio",
-        "Exportar y borrar"
+        "Conversación IA",
+        "Dictado y lectura",
+        "Visión",
+        "Repositorios",
+        "Plan de desarrollo"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Conversación y exportación de historial, con IA gratuita o proveedor propio. Voz y visión no se anuncian como activas.",
+      "verification": "Texto gratuito, historial, voz según navegador, visión con proveedor gratuito propio, lectura GitHub pública y ZIP fijado al commit con plan de desarrollo. No accede a correo, memoria ni ejecución remota privados.",
       "launch_label": "ABRIR VISTA PREVIA"
-    },
-    {
-      "id": 6,
-      "name": "IAPuta OS",
-      "card": {
-        "href": "/iaputa-os/",
-        "icon": "🤖",
-        "name": "IAPuta OS",
-        "badge": "HISTÓRICO",
-        "accent": "#00d4ff",
-        "desc": "Proyecto histórico de asistente IA soberano. No está en servicio.",
-        "tech": [
-          "Proyecto histórico",
-          "Documentación"
-        ],
-        "category": "Archivo de proyectos",
-        "status": "Histórico · cerrado",
-        "secondary": "#a855f7",
-        "paletteVerified": true,
-        "stage": "historical"
-      },
-      "target": null,
-      "alternative": null,
-      "features": [
-        "Asistente IA",
-        "Interfaz 3D",
-        "Histórico del desarrollo"
-      ],
-      "repo": null,
-      "version": null,
-      "existing": true,
-      "verification": "Proyecto cerrado por decisión del propietario; ficha de referencia, sin ejecución ni reactivación.",
-      "launch_label": null
     },
     {
       "id": 7,
@@ -224,31 +194,38 @@
         "href": "/jartosdto/",
         "icon": "🧠",
         "name": "JartosDTo",
-        "badge": "HISTÓRICO",
+        "badge": "AI",
         "accent": "#f43f5e",
-        "desc": "Plataforma anterior de chat IA y RAG. Proyecto cerrado.",
+        "desc": "Asistente conversacional recuperado con IA gratuita y documentos textuales.",
         "tech": [
-          "Proyecto histórico",
-          "Documentación"
+          "Chat IA real",
+          "Adjuntos textuales",
+          "Historial local",
+          "Dictado y lectura",
+          "Markdown",
+          "Código"
         ],
-        "category": "Archivo de proyectos",
-        "status": "Histórico · cerrado",
+        "category": "IA y agentes",
+        "status": "Chat IA + documentos locales",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
-        "stage": "historical"
+        "stage": "partial"
       },
-      "target": null,
+      "target": "https://api.msbross.me/app/jartosdto/",
       "alternative": null,
       "features": [
-        "Chat IA",
-        "RAG",
-        "Histórico del desarrollo"
+        "Chat IA real",
+        "Adjuntos textuales",
+        "Historial local",
+        "Dictado y lectura",
+        "Markdown",
+        "Código"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Proyecto cerrado por decisión del propietario; ficha de referencia, sin ejecución ni reactivación.",
-      "launch_label": null
+      "verification": "Conversación con modelo real, historial local, adjuntos TXT/CSV/Markdown revisables, dictado y lectura según navegador, Markdown, copia y descarga. La edición pública no ejecuta código de terceros ni comparte RAG privado.",
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 8,
@@ -330,30 +307,27 @@
         "accent": "#4fc3f7",
         "desc": "Chat público con IA gratuita y protección antiabuso; la IA personal sigue separada.",
         "tech": [
-          "Cloudflare Workers AI",
-          "Llama 3.3 70B",
-          "D1",
-          "Turnstile",
-          "JavaScript/PWA"
+          "Gemma 4",
+          "Granite",
+          "Workers AI Free"
         ],
         "category": "IA y agentes",
-        "status": "Backend público configurado",
+        "status": "IA pública verificada",
         "secondary": "#ffd700",
         "paletteVerified": true,
-        "stage": "partial",
-        "originalCategory": "IA y agentes"
+        "stage": "partial"
       },
       "target": "https://manuelalvarez.dev/msbross-chat/",
       "alternative": null,
       "features": [
-        "Llama 3.3 70B",
-        "Workers AI Free",
-        "Sesión personal opcional"
+        "Gemma 4",
+        "Granite",
+        "Workers AI Free"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Worker Cloudflare Free desplegado y verificado por HTTPS; interfaz pública y Turnstile comprobados. Inferencia real sujeta a la verificación humana y cuota del servicio.",
+      "verification": "Worker Free, respuesta real Gemma 4 verificada desde UIEP; Granite de respaldo. La cuota y disponibilidad son compartidas por el servicio público, sin claves personales.",
       "launch_label": "EJECUTAR CHAT"
     },
     {
@@ -400,36 +374,35 @@
         "name": "Nikolina",
         "badge": "VOICE AI",
         "accent": "#d4af37",
-        "desc": "Interfaz de asistente conversacional con LiveKit.",
+        "desc": "Nikolina: voz, carta y paneles públicos de gestión de demostración en una sola plataforma.",
         "tech": [
-          "Widget de voz",
-          "Consulta de ejemplo",
+          "Asistente de voz",
           "Carta interactiva",
+          "Admin demo",
+          "Dev demo",
           "Estado de conexión",
-          "Privacidad de voz",
-          "Gestión independiente"
+          "Gestión real"
         ],
         "category": "IA y agentes",
-        "status": "Frontend y widget de voz · conexión bajo demanda",
+        "status": "Voz + Admin y Dev públicos",
         "secondary": "#f9e29b",
         "paletteVerified": true,
-        "stage": "pending",
-        "originalCategory": "IA y agentes"
+        "stage": "demo"
       },
       "target": "https://manuelalvarez.dev/nikolina/",
       "alternative": "https://msbross.me/MSB/apps/livekit-nikolina/",
       "features": [
-        "Widget de voz",
-        "Consulta de ejemplo",
+        "Asistente de voz",
         "Carta interactiva",
+        "Admin demo",
+        "Dev demo",
         "Estado de conexión",
-        "Privacidad de voz",
-        "Gestión independiente"
+        "Gestión real"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Carta de muestra y widget oficial LiveKit; estados de carga y error reales. No se certifican conexión previa ni cifrado E2EE; sin reservas reales.",
+      "verification": "Carta de muestra, widget LiveKit y dos paneles accesibles sin clave con datos ficticios aislados. Gestión real permanece autenticada. No se simulan reservas reales.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
@@ -679,31 +652,38 @@
         "href": "/traductor-pro/",
         "icon": "🌐",
         "name": "Traductor PRO",
-        "badge": "HISTÓRICO",
+        "badge": "AI",
         "accent": "#10b981",
-        "desc": "Traductor neural multiproveedor, conservado como proyecto histórico.",
+        "desc": "Traductor PRO: traducción multilingüe, resumen y análisis con IA.",
         "tech": [
-          "Proyecto histórico",
-          "Documentación"
+          "Traducción",
+          "Dictado y lectura",
+          "OCR y documentos",
+          "Historial y favoritos",
+          "Resumen y análisis",
+          "Especificaciones"
         ],
-        "category": "Archivo de proyectos",
-        "status": "Histórico · cerrado",
+        "category": "IA y agentes",
+        "status": "Traducción IA + OCR y documentos",
         "secondary": "#00ffff",
         "paletteVerified": true,
-        "stage": "historical"
+        "stage": "partial"
       },
-      "target": null,
+      "target": "https://manuelalvarez.dev/traductor-pro/",
       "alternative": null,
       "features": [
         "Traducción",
-        "OCR",
-        "Histórico del desarrollo"
+        "Dictado y lectura",
+        "OCR y documentos",
+        "Historial y favoritos",
+        "Resumen y análisis",
+        "Especificaciones"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Proyecto cerrado por decisión del propietario; ficha de referencia, sin ejecución ni reactivación.",
-      "launch_label": null
+      "verification": "Traducción, resumen, análisis de texto, extracción local PDF/DOCX/TXT y OCR, historial y favoritos. Dictado y lectura según navegador. Cada consulta pública requiere consentimiento y cuota disponible.",
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 21,
@@ -718,10 +698,10 @@
         "tech": [
           "Constructor guiado",
           "Grafo y exportación",
-          "Revisión IA opcional"
+          "IA estructurada"
         ],
         "category": "IA y agentes",
-        "status": "Constructor guiado + revisión IA opcional",
+        "status": "Contratos validados + generación IA",
         "secondary": "#22d3ee",
         "paletteVerified": true,
         "stage": "demo",
@@ -732,12 +712,12 @@
       "features": [
         "Constructor guiado",
         "Grafo y exportación",
-        "Revisión IA opcional"
+        "IA estructurada"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Tres contratos guiados, grafo de dependencias, detección de ciclos, JSON y ZIP, respaldo local. Revisión IA en página independiente con texto elegido y consentimiento.",
+      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -1071,14 +1051,14 @@
         "name": "Tarot Maya",
         "badge": "TAROT MAYA",
         "accent": "#00e5ff",
-        "desc": "Exploración del Tzolkin, oráculo y tiradas.",
+        "desc": "Tarot Maya con calendario y lecturas locales coherentes.",
         "tech": [
           "Tzolkin",
           "Oráculo",
           "Tiradas"
         ],
         "category": "Mística y bienestar",
-        "status": "Cálculo y lecturas locales corregidos",
+        "status": "Calendario sincronizado",
         "secondary": "#e040fb",
         "paletteVerified": true,
         "stage": "local"
@@ -1093,7 +1073,7 @@
       "repo": "Tarot-Maya",
       "version": null,
       "existing": false,
-      "verification": "Fechas estrictas, 29/02 especial, oráculo y cálculo probados. Publicación verificada, sin consumo IA.",
+      "verification": "73.415 fechas civiles, 260 kines y oráculos comparados sin discrepancias; versión antigua redirige a la vigente.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1147,7 +1127,7 @@
           "Cosmología"
         ],
         "category": "Mística y bienestar",
-        "status": "Calendario local + asistente IA opcional",
+        "status": "Calendario sincronizado + IA",
         "secondary": "#00c8ff",
         "paletteVerified": true,
         "stage": "local"
@@ -1162,7 +1142,7 @@
       "repo": "TuEnergiaMaya",
       "version": null,
       "existing": true,
-      "verification": "Fecha estricta y 29/02 especial; asistente local y consulta IA pública gratuita voluntaria. 22 pruebas y despliegue web verificados, sin inferencia externa de prueba.",
+      "verification": "73.415 fechas sin discrepancias; 52 portales, fecha estricta, 29/02 especial, PHP unificado y asistente con IA gratuita bajo consentimiento.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1278,39 +1258,43 @@
     },
     {
       "id": 41,
-      "name": "Edelweiss · estimulación visual",
+      "name": "Actividad visual · Vision Play",
       "card": {
         "href": "/edelweiss/",
         "icon": "👶",
-        "name": "Edelweiss · estimulación visual",
+        "name": "Actividad visual · Vision Play",
         "badge": "VISION PLAY",
         "accent": "#ec4899",
-        "desc": "Experiencia de estimulación visual infantil.",
+        "desc": "Actividad educativa genérica, sin registros ni datos privados.",
         "tech": [
-          "React 18",
-          "Tailwind",
-          "Framer Motion",
-          "PWA"
+          "Contraste",
+          "Formas",
+          "Colores",
+          "Privacidad",
+          "Interacción",
+          "Acceso"
         ],
         "category": "Arte, música y diseño",
-        "status": "Acceso privado verificado",
+        "status": "Actividad visual pública",
         "secondary": "#0ea5e9",
         "paletteVerified": true,
-        "stage": "protected",
-        "originalCategory": "Arte, música y diseño"
+        "stage": "local"
       },
-      "target": "/acceso/index.php?app=edelweiss",
+      "target": "https://manuelalvarez.dev/visual-play/",
       "alternative": null,
       "features": [
-        "Modos visuales",
+        "Contraste",
+        "Formas",
+        "Colores",
+        "Privacidad",
         "Interacción",
-        "Control parental"
+        "Acceso"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Archivos autenticados y verificados uno a uno. La copia pública del hosting se ha retirado y la ruta anterior de GitHub redirige al acceso privado.",
-      "launch_label": "EJECUTAR PRIVADO"
+      "verification": "Tres ejercicios para explorar contrastes, formas y colores, sin identidad infantil, registros, almacenamiento ni conexiones externas.",
+      "launch_label": "ABRIR ACTIVIDAD"
     },
     {
       "id": 42,
@@ -1645,17 +1629,17 @@
         "name": "Gas Station",
         "badge": "OPS PWA",
         "accent": "#ff6600",
-        "desc": "Simulación operativa de gestión de una estación de servicio.",
+        "desc": "Gestión de ejemplo de estación de servicio con backend de sincronización.",
         "tech": [
-          "Inventario de ejemplo",
+          "Inventario",
           "Checklists",
           "Turnos",
           "Incidencias",
           "Indicadores",
-          "Ayuda IA opcional"
+          "Ayuda IA"
         ],
         "category": "Negocio y gestión",
-        "status": "Gestión local + IA opcional",
+        "status": "Demo con backend sincronizado",
         "secondary": "#fd9958",
         "paletteVerified": true,
         "stage": "demo",
@@ -1664,17 +1648,17 @@
       "target": "https://api.msbross.me/app/gas-station/",
       "alternative": "https://manuelalvarez.dev/MSB/apps/gas-station/",
       "features": [
-        "Inventario de ejemplo",
+        "Inventario",
         "Checklists",
         "Turnos",
         "Incidencias",
         "Indicadores",
-        "Ayuda IA opcional"
+        "Ayuda IA"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Checklist coherente por día y turno; operación ficticia local, paneles e IA de ayuda optativa sin usar datos privados.",
+      "verification": "CRUD real en D1 aislado, sincronización opcional de sesión, funcionamiento local e IA gratuita opcional. Datos ficticios, no operaciones de una estación real.",
       "launch_label": "EJECUTAR DEMO"
     },
     {
@@ -1830,40 +1814,6 @@
       "existing": true,
       "verification": "Importación de texto ficticio y cálculo de desglose, indicadores derivados de ejemplos, OCR simulado e informe de muestra sin validez. No conecta a MAPFRE.",
       "launch_label": "EJECUTAR DEMO"
-    },
-    {
-      "id": 57,
-      "name": "Nikolina Gestión",
-      "card": {
-        "href": "/nikolina-gestion/",
-        "icon": "🍽️",
-        "name": "Nikolina Gestión",
-        "badge": "GESTIÓN",
-        "accent": "#64748b",
-        "desc": "Panel de gestión de restauración con acceso protegido.",
-        "tech": [
-          "Gestión",
-          "Paneles",
-          "Acceso autorizado"
-        ],
-        "category": "Negocio y gestión",
-        "status": "Acceso protegido · Cloudflare",
-        "secondary": "#94a3b8",
-        "paletteVerified": false,
-        "stage": "protected"
-      },
-      "target": "/acceso/index.php?app=nikolina-gestion",
-      "alternative": null,
-      "features": [
-        "Gestión",
-        "Paneles",
-        "Acceso autorizado"
-      ],
-      "repo": null,
-      "version": null,
-      "existing": false,
-      "verification": "La autenticación original solicita correo y código. El selector MSBross no reemplaza esa protección.",
-      "launch_label": "EJECUTAR APLICACIÓN"
     },
     {
       "id": 58,
@@ -2108,6 +2058,14 @@
       "from": "/beca-laud-crm/",
       "to": "/beca-laud/",
       "owner_access": "/acceso/index.php?app=beca-laud-crm"
+    },
+    {
+      "from": "/iaputa-os/",
+      "to": "/iaprod-os/"
+    },
+    {
+      "from": "/nikolina-gestion/",
+      "to": "/livekit-nikolina/"
     }
   ],
   "display_policy": "Todas las fichas visibles de inicio; categorías temáticas y estado por tarjeta."
