@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.19.1",
+  "version": "2026.12.29.20a",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -537,17 +537,17 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/PromptCombo/",
-      "alternative": null,
+      "target": "https://msbross.me/app/promptcombo/",
+      "alternative": "https://manuelalvarez.dev/PromptCombo/",
       "features": [
         "Combinaciones",
         "Artefactos",
         "Repositorio propio"
       ],
       "repo": "PromptCombo",
-      "version": "2.4.1",
+      "version": "2.4.1 · e96fbd6 · Nominalia 20",
       "existing": false,
-      "verification": "Refina objetivos, restricciones y criterios; mejora de prompts en bloques editables, JSON validado y original preservado. Motor local offline intacto.",
+      "verification": "Refina objetivos, restricciones y criterios; mejora de prompts en bloques editables, JSON validado y original preservado. Motor local offline intacto. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -610,17 +610,17 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/Agent-Sr-Smith/",
-      "alternative": null,
+      "target": "https://msbross.me/app/agente-smith/",
+      "alternative": "https://manuelalvarez.dev/Agent-Sr-Smith/",
       "features": [
         "Ingeniería",
         "Orquestación",
         "Documentación"
       ],
       "repo": "Agent-Sr-Smith",
-      "version": null,
+      "version": "5fb96e2 · Nominalia 20",
       "existing": false,
-      "verification": "Generación de configuración y artefactos; asesoría pública gratuita o proveedor propio de coste cero, sin fingir ejecución de agentes remotos.",
+      "verification": "Generación de configuración y artefactos; asesoría pública gratuita o proveedor propio de coste cero, sin fingir ejecución de agentes remotos. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -644,17 +644,17 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/teringo/",
-      "alternative": null,
+      "target": "https://msbross.me/app/teringo-neural-cockpit/",
+      "alternative": "https://manuelalvarez.dev/teringo/",
       "features": [
         "Gestión de correo",
         "Organización",
         "Conectores bajo autorización"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1 · Nominalia 20",
       "existing": false,
-      "verification": "Clasificación y borradores locales, contadores coherentes. No envía correos ni datos personales de forma automática.",
+      "verification": "Clasificación y borradores locales, contadores coherentes. No envía correos ni datos personales de forma automática. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -729,9 +729,9 @@
         "IA estructurada"
       ],
       "repo": null,
-      "version": "MSB ed6a9c1e · build Nominalia 19.1",
+      "version": "MSB 8ed0405 · respaldo portátil UIEP · Nominalia 20",
       "existing": false,
-      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
+      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos. UIEP conserva el editor original y permite exportar/importar el respaldo JSON guiado, validado antes de reemplazar datos. No hay sincronización automática.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -755,17 +755,17 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/intercompiler-3d/",
-      "alternative": null,
+      "target": "https://msbross.me/app/intercompiler-3d/",
+      "alternative": "https://manuelalvarez.dev/intercompiler-3d/",
       "features": [
         "Grafo de dependencias",
         "Visualización 2D y 3D",
         "Exploración del código"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1 · Nominalia 20",
       "existing": false,
-      "verification": "Grafo local 2D/3D y análisis de referencias; revisión de topología anónima con IDs, métricas y aristas. Sin compartir código, rutas o nombres.",
+      "verification": "Grafo local 2D/3D y análisis de referencias; revisión de topología anónima con IDs, métricas y aristas. Sin compartir código, rutas o nombres. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
       "launch_label": "ABRIR VISOR"
     },
     {
