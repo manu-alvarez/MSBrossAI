@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.17",
+  "version": "2026.12.29.18",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -101,8 +101,8 @@
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/app-generator/",
-      "alternative": "https://msbross.me/app/app-generator/",
+      "target": "https://msbross.me/app/app-generator/",
+      "alternative": "https://manuelalvarez.dev/app-generator/",
       "features": [
         "Brief de proyecto",
         "Tablero con IA",
@@ -114,7 +114,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Editor, preview y exportación conservados; IA pública y OpenRouter Free opcionales y Ollama configurable. Build verificado; conexión real a Ollama depende de tu servidor.",
+      "verification": "Editor, preview y exportación conservados; IA pública y OpenRouter Free opcionales y Ollama configurable. Build verificado; conexión real a Ollama depende de tu servidor. Nominalia es el acceso principal; Pages queda como respaldo.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -682,8 +682,8 @@
         "paletteVerified": true,
         "stage": "partial"
       },
-      "target": "https://manuelalvarez.dev/traductor-pro/",
-      "alternative": null,
+      "target": "https://msbross.me/app/traductor-pro/",
+      "alternative": "https://manuelalvarez.dev/traductor-pro/",
       "features": [
         "Traducción",
         "Dictado y lectura",
@@ -696,7 +696,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Interfaz, documentos, OCR, voz y exportación conservados. IA pública gratuita, Ollama, OpenRouter Free y sesión personal vinculada; historial registra proveedor real. Build y controles comprobados, conectividad de Ollama depende de tu servidor.",
+      "verification": "Interfaz, documentos, OCR, voz y exportación conservados. IA pública gratuita, Ollama, OpenRouter Free y sesión personal vinculada; historial registra proveedor real. Build y controles comprobados, conectividad de Ollama depende de tu servidor. Nominalia es el acceso principal; Pages queda como respaldo.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
