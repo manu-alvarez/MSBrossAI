@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.19",
+  "version": "2026.12.29.19.1",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -34,9 +34,9 @@
         "Revisión IA"
       ],
       "repo": null,
-      "version": "MSB ed6a9c1e (copia exacta)",
+      "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
+      "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -71,9 +71,9 @@
         "Exportación"
       ],
       "repo": null,
-      "version": "MSB ed6a9c1e (copia exacta)",
+      "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con proveedor gratuito o propio. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
+      "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con proveedor gratuito o propio. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -366,9 +366,9 @@
         "Ollama configurable"
       ],
       "repo": null,
-      "version": "MSB ed6a9c1e (copia exacta)",
+      "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
+      "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -443,9 +443,9 @@
         "IA de apoyo"
       ],
       "repo": null,
-      "version": "MSB ed6a9c1e (copia exacta)",
+      "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
+      "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -729,9 +729,9 @@
         "IA estructurada"
       ],
       "repo": null,
-      "version": "MSB ed6a9c1e (copia exacta)",
+      "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages.",
+      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
