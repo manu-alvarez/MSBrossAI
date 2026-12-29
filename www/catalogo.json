@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.14",
+  "version": "2026.12.29.15",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -374,35 +374,33 @@
         "name": "Nikolina",
         "badge": "VOICE AI",
         "accent": "#d4af37",
-        "desc": "Nikolina: voz, carta y paneles públicos de gestión de demostración en una sola plataforma.",
+        "desc": "Asistente conversacional LiveKit, con sus paneles originales de administración y desarrollo.",
         "tech": [
           "Asistente de voz",
           "Carta interactiva",
-          "Admin demo",
-          "Dev demo",
-          "Estado de conexión",
-          "Gestión real"
+          "Panel Admin original",
+          "Panel Dev original",
+          "LiveKit"
         ],
         "category": "IA y agentes",
-        "status": "Voz + Admin y Dev públicos",
+        "status": "Voz + paneles originales",
         "secondary": "#f9e29b",
         "paletteVerified": true,
-        "stage": "demo"
+        "stage": "partial"
       },
       "target": "https://manuelalvarez.dev/nikolina/",
       "alternative": "https://msbross.me/MSB/apps/livekit-nikolina/",
       "features": [
         "Asistente de voz",
         "Carta interactiva",
-        "Admin demo",
-        "Dev demo",
-        "Estado de conexión",
-        "Gestión real"
+        "Panel Admin original",
+        "Panel Dev original",
+        "LiveKit"
       ],
-      "repo": null,
+      "repo": "LIVEKIT",
       "version": null,
       "existing": true,
-      "verification": "Carta de muestra, widget LiveKit y dos paneles accesibles sin clave con datos ficticios aislados. Gestión real permanece autenticada. No se simulan reservas reales.",
+      "verification": "Enlaces a los paneles originales de gestión y desarrollo, con su configuración y acceso existentes. No se sustituyen por demostraciones.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
@@ -1258,43 +1256,41 @@
     },
     {
       "id": 41,
-      "name": "Actividad visual · Vision Play",
+      "name": "Edelweiss",
       "card": {
         "href": "/edelweiss/",
         "icon": "👶",
-        "name": "Actividad visual · Vision Play",
-        "badge": "VISION PLAY",
+        "name": "Edelweiss",
+        "badge": "EDELWEISS",
         "accent": "#ec4899",
-        "desc": "Actividad educativa genérica, sin registros ni datos privados.",
+        "desc": "Aplicación original de actividades visuales interactivas.",
         "tech": [
-          "Contraste",
-          "Formas",
-          "Colores",
-          "Privacidad",
-          "Interacción",
-          "Acceso"
+          "Actividades originales",
+          "Seguimiento visual",
+          "Formas y colores",
+          "Alto contraste",
+          "Interacción"
         ],
         "category": "Arte, música y diseño",
-        "status": "Actividad visual pública",
+        "status": "Aplicación original · acceso existente",
         "secondary": "#0ea5e9",
         "paletteVerified": true,
-        "stage": "local"
+        "stage": "protected"
       },
-      "target": "https://manuelalvarez.dev/visual-play/",
+      "target": "/acceso/index.php?app=edelweiss",
       "alternative": null,
       "features": [
-        "Contraste",
-        "Formas",
-        "Colores",
-        "Privacidad",
-        "Interacción",
-        "Acceso"
+        "Actividades originales",
+        "Seguimiento visual",
+        "Formas y colores",
+        "Alto contraste",
+        "Interacción"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Tres ejercicios para explorar contrastes, formas y colores, sin identidad infantil, registros, almacenamiento ni conexiones externas.",
-      "launch_label": "ABRIR ACTIVIDAD"
+      "verification": "Se enlaza la aplicación original existente; conserva su acceso, sus datos y toda su funcionalidad. No se sustituye por una nueva actividad.",
+      "launch_label": "ABRIR APLICACIÓN ORIGINAL"
     },
     {
       "id": 42,
