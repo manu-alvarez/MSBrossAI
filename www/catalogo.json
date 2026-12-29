@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.18",
+  "version": "2026.12.29.19",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -26,17 +26,17 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/agent-forge/",
-      "alternative": null,
+      "target": "https://msbross.me/app/agent-forge/",
+      "alternative": "https://manuelalvarez.dev/agent-forge/",
       "features": [
         "ADN de agente",
         "Instrucciones",
         "Revisión IA"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1e (copia exacta)",
       "existing": false,
-      "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada.",
+      "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -62,8 +62,8 @@
         "stage": "pending",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/ai-agent-builder-pro/",
-      "alternative": null,
+      "target": "https://msbross.me/app/ai-agent-builder-pro/",
+      "alternative": "https://manuelalvarez.dev/ai-agent-builder-pro/",
       "features": [
         "Perfil de agente",
         "Validación local",
@@ -71,9 +71,9 @@
         "Exportación"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1e (copia exacta)",
       "existing": false,
-      "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con proveedor gratuito o propio.",
+      "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con proveedor gratuito o propio. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -357,8 +357,8 @@
         "stage": "demo",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/multi-agent-orchestrator/",
-      "alternative": null,
+      "target": "https://msbross.me/app/multi-agent-orchestrator/",
+      "alternative": "https://manuelalvarez.dev/multi-agent-orchestrator/",
       "features": [
         "Agentes",
         "Orquestación",
@@ -366,9 +366,9 @@
         "Ollama configurable"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1e (copia exacta)",
       "existing": false,
-      "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados.",
+      "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -433,8 +433,8 @@
         "stage": "demo",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/omnidev-os/",
-      "alternative": null,
+      "target": "https://msbross.me/app/omnidev-os/",
+      "alternative": "https://manuelalvarez.dev/omnidev-os/",
       "features": [
         "Diseño de prompts",
         "Orquestación",
@@ -443,9 +443,9 @@
         "IA de apoyo"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1e (copia exacta)",
       "existing": false,
-      "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa.",
+      "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -574,8 +574,8 @@
         "stage": "local",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/promptforge-studio/",
-      "alternative": null,
+      "target": "https://msbross.me/app/promptforge-studio/",
+      "alternative": "https://manuelalvarez.dev/promptforge-studio/",
       "features": [
         "Composición",
         "Estructuración",
@@ -584,9 +584,9 @@
         "Modelos opcionales"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1e (copia exacta)",
       "existing": false,
-      "verification": "Compilador y biblioteca locales intactos. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita.",
+      "verification": "Compilador y biblioteca locales intactos. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR COMPILADOR"
     },
     {
@@ -721,17 +721,17 @@
         "stage": "demo",
         "originalCategory": "IA y agentes"
       },
-      "target": "https://manuelalvarez.dev/uiep/",
-      "alternative": null,
+      "target": "https://msbross.me/app/uiep/",
+      "alternative": "https://manuelalvarez.dev/uiep/",
       "features": [
         "Constructor guiado",
         "Grafo y exportación",
         "IA estructurada"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSB ed6a9c1e (copia exacta)",
       "existing": false,
-      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato.",
+      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
