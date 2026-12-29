@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.15",
+  "version": "2026.12.29.16",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -85,16 +85,17 @@
         "name": "App Generator",
         "badge": "DEV AI",
         "accent": "#06b6d4",
-        "desc": "Constructor visual de aplicaciones y prototipos.",
+        "desc": "Constructor visual de aplicaciones y prototipos sobre su interfaz original.",
         "tech": [
           "Brief de proyecto",
           "Tablero con IA",
           "Compilador HTML",
           "Vista previa",
-          "Exportación"
+          "Exportación",
+          "Ollama configurable"
         ],
         "category": "IA y agentes",
-        "status": "Editor + generación de tablero IA",
+        "status": "Editor original + IA pública y Ollama",
         "secondary": "#d946ef",
         "paletteVerified": true,
         "stage": "pending",
@@ -107,12 +108,13 @@
         "Tablero con IA",
         "Compilador HTML",
         "Vista previa",
-        "Exportación"
+        "Exportación",
+        "Ollama configurable"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "La IA propone un JSON de tablero validado y el compilador local genera HTML interactivo, editable, con vista previa y descarga. BYOK libre conservado.",
+      "verification": "Editor, preview y exportación conservados; IA pública y OpenRouter Free opcionales y Ollama configurable. Build verificado; conexión real a Ollama depende de tu servidor.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -158,8 +160,9 @@
         "name": "IAProd OS",
         "badge": "IA OS",
         "accent": "#3b82f6",
-        "desc": "IAProd OS: entorno unificado que incorpora las funciones públicas recuperadas de IAPuta OS.",
+        "desc": "IAProd OS recupera el entorno orbital original con herramientas IA, visión, voz y repositorios.",
         "tech": [
+          "Orbe original",
           "Conversación IA",
           "Dictado y lectura",
           "Visión",
@@ -167,7 +170,7 @@
           "Plan de desarrollo"
         ],
         "category": "IA y agentes",
-        "status": "Asistente IA + voz, visión y repositorios",
+        "status": "Interfaz orbital original + IA",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
@@ -175,16 +178,17 @@
       "target": "https://manuelalvarez.dev/iaprod-os/",
       "alternative": null,
       "features": [
+        "Orbe original",
         "Conversación IA",
         "Dictado y lectura",
         "Visión",
         "Repositorios",
         "Plan de desarrollo"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/IAPutaOS",
       "version": null,
       "existing": false,
-      "verification": "Texto gratuito, historial, voz según navegador, visión con proveedor gratuito propio, lectura GitHub pública y ZIP fijado al commit con plan de desarrollo. No accede a correo, memoria ni ejecución remota privados.",
+      "verification": "Orbe, paneles y componentes originales compilados y comprobados. IA pública opcional; voz y visión según navegador. Backend original Mac operativo, sus herramientas personales se mantienen separadas y pendientes de enlace autenticado.",
       "launch_label": "ABRIR VISTA PREVIA"
     },
     {
@@ -196,17 +200,17 @@
         "name": "JartosDTo",
         "badge": "AI",
         "accent": "#f43f5e",
-        "desc": "Asistente conversacional recuperado con IA gratuita y documentos textuales.",
+        "desc": "Asistente conversacional original JartosDTo con IA gratuita y lector de documentos.",
         "tech": [
-          "Chat IA real",
-          "Adjuntos textuales",
+          "Chat IA",
+          "PDF y DOCX",
           "Historial local",
           "Dictado y lectura",
           "Markdown",
           "Código"
         ],
         "category": "IA y agentes",
-        "status": "Chat IA + documentos locales",
+        "status": "Interfaz original + documentos",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
@@ -214,8 +218,8 @@
       "target": "https://api.msbross.me/app/jartosdto/",
       "alternative": null,
       "features": [
-        "Chat IA real",
-        "Adjuntos textuales",
+        "Chat IA",
+        "PDF y DOCX",
         "Historial local",
         "Dictado y lectura",
         "Markdown",
@@ -224,7 +228,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Conversación con modelo real, historial local, adjuntos TXT/CSV/Markdown revisables, dictado y lectura según navegador, Markdown, copia y descarga. La edición pública no ejecuta código de terceros ni comparte RAG privado.",
+      "verification": "La interfaz original y el lector comparten los mismos componentes en sus modos; PDF, DOCX y texto se extraen localmente, historial local, sin ejecución de código ni consulta web. Build y recursos verificados; modo personal original permanece intacto.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -305,14 +309,14 @@
         "name": "MSBross Chat UI",
         "badge": "ASSISTANT",
         "accent": "#4fc3f7",
-        "desc": "Chat público con IA gratuita y protección antiabuso; la IA personal sigue separada.",
+        "desc": "Chat con IA gratuita y protección antiabuso, con modo personal separado.",
         "tech": [
-          "Gemma 4",
-          "Granite",
+          "Llama 3.3 70B",
+          "Historial local",
           "Workers AI Free"
         ],
         "category": "IA y agentes",
-        "status": "IA pública verificada",
+        "status": "Chat público · Llama 3.3",
         "secondary": "#ffd700",
         "paletteVerified": true,
         "stage": "partial"
@@ -320,14 +324,14 @@
       "target": "https://manuelalvarez.dev/msbross-chat/",
       "alternative": null,
       "features": [
-        "Gemma 4",
-        "Granite",
+        "Llama 3.3 70B",
+        "Historial local",
         "Workers AI Free"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Worker Free, respuesta real Gemma 4 verificada desde UIEP; Granite de respaldo. La cuota y disponibilidad son compartidas por el servicio público, sin claves personales.",
+      "verification": "Worker propio msbross-public-chat con Llama 3.3 70B; estado de configuración disponible y verificado, no se ha ejecutado inferencia para certificar la respuesta. Diseño original e historial conservados.",
       "launch_label": "EJECUTAR CHAT"
     },
     {
@@ -339,14 +343,15 @@
         "name": "Multi-Agent Orchestrator",
         "badge": "MULTIAGENT",
         "accent": "#00bcd4",
-        "desc": "Prototipo local de diseño y organización de flujos multiagente.",
+        "desc": "Orquestador multiagente original con planificación local, revisión IA y Ollama opcional.",
         "tech": [
           "Agentes",
           "Orquestación",
-          "Flujos de trabajo"
+          "Flujos de trabajo",
+          "Ollama configurable"
         ],
         "category": "IA y agentes",
-        "status": "Planificador multiagente local + IA opcional",
+        "status": "Orquestador original + Ollama",
         "secondary": "#534bae",
         "paletteVerified": true,
         "stage": "demo",
@@ -357,12 +362,13 @@
       "features": [
         "Agentes",
         "Orquestación",
-        "Flujos de trabajo"
+        "Flujos de trabajo",
+        "Ollama configurable"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Roles, dependencias, plan validado y exportable. Asesoría IA gratuita por elección; no ejecuta acciones remotas ficticias.",
+      "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -412,14 +418,16 @@
         "name": "Omnidev OS / MPO",
         "badge": "META-PROMPT",
         "accent": "#2563eb",
-        "desc": "Entorno Omnidev OS y Meta-Prompt Orchestrator.",
+        "desc": "Entorno original Omnidev y Meta-Prompt Orchestrator con planificación editable y diagramas.",
         "tech": [
           "Diseño de prompts",
           "Orquestación",
-          "Herramientas de desarrollo"
+          "Mermaid",
+          "JSON / Markdown",
+          "IA de apoyo"
         ],
         "category": "IA y agentes",
-        "status": "Compilador local + IA opcional",
+        "status": "Compilador local + Mermaid + IA",
         "secondary": "#1e293b",
         "paletteVerified": true,
         "stage": "demo",
@@ -430,12 +438,14 @@
       "features": [
         "Diseño de prompts",
         "Orquestación",
-        "Herramientas de desarrollo"
+        "Mermaid",
+        "JSON / Markdown",
+        "IA de apoyo"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Esquemas y relaciones JSON/Markdown reales; exportación y revisión de texto opcional por IA. No simula commits, despliegues ni operaciones remotas.",
+      "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -549,14 +559,16 @@
         "name": "PromptForge Studio",
         "badge": "PROMPT STUDIO",
         "accent": "#22d3ee",
-        "desc": "Estudio funcional para elaborar, estructurar y compilar prompts localmente.",
+        "desc": "PromptForge Studio original con biblioteca, técnicas, evaluaciones e IA opcional.",
         "tech": [
           "Composición",
           "Estructuración",
-          "Flujo de generación"
+          "Flujo de generación",
+          "Biblioteca",
+          "Modelos opcionales"
         ],
         "category": "IA y agentes",
-        "status": "Compilador local + IA opcional",
+        "status": "Compilador original + modelos opcionales",
         "secondary": "#a855f7",
         "paletteVerified": true,
         "stage": "local",
@@ -567,12 +579,14 @@
       "features": [
         "Composición",
         "Estructuración",
-        "Flujo de generación"
+        "Flujo de generación",
+        "Biblioteca",
+        "Modelos opcionales"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Compilación offline, validación y vista XML segura. Conexión IA pública gratuita explícita, estados veraces.",
+      "verification": "Compilador y biblioteca locales intactos. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita.",
       "launch_label": "ABRIR COMPILADOR"
     },
     {
@@ -652,17 +666,18 @@
         "name": "Traductor PRO",
         "badge": "AI",
         "accent": "#10b981",
-        "desc": "Traductor PRO: traducción multilingüe, resumen y análisis con IA.",
+        "desc": "Traductor PRO original: traducción multilingüe, resumen y análisis con IA.",
         "tech": [
           "Traducción",
           "Dictado y lectura",
           "OCR y documentos",
           "Historial y favoritos",
           "Resumen y análisis",
-          "Especificaciones"
+          "Especificaciones",
+          "Modelos opcionales"
         ],
         "category": "IA y agentes",
-        "status": "Traducción IA + OCR y documentos",
+        "status": "Traductor original + modelos opcionales",
         "secondary": "#00ffff",
         "paletteVerified": true,
         "stage": "partial"
@@ -675,12 +690,13 @@
         "OCR y documentos",
         "Historial y favoritos",
         "Resumen y análisis",
-        "Especificaciones"
+        "Especificaciones",
+        "Modelos opcionales"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Traducción, resumen, análisis de texto, extracción local PDF/DOCX/TXT y OCR, historial y favoritos. Dictado y lectura según navegador. Cada consulta pública requiere consentimiento y cuota disponible.",
+      "verification": "Interfaz, documentos, OCR, voz y exportación conservados. IA pública gratuita, Ollama, OpenRouter Free y sesión personal vinculada; historial registra proveedor real. Build y controles comprobados, conectividad de Ollama depende de tu servidor.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -802,17 +818,15 @@
         "name": "Moko Tools",
         "badge": "DEV TOOLS",
         "accent": "#14b8a6",
-        "desc": "Directorio curado de herramientas y recursos de desarrollo.",
+        "desc": "MOKO-TOOLS original: directorio premium Liquid Glass con búsqueda y favoritos.",
         "tech": [
-          "167 herramientas",
-          "Búsqueda por texto",
+          "220 herramientas",
+          "16 categorías",
           "Favoritos",
-          "Bento Grid",
-          "Temas visuales",
-          "Acceso web"
+          "PWA"
         ],
         "category": "Soporte IT y desarrollo",
-        "status": "Directorio local actualizado",
+        "status": "Catálogo original · 220 herramientas",
         "secondary": "#22c55e",
         "paletteVerified": true,
         "stage": "local"
@@ -820,17 +834,15 @@
       "target": "https://manuelalvarez.dev/moko-tools/",
       "alternative": "https://msbross.me/app/moko-tools/",
       "features": [
-        "167 herramientas",
-        "Búsqueda por texto",
+        "220 herramientas",
+        "16 categorías",
         "Favoritos",
-        "Bento Grid",
-        "Temas visuales",
-        "Acceso web"
+        "PWA"
       ],
-      "repo": "MOKO-TOOLS",
+      "repo": "https://github.com/manu-alvarez/MOKO-TOOLS",
       "version": null,
       "existing": true,
-      "verification": "167 herramientas, quince categorías, búsqueda sin tildes y favoritos robustos; URLs HTTPS revisadas en formato; no se garantiza la actividad de cada tercero.",
+      "verification": "Next.js original conservado, 189 herramientas originales y 31 incorporaciones; 16 categorías, búsqueda y favoritos locales, importación aditiva y exportación JSON. Pages verificado; copia Nominalia pendiente de sincronización.",
       "launch_label": "ABRIR DIRECTORIO"
     },
     {
@@ -1117,30 +1129,37 @@
         "name": "Tu Energía Maya",
         "badge": "MAYA",
         "accent": "#00d4aa",
-        "desc": "Kin diario, sincronario y energía maya.",
+        "desc": "Sincronario, Kin y oráculo Dreamspell con cuatro lecturas dinámicas opcionales.",
         "tech": [
-          "Web App",
-          "JavaScript",
-          "Tzolkin",
-          "Cosmología"
+          "Kin diario",
+          "Sincronario",
+          "Energía maya",
+          "Oráculo",
+          "Observatorio",
+          "Astrología",
+          "Arquetipos"
         ],
         "category": "Mística y bienestar",
-        "status": "Calendario sincronizado + IA",
+        "status": "Calendario sincronizado + 4 lecturas IA",
         "secondary": "#00c8ff",
         "paletteVerified": true,
         "stage": "local"
       },
       "target": "https://manuelalvarez.dev/TuEnergiaMaya/",
-      "alternative": "https://msbross.me/app/tu-energia-maya/",
+      "alternative": null,
       "features": [
         "Kin diario",
         "Sincronario",
-        "Energía maya"
+        "Energía maya",
+        "Oráculo",
+        "Observatorio",
+        "Astrología",
+        "Arquetipos"
       ],
       "repo": "TuEnergiaMaya",
       "version": null,
       "existing": true,
-      "verification": "73.415 fechas sin discrepancias; 52 portales, fecha estricta, 29/02 especial, PHP unificado y asistente con IA gratuita bajo consentimiento.",
+      "verification": "Motor de calendario sin cambios; oráculo, observatorio, astrología y arquetipos vuelven a tener ampliación IA bajo demanda, repertorio local y sesión personal conservados. Observatorio no inventa biografías. App Android de Google Play independiente e intacta.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1187,36 +1206,34 @@
         "name": "Cuentos Mágicos",
         "badge": "CREATIVE AI",
         "accent": "#f59e0b",
-        "desc": "Narrador interactivo de cuentos personalizados con API propia.",
+        "desc": "Cuentos Mágicos original: creación de historias con texto, imágenes y audio mediante proveedor elegido.",
         "tech": [
-          "Texto de cuentos",
-          "Ilustraciones",
-          "Voz de lectura",
-          "Experiencia audiovisual",
-          "Modo libro",
-          "PWA y biblioteca"
+          "Creador de historias",
+          "Imágenes y audio",
+          "Biblioteca local",
+          "Imprimir",
+          "IA BYOK"
         ],
         "category": "Arte, música y diseño",
-        "status": "Lectura local · generación en línea",
+        "status": "Original + biblioteca local",
         "secondary": "#fbbf24",
         "paletteVerified": true,
         "stage": "pending",
         "originalCategory": "Arte, música y diseño"
       },
-      "target": "https://msbross.me/MSB/apps/cuentos-magicos/",
-      "alternative": "https://manuelalvarez.dev/MSB/apps/cuentos-magicos/",
+      "target": "https://manuelalvarez.dev/cuentos-magicos/",
+      "alternative": "https://msbross.me/MSB/apps/cuentos-magicos/",
       "features": [
-        "Texto de cuentos",
-        "Ilustraciones",
-        "Voz de lectura",
-        "Experiencia audiovisual",
-        "Modo libro",
-        "PWA y biblioteca"
+        "Creador de historias",
+        "Imágenes y audio",
+        "Biblioteca local",
+        "Imprimir",
+        "IA BYOK"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Generación de cuentos con proveedor compatible; lectura e historias guardadas localmente. No se anuncia generación totalmente offline.",
+      "verification": "Fuente Next original recuperada, flujo BYOK conservado y biblioteca local con guardado explícito, lista, detalle e impresión. PWA y ruta limpia verificadas. No se ha certificado vídeo ni inferencias reales; datos y audio previo permanecen intactos. Las bibliotecas de cada dominio no se sincronizan.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -1511,35 +1528,31 @@
         "name": "TaskFlow Pro",
         "badge": "PRODUCTIVITY",
         "accent": "#06b6d4",
-        "desc": "Herramienta de gestión y organización de tareas.",
+        "desc": "TaskFlowPro original: tablero, categorías, búsqueda y edición de tareas.",
         "tech": [
-          "Gestión de tareas",
-          "Recordatorios locales",
-          "WhatsApp opcional",
-          "Dashboard",
+          "Tareas",
+          "Categorías",
           "Búsqueda y filtros",
-          "Copia JSON"
+          "Recordatorios locales"
         ],
         "category": "Formación y productividad",
-        "status": "Gestor local y copias JSON",
+        "status": "Gestión original + edición y búsqueda",
         "secondary": "#d946ef",
         "paletteVerified": true,
         "stage": "local"
       },
       "target": "https://msbross.me/app/taskflow/",
-      "alternative": "https://manuelalvarez.dev/MSB/apps/taskflow/",
+      "alternative": "https://manuelalvarez.dev/taskflow/",
       "features": [
-        "Gestión de tareas",
-        "Recordatorios locales",
-        "WhatsApp opcional",
-        "Dashboard",
+        "Tareas",
+        "Categorías",
         "Búsqueda y filtros",
-        "Copia JSON"
+        "Recordatorios locales"
       ],
-      "repo": "TaskFlowPro",
+      "repo": "https://github.com/manu-alvarez/TaskFlowPro",
       "version": null,
       "existing": true,
-      "verification": "Tareas y recordatorios locales, exportación e importación con validación y confirmación; no exporta teléfonos ni claves.",
+      "verification": "React/Vite original, almacenamiento local v0→v2 migrado y preservado; categorías, ajustes, tareas y recordatorios visuales. Nueva ruta limpia Pages verificada. La copia usada en msbross.me se actualizará tras sincronizar Nominalia.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -1590,30 +1603,36 @@
         "name": "L’Essence",
         "badge": "EAN",
         "accent": "#d9a514",
-        "desc": "Catálogo de fragancias por nombre, marca y EAN-13, con diseño original recuperado y datos abiertos.",
+        "desc": "L’Essence recuperada del código original Next.js con Three.js y catálogo real de perfumería.",
         "tech": [
+          "Three.js original",
           "EAN-13",
           "Catálogo abierto",
-          "Escáner"
+          "Escáner",
+          "Favoritos",
+          "IA de apoyo"
         ],
         "category": "Negocio y gestión",
-        "status": "Perfumería real + IA opcional",
+        "status": "Original Next.js + catálogo + IA",
         "secondary": "#955be3",
         "paletteVerified": true,
         "stage": "partial",
         "originalCategory": "Negocio y gestión"
       },
       "target": "https://manuelalvarez.dev/perfume-ean/",
-      "alternative": null,
+      "alternative": "https://api.msbross.me/perfume-ean/",
       "features": [
+        "Three.js original",
         "EAN-13",
         "Catálogo abierto",
-        "Escáner"
+        "Escáner",
+        "Favoritos",
+        "IA de apoyo"
       ],
-      "repo": "https://github.com/manu-alvarez/MSB/tree/main/apps/perfume-ean",
+      "repo": "https://github.com/manu-alvarez/L-Essence",
       "version": "Recuperación 2026.12.29",
       "existing": true,
-      "verification": "Búsqueda EAN y texto filtrada a fragancias, tres perfiles documentados por fabricante; IA explica notas verificadas al consultarla.",
+      "verification": "Fuente original versionada en repo L-Essence, diseño Three.js de 5.000 partículas y animación, búsqueda EAN/nombre, escáner, favoritos y consulta IA opcional. Next.js y recursos verificados, búsqueda con fixture; las notas desconocidas no se inventan.",
       "launch_label": "ABRIR L’ESSENCE"
     },
     {
@@ -1625,7 +1644,7 @@
         "name": "Gas Station",
         "badge": "OPS PWA",
         "accent": "#ff6600",
-        "desc": "Gestión de ejemplo de estación de servicio con backend de sincronización.",
+        "desc": "Gestión de estación de servicio desde las seis vistas originales, modo de práctica público.",
         "tech": [
           "Inventario",
           "Checklists",
@@ -1635,7 +1654,7 @@
           "Ayuda IA"
         ],
         "category": "Negocio y gestión",
-        "status": "Demo con backend sincronizado",
+        "status": "Interfaz original + práctica sincronizable",
         "secondary": "#fd9958",
         "paletteVerified": true,
         "stage": "demo",
@@ -1654,7 +1673,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "CRUD real en D1 aislado, sincronización opcional de sesión, funcionamiento local e IA gratuita opcional. Datos ficticios, no operaciones de una estación real.",
+      "verification": "Mismo frontend original editable; checklist, caducidad, turno, incidencias, indicadores y CRUD. Sincronización D1 voluntaria e IA opcional. Backend real de estación y su autenticación/datos se mantienen intactos; el acceso público no utiliza datos reales.",
       "launch_label": "EJECUTAR DEMO"
     },
     {
@@ -1783,33 +1802,33 @@
         "name": "MAPFRE · Peritación",
         "badge": "INSURANCE",
         "accent": "#d81e05",
-        "desc": "Demostración interactiva de peritación y gestión documental con datos ficticios.",
+        "desc": "MAPFRE · InfoCol, plataforma original de peritación y gestión documental.",
         "tech": [
-          "Desglose calculado",
-          "Expedientes de ejemplo",
-          "OCR simulado",
-          "Informe ficticio"
+          "Gestión documental",
+          "Expedientes",
+          "Peritación",
+          "Herramientas originales"
         ],
         "category": "Negocio y gestión",
-        "status": "Demo de peritación local",
+        "status": "Aplicación original · acceso existente",
         "secondary": "#00f0ff",
         "paletteVerified": true,
-        "stage": "demo",
+        "stage": "protected",
         "originalCategory": "Negocio y gestión"
       },
-      "target": "/mapfre/demo/",
+      "target": "https://api.msbross.me/app/mapfre/",
       "alternative": null,
       "features": [
-        "Desglose calculado",
-        "Expedientes de ejemplo",
-        "OCR simulado",
-        "Informe ficticio"
+        "Gestión documental",
+        "Expedientes",
+        "Peritación",
+        "Herramientas originales"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Importación de texto ficticio y cálculo de desglose, indicadores derivados de ejemplos, OCR simulado e informe de muestra sin validez. No conecta a MAPFRE.",
-      "launch_label": "EJECUTAR DEMO"
+      "verification": "La aplicación original editable Next/Python se mantiene en su acceso existente. La ruta devuelve autenticación del servidor; no se han consultado expedientes ni certificado operaciones sobre datos personales. No se sustituye por la demostración ficticia.",
+      "launch_label": "ABRIR ORIGINAL"
     },
     {
       "id": 58,
