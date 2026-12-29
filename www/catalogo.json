@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.16",
+  "version": "2026.12.29.17",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -831,8 +831,8 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/moko-tools/",
-      "alternative": "https://msbross.me/app/moko-tools/",
+      "target": "https://msbross.me/app/moko-tools/",
+      "alternative": "https://manuelalvarez.dev/moko-tools/",
       "features": [
         "220 herramientas",
         "16 categorías",
@@ -842,7 +842,7 @@
       "repo": "https://github.com/manu-alvarez/MOKO-TOOLS",
       "version": null,
       "existing": true,
-      "verification": "Next.js original conservado, 189 herramientas originales y 31 incorporaciones; 16 categorías, búsqueda y favoritos locales, importación aditiva y exportación JSON. Pages verificado; copia Nominalia pendiente de sincronización.",
+      "verification": "Next.js original conservado, 189 herramientas originales y 31 incorporaciones; 16 categorías, búsqueda y favoritos locales, importación aditiva y exportación JSON. Nominalia principal y Pages de respaldo: ambas versiones publicadas desde el original.",
       "launch_label": "ABRIR DIRECTORIO"
     },
     {
@@ -1145,8 +1145,8 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/TuEnergiaMaya/",
-      "alternative": null,
+      "target": "https://msbross.me/app/tu-energia-maya/",
+      "alternative": "https://manuelalvarez.dev/TuEnergiaMaya/",
       "features": [
         "Kin diario",
         "Sincronario",
@@ -1159,7 +1159,7 @@
       "repo": "TuEnergiaMaya",
       "version": null,
       "existing": true,
-      "verification": "Motor de calendario sin cambios; oráculo, observatorio, astrología y arquetipos vuelven a tener ampliación IA bajo demanda, repertorio local y sesión personal conservados. Observatorio no inventa biografías. App Android de Google Play independiente e intacta.",
+      "verification": "Motor de calendario sin cambios; oráculo, observatorio, astrología y arquetipos vuelven a tener ampliación IA bajo demanda, repertorio local y sesión personal conservados. Observatorio no inventa biografías. App Android de Google Play independiente e intacta. Nominalia principal; GitHub Pages de respaldo.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1552,7 +1552,7 @@
       "repo": "https://github.com/manu-alvarez/TaskFlowPro",
       "version": null,
       "existing": true,
-      "verification": "React/Vite original, almacenamiento local v0→v2 migrado y preservado; categorías, ajustes, tareas y recordatorios visuales. Nueva ruta limpia Pages verificada. La copia usada en msbross.me se actualizará tras sincronizar Nominalia.",
+      "verification": "React/Vite original, almacenamiento local v0→v2 migrado y preservado; categorías, ajustes, tareas y recordatorios visuales. Nominalia principal actualizada y GitHub Pages de respaldo; origen local de tareas preservado.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
