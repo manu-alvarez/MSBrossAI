@@ -524,7 +524,7 @@
           "Repositorio propio"
         ],
         "category": "IA y agentes",
-        "status": "Compilador local operativo",
+        "status": "Compilador local + IA estructurada",
         "secondary": "#ff00ff",
         "paletteVerified": true,
         "stage": "local"
@@ -539,7 +539,7 @@
       "repo": "PromptCombo",
       "version": "2.4.1",
       "existing": false,
-      "verification": "Generación de plantillas y artefactos en un archivo autónomo; las referencias de ejemplo forman parte de las plantillas, no son recursos rotos.",
+      "verification": "Refina objetivos, restricciones y criterios; mejora de prompts en bloques editables, JSON validado y original preservado. Motor local offline intacto.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -736,7 +736,7 @@
           "Exploración del código"
         ],
         "category": "Soporte IT y desarrollo",
-        "status": "Grafo local 2D/3D y análisis de imports",
+        "status": "Grafo 3D + revisión IA anónima",
         "secondary": "#a855f7",
         "paletteVerified": true,
         "stage": "local"
@@ -751,7 +751,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Grafo determinista y visualización 2D funcional sin WebGL; importa JS/TS y detecta referencias textuales localmente. No promete AST ni compilaciones remotas.",
+      "verification": "Grafo local 2D/3D y análisis de referencias; revisión de topología anónima con IDs, métricas y aristas. Sin compartir código, rutas o nombres.",
       "launch_label": "ABRIR VISOR"
     },
     {
