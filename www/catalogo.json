@@ -289,14 +289,14 @@
         "name": "MSB Free Gateway",
         "badge": "INFRAESTRUCTURA",
         "accent": "#64748b",
-        "desc": "Gateway de IA que selecciona opciones gratuitas y modelos locales.",
+        "desc": "34 capacidades: 23 chat cloud, 7 especializadas y 4 modelos locales.",
         "tech": [
           "Catálogo de modelos",
           "Fallback",
           "Acceso autenticado"
         ],
         "category": "Infraestructura y servicios",
-        "status": "Red privada · Tailscale",
+        "status": "34 capacidades · acceso personal",
         "secondary": "#94a3b8",
         "paletteVerified": false,
         "stage": "protected"
@@ -304,14 +304,14 @@
       "target": "/acceso/index.php?app=msb-free-gateway",
       "alternative": null,
       "features": [
-        "Catálogo de modelos",
-        "Fallback",
-        "Acceso autenticado"
+        "23 modelos chat cloud",
+        "7 capacidades audio/seguridad",
+        "4 locales y rotación"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Servicio API interno con token propio. Desde Internet no es accesible; conexión Tailscale y disponibilidad del VPS necesarias.",
+      "verification": "Gateway privado verificado. 110 candidatos, seis fuentes diarias; 34 capacidades, no 34 cuotas independientes. Acceso Tailscale y token autorizado.",
       "launch_label": "EJECUTAR APLICACIÓN"
     },
     {
@@ -323,7 +323,7 @@
         "name": "MSBross Chat UI",
         "badge": "ASSISTANT",
         "accent": "#4fc3f7",
-        "desc": "Chat con acceso personal mediante sesión vinculada; backend público pendiente.",
+        "desc": "Chat público con IA gratuita y protección antiabuso; la IA personal sigue separada.",
         "tech": [
           "Python",
           "Flask",
@@ -331,24 +331,24 @@
           "SQLite"
         ],
         "category": "IA y agentes",
-        "status": "IA personal · público pendiente",
+        "status": "Backend público gratuito · en línea",
         "secondary": "#ffd700",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "partial",
         "originalCategory": "IA y agentes"
       },
       "target": "https://manuelalvarez.dev/msbross-chat/",
       "alternative": null,
       "features": [
-        "Chat",
-        "Contexto",
-        "Integración de modelos"
+        "Llama 3.3 70B",
+        "Workers AI Free",
+        "Sesión personal opcional"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Interfaz sin respuestas simuladas. El acceso personal requiere una sesión vinculada en manuelalvarez.dev; el backend público sigue pendiente y no se ha probado inferencia.",
-      "launch_label": "ABRIR CHAT PERSONAL"
+      "verification": "Backend Cloudflare Free desplegado y verificado por HTTPS; interfaz pública y Turnstile comprobados. La inferencia real queda pendiente de verificación humana. Cuota gratuita compartida, sin pago.",
+      "launch_label": "EJECUTAR CHAT"
     },
     {
       "id": 11,
@@ -1681,7 +1681,7 @@
         "name": "LogiSearch",
         "badge": "LOGISTICS AI",
         "accent": "#00f7e5",
-        "desc": "Herramientas logísticas, generación e imágenes, catálogo oficial europeo y búsqueda web pendiente.",
+        "desc": "Herramientas logísticas, IA de texto e imágenes, búsqueda web Tavily y catálogo oficial europeo.",
         "tech": [
           "React 19",
           "TypeScript",
@@ -1689,7 +1689,7 @@
           "Tavily"
         ],
         "category": "Negocio y gestión",
-        "status": "Servicio parcial",
+        "status": "Búsqueda, texto e imagen activos",
         "secondary": "#87fff3",
         "paletteVerified": true,
         "stage": "partial"
@@ -1697,14 +1697,14 @@
       "target": "https://manuelalvarez.dev/logisearch/",
       "alternative": "https://msbross.me/apps/logisearch/",
       "features": [
-        "Rutas",
+        "Búsqueda web Tavily",
         "Calculadora CBM",
-        "Cotización"
+        "Catálogo UE y generación"
       ],
       "repo": "LogiSearch",
       "version": null,
       "existing": true,
-      "verification": "Backend en línea para generación e imágenes. Catálogo oficial europeo restablecido mediante acceso directo desde el navegador, verificado con resultados reales. La búsqueda web de Tavily sigue pendiente de verificar su cuota; no se certifica el resto de integraciones.",
+      "verification": "Backend texto, imagen y búsqueda en línea; cuenta Tavily Researcher gratuita y clave dedicada confirmadas. Catálogo oficial europeo directo; no se certifican integraciones de transporte no verificadas.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
