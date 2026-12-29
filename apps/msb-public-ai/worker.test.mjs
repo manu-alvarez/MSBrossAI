@@ -10,7 +10,7 @@ function ctx({verify={success:true,hostname:'manuelalvarez.dev',action:'msb_assi
  const env={PUBLIC_AI_ENABLED:'1',FREE_PLAN_ATTESTED:'1',FREE_PLAN_VERIFIED_UNTIL:new Date(Date.now()+86400000).toISOString(),
  TURNSTILE_SECRET:'mock-secret-12345',TURNSTILE_SITE_KEY:'mock-sitekey-12345',
  LIMITER:{limit:async()=>({success:rate})},BUDGET:{idFromName:n=>n,get:()=>({fetch:async(url,opt)=>{reserved.push(JSON.parse(opt.body));return Response.json({reserved:budget},{status:budget?200:429});}})},
- AI:{run:async(model,params)=>{calls.push({model,params});return provider?provider(model,params):{response:'Respuesta simulada de prueba.'};}}};
+ AI:{run:async(model,params,options)=>{calls.push({model,params,options});return provider?provider(model,params,options):{response:'Respuesta simulada de prueba.'};}}};
  return {handler,env,calls,reserved,verified};
 }
 const run=(c,r)=>c.handler.fetch(r,c.env);
@@ -31,7 +31,7 @@ test('preflight permits JSON only',async()=>{
  const c=ctx();const r=await run(c,req(null,{method:'OPTIONS',headers:{'Access-Control-Request-Method':'POST'}}));assert.equal(r.status,204);assert.equal(r.headers.get('access-control-allow-headers'),'content-type');
 });
 test('valid consent sends scoping instructions and never tools/URL/model input',async()=>{
- const c=ctx();const r=await run(c,req());assert.equal(r.status,200);const output=await r.json();assert.equal(output.model,MODELS[0]);assert.equal(output.app,'lessence');assert.equal(c.reserved.length,1);assert.equal(c.calls.length,1);assert.match(c.calls[0].params.messages[0].content,/No inventar perfumes/);assert.equal(c.calls[0].params.tools,undefined);assert.equal(c.calls[0].params.max_tokens,LIMITS.outputTokens);assert.equal(c.verified[0].url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+ const c=ctx();const r=await run(c,req());assert.equal(r.status,200);const output=await r.json();assert.equal(output.model,MODELS[0]);assert.equal(output.app,'lessence');assert.equal(c.reserved.length,1);assert.equal(c.calls.length,1);assert.match(c.calls[0].params.messages[0].content,/No inventar perfumes/);assert.equal(c.calls[0].params.tools,undefined);assert.equal(c.calls[0].params.max_completion_tokens,LIMITS.outputTokens);assert.deepEqual(c.calls[0].options,{rejectIfBusy:true});assert.equal(c.verified[0].url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
 });
 test('strict schema rejects arbitrary URLs, tasks, app ids, model and disabled consent',async()=>{
  for(const changes of [{url:'https://evil.example'},{app:'constructor'},{task:'custom'},{model:'paid'},{consent:false},{text:' '},{text:'x'.repeat(LIMITS.textBytes+1)}]){let c=ctx();let r=await run(c,req({...valid,...changes}));assert.equal(r.status,400);assert.equal(c.calls.length,0);}
@@ -73,13 +73,18 @@ test('IT tutor accepts task tutor only with app-specific scope',async()=>{
  assert.equal((await run(c,req({...valid,app:'it-english-coach'}))).status,400);
 });
 
-test('native Granite is the primary bounded text model; explicit null tool absence is valid',async()=>{
- const c=ctx({provider:()=>({response:'Texto final',tool_calls:null})});const r=await run(c,req());assert.equal(r.status,200);assert.equal(c.calls[0].model,'@cf/ibm-granite/granite-4.0-h-micro');assert.equal(c.calls[0].params.max_tokens,LIMITS.outputTokens);assert.equal(c.calls.length,1);
+test('Gemma primary uses bounded completion, no thinking/store/tools; null tool absence accepted',async()=>{
+ const c=ctx({provider:()=>({choices:[{message:{content:'Texto final',tool_calls:null,function_call:null},finish_reason:'stop'}]})});
+ const r=await run(c,req());assert.equal(r.status,200);assert.equal(c.calls.length,1);assert.equal(c.calls[0].model,'@cf/google/gemma-4-26b-a4b-it');const p=c.calls[0].params;assert.equal(p.max_completion_tokens,LIMITS.outputTokens);assert.deepEqual(p.chat_template_kwargs,{enable_thinking:false});assert.equal(p.tool_choice,'none');assert.equal(p.store,false);assert.equal(p.max_tokens,undefined);
 });
-test('Gemma fallback uses bounded completion, no thinking/store/tools; null tool absence accepted',async()=>{
- const c=ctx({provider:model=>{if(model===MODELS[0])throw {code:3040};return {choices:[{message:{content:'Texto final',tool_calls:null,function_call:null},finish_reason:'stop'}]};}});
- const r=await run(c,req());assert.equal(r.status,200);assert.equal(c.calls.length,2);const p=c.calls[1].params;assert.equal(p.max_completion_tokens,LIMITS.outputTokens);assert.deepEqual(p.chat_template_kwargs,{enable_thinking:false});assert.equal(p.tool_choice,'none');assert.equal(p.store,false);assert.equal(p.max_tokens,undefined);assert.equal(c.reserved.length,2);
+test('Granite fallback uses native schema only for confirmed capacity rejection',async()=>{
+ const c=ctx({provider:model=>{if(model===MODELS[0])throw {code:3040};return {response:'Texto final',tool_calls:null};}});const r=await run(c,req());assert.equal(r.status,200);assert.equal(c.calls[1].model,'@cf/ibm-granite/granite-4.0-h-micro');assert.equal(c.calls[1].params.max_tokens,LIMITS.outputTokens);assert.equal(c.calls.length,2);assert.equal(c.reserved.length,2);assert.deepEqual(c.calls[1].options,{rejectIfBusy:true});
 });
+test('timeouts and ambiguous upstream failures do not retry; error codes never contain provider text',async()=>{
+ for(const [error,expected] of [[new Error('timeout'),'model_timeout'],[{status:408,code:3007,message:'private'},'model_timeout'],[{status:503,message:'private'},'model_upstream'],[{status:403,code:5035,message:'private'},'model_upstream'],[{status:410,code:5028},'model_upstream']]){const c=ctx({provider:()=>{throw error;}});const r=await run(c,req());assert.equal(r.status,503);assert.equal((await r.json()).error,expected);assert.equal(c.calls.length,1);assert.equal(c.reserved.length,1);}
+ assert.equal(LIMITS.modelTimeout,30000);assert.equal(LIMITS.requestDeadline,52000);
+});
+test('confirmed capacity failure of both models gives capacity code, and reserves both attempts',async()=>{const c=ctx({provider:()=>{throw {status:429,code:3040};}});const r=await run(c,req());assert.equal(r.status,503);assert.equal((await r.json()).error,'model_capacity_unavailable');assert.equal(c.calls.length,2);assert.equal(c.reserved.length,2);});
 test('reasoning-only or malformed content remains rejected without retry or private reasoning disclosure',async()=>{
  for(const output of [{choices:[{message:{content:null,reasoning_content:'private'}}]},{response:'valid',tool_calls:{}},{response:'valid',function_call:{name:'bad'}}]){const c=ctx({provider:()=>output});const r=await run(c,req());assert.equal(r.status,502);assert.equal(c.calls.length,1);assert.equal((await r.text()).includes('private'),false);}
 });

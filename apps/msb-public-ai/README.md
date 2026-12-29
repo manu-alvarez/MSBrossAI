@@ -10,7 +10,7 @@ Base prevista, aún no publicada: `https://msb-public-ai.manuelalvarezdianez.wor
 - `POST /v1/assist` JSON exacto: `{app,task:"assist",text,consent:true,turnstileToken}`. Excepción: `it-english-coach` usa `task:"tutor"`. Máximo 6000 bytes UTF-8 de texto, 640 tokens salida; no datos sensibles, archivos, enlaces obtenidos del usuario para descarga, claves, historial ni acceso personal. Turnstile por solicitud, acción `msb_assist`, validar origen y hostname en el servidor.
 - Éxito `200 {ok:true,app,task,text,model}`; error `{ok:false,error,localFallback:true}`. 400 petición, 403 verificación/origen, 413 tamaño, 415 MIME, 429 cuota, 502 respuesta rechazada, 503 temporal. No fingir respuestas o estado online. No reintentar la misma solicitud automáticamente.
 - Orígenes autorizados: `https://manuelalvarez.dev`, `https://manu-alvarez.github.io`, `https://msbross.me`.
-- Modelos candidatos primario IBM Granite 4.0 H Micro (native text schema) y secundario Gemma 4 26B A4B IT (Chat Completions sin thinking, con max_completion_tokens), ambos en Cloudflare Workers AI. Solo si la cuenta está en Workers Free sin créditos/prepago. El pool no utiliza los modelos ni secretos del gateway privado. Fallback únicamente ante indisponibilidad/capacidad/modelo no disponible (una alternativa); 429 sin código de capacidad y 3036/402 detienen la solicitud. No bypass de cuota ni reintentos multiplataforma.
+- Modelos candidatos primario Gemma 4 26B A4B IT (Chat Completions sin thinking, con max_completion_tokens) y secundario IBM Granite 4.0 H Micro (native text schema), ambos en Cloudflare Workers AI. Solo si la cuenta está en Workers Free sin créditos/prepago. El pool no utiliza los modelos ni secretos del gateway privado. Fallback únicamente ante rechazo de cola por capacidad 3040 con rejectIfBusy (una alternativa); 429 sin código de capacidad y 3036/402 detienen la solicitud. Timeout (30 s por modelo, plazo total 52 s) y errores ambiguos detienen sin reintentar. No bypass de cuota ni reintentos multiplataforma.
 
 ### Ejemplo (frontends existentes)
 
@@ -64,4 +64,4 @@ Fuentes oficiales:
 - https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/
 - https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
 
-Pruebas: `node --test worker.test.mjs`, 19/19 offline y sin acceso a APIs reales.
+Pruebas: `node --test worker.test.mjs`, 21/21 offline y sin acceso a APIs reales.
