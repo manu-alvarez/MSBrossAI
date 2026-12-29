@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useRouter } from "next/navigation";
 import { SearchBar } from "@/components/search/SearchBar";
 import { TravelSearchForm } from "@/components/search/TravelSearchForm";
+import { ManualComparison } from "@/components/search/ManualComparison";
 
 const CATEGORIES = [
   { label: "Viajes", icon: "🌍", query: "ofertas viaje pack completo", color: "gold", description: "Vuelos + Hotel + Transporte" },
@@ -14,41 +14,16 @@ const CATEGORIES = [
 ];
 
 export default function HomePage() {
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"product" | "travel">("product");
-  const [recentSearches, setRecentSearches] = useState<string[]>([]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("elitescout_recent");
-    if (saved) setRecentSearches(JSON.parse(saved));
-  }, []);
+  const [providerNotice,setProviderNotice] = useState("");
 
   const handleSearch = (customQuery?: string) => {
-    const finalQuery = customQuery || query;
-    if (!finalQuery.trim()) return;
-    
-    const updated = [finalQuery, ...recentSearches.filter((s) => s !== finalQuery)].slice(0, 5);
-    localStorage.setItem("elitescout_recent", JSON.stringify(updated));
-    router.push(`/results?q=${encodeURIComponent(finalQuery.trim())}${searchMode === "travel" ? "&type=travel" : ""}`);
+    if (!(customQuery || query).trim()) return;
+    setProviderNotice("La búsqueda automática aún no está conectada a un proveedor público verificado. Puedes comparar ofertas manualmente sin gastar cuota.");
   };
-
-  const handleTravelSearch = (data: any) => {
-    const travelQuery = `Viaje de ${data.origin} a ${data.destination} en ${data.mode}`;
-    const params = new URLSearchParams({
-      q: travelQuery,
-      type: "travel",
-      origin: data.origin,
-      dest: data.destination,
-      mode: data.mode,
-      depart: data.departDate,
-      return: data.returnDate || "",
-      adults: String(data.adults),
-      children: String(data.children),
-      infants: String(data.infants),
-      tripType: data.tripType,
-    });
-    router.push(`/results?${params.toString()}`);
+  const handleTravelSearch = () => {
+    setProviderNotice("La consulta automática de viajes está pendiente de una fuente de precios verificada.");
   };
 
   return (
@@ -80,10 +55,13 @@ export default function HomePage() {
         </h1>
         
         <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-          Encuentra ofertas exclusivas, packs de viajes completos y tecnología de vanguardia con análisis profundo de IA.
+          Compara ofertas aportadas y sus costes reales. La búsqueda automática y los análisis externos están pendientes de fuentes públicas verificadas.
         </p>
       </motion.div>
 
+      <ManualComparison />
+      <p className="w-full max-w-4xl z-10 mb-4 text-center text-sm text-text-secondary">Búsqueda automática: pendiente de proveedor verificado. No se muestran ofertas simuladas.</p>
+      {providerNotice && <p role="status" className="w-full max-w-4xl z-10 mb-4 text-center text-sm text-gold">{providerNotice}</p>}
       {/* Mode Selector */}
       <div className="flex p-1 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl mb-8 z-10">
         <button
@@ -145,7 +123,7 @@ export default function HomePage() {
         transition={{ delay: 0.3 }}
       >
         <button
-          onClick={() => router.push('/family-travel')}
+          onClick={() => setProviderNotice('Family Mode está pendiente de fuentes públicas verificadas. No se han generado precios.')}
           className="group w-full relative overflow-hidden rounded-3xl border border-white/[0.08] transition-all duration-500 hover:border-[#FF6B6B]/30 hover:shadow-[0_0_40px_rgba(255,107,107,0.1)]"
         >
           {/* Background gradient */}
@@ -169,18 +147,17 @@ export default function HomePage() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6B6B] opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF6B6B]"></span>
                   </span>
-                  Personal
+                  Pendiente
                 </span>
               </div>
               <p className="text-sm text-white/50 leading-relaxed max-w-xl">
-                Buscador de viajes familiares con IA — Destinos ideales desde Mequinenza para 2 adultos + 1 niña. 
-                Comparador coche / avión / tren, mapa interactivo y chat IA personalizado.
+                Planificador de viajes familiares. Las ofertas, los transportes y el chat de IA requieren fuentes públicas verificadas antes de activarse.
               </p>
             </div>
 
             {/* CTA arrow */}
             <div className="hidden md:flex flex-shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF6B6B] opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1">
-              Abrir
+              Pendiente
               <span className="text-xl">→</span>
             </div>
           </div>
@@ -220,7 +197,7 @@ export default function HomePage() {
               <p className="text-xs text-text-muted leading-relaxed max-w-[80%]">{cat.description}</p>
               
               <div className="mt-auto flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gold opacity-0 group-hover:opacity-100 transition-opacity">
-                Ver Ofertas <span className="text-base">→</span>
+                Pendiente <span className="text-base">→</span>
               </div>
               </div>
             </motion.button>
