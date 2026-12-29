@@ -65,3 +65,5 @@ Fuentes oficiales:
 - https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
 
 Pruebas: `node --test worker.test.mjs`, 21/21 offline y sin acceso a APIs reales.
+
+El origen adicional exacto `https://api.msbross.me` admite únicamente scopes `gas-station` y `jartosdto`, con verificación Turnstile del mismo hostname. Status filtra los IDs de ese origen; los demás orígenes y límites no cambian.

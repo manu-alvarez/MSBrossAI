@@ -1,4 +1,7 @@
-const ORIGINS = new Set(['https://manuelalvarez.dev','https://manu-alvarez.github.io','https://msbross.me']);
+const API_ORIGIN='https://api.msbross.me';
+const ORIGINS = new Set(['https://manuelalvarez.dev','https://manu-alvarez.github.io','https://msbross.me',API_ORIGIN]);
+const API_SCOPES=new Set(['gas-station','jartosdto']);
+const appAllowed=(origin,app)=>origin!==API_ORIGIN||API_SCOPES.has(app);
 export const SCOPES = Object.freeze({
   'it-english-coach':'Tutor de inglés general e IT: explica, corrige, simula conversaciones y ofrece ejemplos según el nivel; no pide ni trata datos personales, no ejecuta herramientas.',
   'agent-forge':'Proponer la estructura declarativa de agentes, roles y validaciones. No afirmar despliegue ni ejecución.',
@@ -78,7 +81,7 @@ export function createHandler(siteVerifyFetch=(...args)=>fetch(...args)){
     const origin=req.headers.get('origin')??'', path=new URL(req.url).pathname, deadline=Date.now()+LIMITS.requestDeadline;
     if(path==='/v1/status'&&req.method==='GET'){
       if(origin&&!ORIGINS.has(origin))return no(origin,403,'origin_denied');
-      const active=enabled(env);return json(origin,200,{enabled:active,siteKey:active?env.TURNSTILE_SITE_KEY:null,action,apps:Object.keys(SCOPES),tasks:Object.fromEntries(Object.keys(SCOPES).map(app=>[app,app==='it-english-coach'?['tutor']:['assist']])),models:active?MODELS:[],limits:{inputBytes:LIMITS.textBytes,outputTokens:LIMITS.outputTokens}});
+      const active=enabled(env), apps=Object.keys(SCOPES).filter(app=>appAllowed(origin,app));return json(origin,200,{enabled:active,siteKey:active?env.TURNSTILE_SITE_KEY:null,action,apps,tasks:Object.fromEntries(apps.map(app=>[app,app==='it-english-coach'?['tutor']:['assist']])),models:active?MODELS:[],limits:{inputBytes:LIMITS.textBytes,outputTokens:LIMITS.outputTokens}});
     }
     if(!ORIGINS.has(origin))return no(origin,403,'origin_denied');
     if(path!=='/v1/assist')return no(origin,404,'route_not_found');
@@ -91,6 +94,7 @@ export function createHandler(siteVerifyFetch=(...args)=>fetch(...args)){
     const ip=req.headers.get('cf-connecting-ip');if(!ip||ip.length>64)return no(origin,403,'client_unverified');
     let value;try{value=await body(req);}catch(e){return no(origin,e.message==='size'?413:e.message==='media'?415:400,'invalid_request');}
     if(!valid(value))return no(origin,400,'invalid_request');
+    if(!appAllowed(origin,value.app))return no(origin,403,'origin_app_denied');
     try{
       const rate=await env.LIMITER.limit({key:'msb-assist:'+ip});if(!rate?.success)return no(origin,429,'rate_limited');
       const verify=await withTimeout(siteVerifyFetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'Content-Type':'application/json'},redirect:'manual',signal:AbortSignal.timeout(5000),body:JSON.stringify({secret:env.TURNSTILE_SECRET,response:value.turnstileToken,remoteip:ip})}),5000);
