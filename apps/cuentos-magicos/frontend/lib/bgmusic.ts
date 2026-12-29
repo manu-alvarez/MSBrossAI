@@ -32,7 +32,9 @@ function ensureAudio(): HTMLAudioElement | null {
   if (typeof window === "undefined") return null;
   if (!audio) {
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/app/cuentos-magicos";
-    audio = new Audio(`${basePath}/harry_potter.mp3`);
+    // The clean public alias reuses the already installed legacy resource on this origin.
+    const mediaBase = basePath === "/cuentos-magicos" ? "/MSB/apps/cuentos-magicos" : basePath;
+    audio = new Audio(`${mediaBase}/harry_potter.mp3`);
     audio.loop = true;
     audio.volume = 0;
     audio.preload = "auto";
