@@ -388,8 +388,8 @@
         "paletteVerified": true,
         "stage": "partial"
       },
-      "target": "https://manuelalvarez.dev/nikolina/",
-      "alternative": "https://msbross.me/MSB/apps/livekit-nikolina/",
+      "target": "https://api.msbross.me/app/invitado/nikolina.html",
+      "alternative": "https://manuelalvarez.dev/nikolina/",
       "features": [
         "Asistente de voz",
         "Carta interactiva",
@@ -400,7 +400,7 @@
       "repo": "LIVEKIT",
       "version": null,
       "existing": true,
-      "verification": "Enlaces a los paneles originales de gestión y desarrollo, con su configuración y acceso existentes. No se sustituyen por demostraciones.",
+      "verification": "Interfaz integrada original, archivo y bundle coinciden por SHA con el despliegue existente. Enlaces a paneles originales de gestión y desarrollo con su configuración y acceso existentes. No se realiza una llamada para consumir cuota.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
