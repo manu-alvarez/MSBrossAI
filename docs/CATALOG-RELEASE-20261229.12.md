@@ -1,0 +1,3 @@
+# MSBross 2026.12.29.12
+
+Prepared, pending Nominalia deployment. Supersedes the unpublished v11. Retains the 58 cards and the established designs. Public MAPFRE demo uses synthetic data; EliteScout card links to the verified manual comparison backend. Local bookmarks use a versioned localStorage key without an account or external data. The existing normalized search and status badges work together with the Favorites filter. DOM test: 58 cards, nonnested buttons, persistence, filter/search, empty state, restoration and accent matching. Only the five listed public files are in the release archive. No change to private apps, music or provider credentials.

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.11",
+  "version": "2026.12.29.12",
   "families": 61,
   "cards": 58,
   "projects_services": 57,
@@ -1927,7 +1927,7 @@
         "name": "EliteScout",
         "badge": "TRAVEL AI",
         "accent": "#d4af37",
-        "desc": "Interfaz de búsqueda de viajes y productos.",
+        "desc": "Comparador de ofertas introducidas por ti, con cálculo real de precio total. Búsqueda externa pendiente.",
         "tech": [
           "Next.js 16",
           "Tavily API",
@@ -1935,24 +1935,24 @@
           "Gemini API"
         ],
         "category": "Investigación y datos",
-        "status": "Interfaz operativa · búsqueda pendiente",
+        "status": "Comparador operativo · búsqueda pendiente",
         "secondary": "#00e5ff",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "partial",
         "originalCategory": "Investigación y datos"
       },
       "target": "https://api.msbross.me/app/elitescout/",
       "alternative": null,
       "features": [
-        "Viajes",
-        "Búsqueda",
-        "Productos"
+        "Comparación manual",
+        "Precio total con portes",
+        "Búsqueda externa pendiente"
       ],
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Frontend Next.js y navegación Productos/Viajes accesibles. El backend de búsqueda no está verificado en producción; no usar resultados como precios o disponibilidad confirmados.",
-      "launch_label": "ABRIR INTERFAZ"
+      "verification": "Backend Next.js desplegado y persistente. Comparador manual y cálculo de importes comprobados; fuentes de búsqueda y viajes pendientes de proveedor.",
+      "launch_label": "EJECUTAR COMPARADOR"
     },
     {
       "id": 62,
