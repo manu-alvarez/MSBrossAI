@@ -1,0 +1,33 @@
+name = "msb-public-ai"
+main = "worker.mjs"
+compatibility_date = "2026-12-29"
+workers_dev = false
+preview_urls = false
+
+# Deployment deliberately disabled. No public/personal provider API keys.
+[vars]
+PUBLIC_AI_ENABLED = "0"
+FREE_PLAN_ATTESTED = "0"
+FREE_PLAN_VERIFIED_UNTIL = ""
+TURNSTILE_SITE_KEY = ""
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "DailyBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DailyBudget"]
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "171291"
+[ratelimits.simple]
+limit = 3
+period = 60
+
+[observability]
+enabled = false
