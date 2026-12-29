@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import withPWAInit from "next-pwa";
 
 const publicMode=process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1";
+const basePath=publicMode?(process.env.NEXT_PUBLIC_BASE_PATH||"/MSB/apps/cuentos-magicos"):"/app/cuentos-magicos";
+if(publicMode&&!['/MSB/apps/cuentos-magicos','/cuentos-magicos'].includes(basePath))throw new Error('Unsupported public Cuentos route');
 const withPWA = withPWAInit({
   dest: "public",
   register: true,
@@ -39,7 +41,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   output: "export",
-  basePath: publicMode?"/MSB/apps/cuentos-magicos":"/app/cuentos-magicos",
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   images: {
     unoptimized: true
   },

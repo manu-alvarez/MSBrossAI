@@ -3,9 +3,9 @@ import "./globals.css";
 import "../styles/magic-effects.css";
 import MagicBackground from "@/components/MagicBackground";
 
-const base=process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1"?"/MSB/apps/cuentos-magicos":"/app/cuentos-magicos";
+const base=process.env.NEXT_PUBLIC_BASE_PATH||"/app/cuentos-magicos";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://msbross.me"+base),
+  metadataBase: new URL((base==="/cuentos-magicos"?"https://manuelalvarez.dev":"https://msbross.me")+base),
   title: "Cuentos Mágicos — MSBrossAI",
   description: "Generador de Cuentos Infantiles Personalizados",
   manifest: base+(process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1"?"/manifest-public.json":"/manifest.json"),

@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "build:public": "NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK=1 next build"
+    "build:public": "NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK=1 next build",
+    "build:pages": "NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK=1 NEXT_PUBLIC_BASE_PATH=/cuentos-magicos next build"
   },
   "dependencies": {
     "next": "^15.1.3",
