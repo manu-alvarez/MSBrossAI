@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:public": "next build public-edition",
+    "test:public": "node --experimental-strip-types --test public-edition/lib/chat-core.test.mts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.61",
