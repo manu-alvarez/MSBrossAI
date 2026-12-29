@@ -21,4 +21,4 @@ El catálogo conserva las 56 fichas de v16 y actualiza las tres rutas principale
 
 ## Estado de publicación
 
-Verificación final 29/12: los tres frontends de Nominalia coinciden exactamente con los puntos de entrada publicados. El catálogo v17 está listo y versionado; su carga en el gestor de Nominalia devolvió HTTP 404 dos veces, por lo que el catálogo público sigue en v14. No se ha dejado el ZIP parcialmente accesible (HTTP 404). Mantener v14 hasta que el gestor acepte la carga; no afirmar que v17 esté desplegado hasta verificarlo.
+**Publicado y verificado el 29/12/2026 a las 18:19 CET** en [msbross.me](https://msbross.me/?v=20261229.17). Los 19 archivos del catálogo coinciden byte a byte con el artefacto de GitHub, incluyendo `catalogo.json` (versión `2026.12.29.17`, 56 fichas únicas). Los tres frontends de Nominalia coinciden exactamente con los puntos de entrada publicados. La incidencia anterior de sesión caducada durante la carga quedó resuelta al renovar el gestor de archivos. No hubo cambios de datos ni de permisos, ni gasto de cuotas de IA.
