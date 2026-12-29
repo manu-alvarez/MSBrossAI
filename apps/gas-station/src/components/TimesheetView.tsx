@@ -4,7 +4,7 @@ import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { motion } from 'framer-motion';
-import { api } from '../api/client';
+import { api,isPractice } from '../api/client';
 
 const entryTypes = ['mañana', 'tarde', 'noche', 'descanso', 'vacaciones', 'baja', 'formacion', 'especial'];
 
@@ -63,16 +63,6 @@ export default function TimesheetView() {
 
   if (loading) return <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}><CircularProgress /></Box>;
 
-  const totalHours = entries.reduce((acc, e) => {
-    if (e.start_time && e.end_time) {
-      const [sh, sm] = e.start_time.split(':').map(Number);
-      const [eh, em] = e.end_time.split(':').map(Number);
-      const mins = (eh * 60 + em) - (sh * 60 + sm) - (e.break_minutes || 0);
-      return acc + Math.max(0, mins);
-    }
-    return acc;
-  }, 0);
-
   const workedDays = entries.filter(e => !['descanso', 'vacaciones', 'baja'].includes(e.shift_type)).length;
 
   return (
@@ -88,12 +78,13 @@ export default function TimesheetView() {
 
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
+      {isPractice&&summary&&<Card sx={{mb:2}}><CardContent><Typography variant="h5">Horas registradas: {Number(summary.totalWorked||0).toFixed(1)} h</Typography><Typography variant="body2" color="text.secondary">Días trabajados: {summary.workDays||0} · entradas: {summary.total||0}. No es nómina ni cálculo contractual.</Typography></CardContent></Card>}
       {summary && summary.salary && (
         <Box sx={{ mb: 3 }}>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)' }, gap: 2, mb: 2 }}>
             <Card sx={{ bgcolor: summary.difference >= 0 ? '#ecfdf5' : '#fef2f2', border: `1px solid ${summary.difference >= 0 ? '#10b981' : '#ef4444'}` }}>
               <CardContent sx={{ textAlign: 'center', py: 1.5 }}>
-                <Typography variant="h5" fontWeight={700} color={summary.difference >= 0 ? '#059669' : '#dc2626'}>
+                <Typography variant="h5" sx={{ fontWeight: 700 }} color={summary.difference >= 0 ? '#059669' : '#dc2626'}>
                   {summary.difference > 0 ? '+' : ''}{summary.difference?.toFixed(1)}h
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>Diferencia Contrato</Typography>
@@ -101,19 +92,19 @@ export default function TimesheetView() {
             </Card>
             <Card>
               <CardContent sx={{ textAlign: 'center', py: 1.5 }}>
-                <Typography variant="h5" fontWeight={700}>{summary.totalWorked?.toFixed(1)}</Typography>
+                <Typography variant="h5" sx={{ fontWeight: 700 }}>{summary.totalWorked?.toFixed(1)}</Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>Horas Trabajadas</Typography>
               </CardContent>
             </Card>
             <Card>
               <CardContent sx={{ textAlign: 'center', py: 1.5 }}>
-                <Typography variant="h5" fontWeight={700}>{workedDays} / {summary.expectedWorkDays}</Typography>
+                <Typography variant="h5" sx={{ fontWeight: 700 }}>{workedDays} / {summary.expectedWorkDays}</Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>Días (Reales / Previstos)</Typography>
               </CardContent>
             </Card>
             <Card sx={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(59,130,246,0.1) 100%)', border: '1px solid rgba(16,185,129,0.2)' }}>
               <CardContent sx={{ textAlign: 'center', py: 1.5 }}>
-                <Typography variant="h5" fontWeight={700} color="success.main">{summary.salary.estimated?.toFixed(2)}€</Typography>
+                <Typography variant="h5" sx={{ fontWeight: 700 }} color="success.main">{summary.salary.estimated?.toFixed(2)}€</Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>Salario Estimado</Typography>
               </CardContent>
             </Card>
@@ -144,7 +135,7 @@ export default function TimesheetView() {
           {entries.map((e, i) => {
             const [sh, sm] = (e.start_time || '0:0').split(':').map(Number);
             const [eh, em] = (e.end_time || '0:0').split(':').map(Number);
-            const mins = e.start_time && e.end_time ? (eh * 60 + em) - (sh * 60 + sm) - (e.break_minutes || 0) : 0;
+            const delta=(eh*60+em)-(sh*60+sm);const span=delta<0?delta+1440:delta;const mins=e.start_time&&e.end_time&&!['descanso','vacaciones','baja'].includes(e.shift_type)?span-(Number(e.break_minutes)||0):0;
             const hours = Math.max(0, mins / 60);
             return (
               <motion.tr key={e.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.02 }}>
@@ -153,7 +144,7 @@ export default function TimesheetView() {
                 <TableCell>{e.start_time || '-'}</TableCell>
                 <TableCell>{e.end_time || '-'}</TableCell>
                 <TableCell>{e.break_minutes ? `${e.break_minutes}min` : '-'}</TableCell>
-                <TableCell><Typography fontWeight={600}>{hours > 0 ? hours.toFixed(1) : '-'}</Typography></TableCell>
+                <TableCell><Typography sx={{ fontWeight: 600 }}>{hours > 0 ? hours.toFixed(1) : '-'}</Typography></TableCell>
                 <TableCell align="right">
                   <IconButton size="small" onClick={() => openEdit(e)}><EditIcon fontSize="small" /></IconButton>
                   <IconButton size="small" color="error" onClick={() => remove(e.id)}><DeleteIcon fontSize="small" /></IconButton>
@@ -168,15 +159,15 @@ export default function TimesheetView() {
       <Dialog open={dialog} onClose={() => setDialog(false)} maxWidth="sm" fullWidth>
         <DialogTitle>{editItem ? 'Editar Registro' : 'Nuevo Registro'}</DialogTitle>
         <DialogContent>
-          <TextField fullWidth label="Fecha" type="date" value={form.date || ''} onChange={e => setForm({...form, date: e.target.value})} sx={{ mt: 2 }} InputLabelProps={{ shrink: true }} />
+          <TextField fullWidth label="Fecha" type="date" value={form.date || ''} onChange={e => setForm({...form, date: e.target.value})} sx={{ mt: 2 }} slotProps={{ inputLabel: { shrink: true } }} />
           <FormControl fullWidth sx={{ mt: 2 }}>
             <InputLabel>Tipo</InputLabel>
             <Select value={form.shift_type || 'mañana'} onChange={e => setForm({...form, shift_type: e.target.value})} label="Tipo">
               {entryTypes.map(t => <MenuItem key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</MenuItem>)}
             </Select>
           </FormControl>
-          <TextField fullWidth label="Hora Entrada" type="time" value={form.start_time || ''} onChange={e => setForm({...form, start_time: e.target.value})} sx={{ mt: 2 }} InputLabelProps={{ shrink: true }} />
-          <TextField fullWidth label="Hora Salida" type="time" value={form.end_time || ''} onChange={e => setForm({...form, end_time: e.target.value})} sx={{ mt: 2 }} InputLabelProps={{ shrink: true }} />
+          <TextField fullWidth label="Hora Entrada" type="time" value={form.start_time || ''} onChange={e => setForm({...form, start_time: e.target.value})} sx={{ mt: 2 }} slotProps={{ inputLabel: { shrink: true } }} />
+          <TextField fullWidth label="Hora Salida" type="time" value={form.end_time || ''} onChange={e => setForm({...form, end_time: e.target.value})} sx={{ mt: 2 }} slotProps={{ inputLabel: { shrink: true } }} />
           <TextField fullWidth label="Pausa (minutos)" type="number" value={form.break_minutes || 0} onChange={e => setForm({...form, break_minutes: parseInt(e.target.value) || 0})} sx={{ mt: 2 }} />
           <TextField fullWidth label="Notas" value={form.notes || ''} onChange={e => setForm({...form, notes: e.target.value})} sx={{ mt: 2 }} multiline rows={2} />
         </DialogContent>

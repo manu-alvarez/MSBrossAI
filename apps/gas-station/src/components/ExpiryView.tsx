@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Box, Card, CardContent, Typography, Table, TableHead, TableRow, TableCell, TableBody, Chip, Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, Select, MenuItem, InputLabel, FormControl, Tabs, Tab, Alert, CircularProgress, IconButton, ToggleButtonGroup, ToggleButton } from '@mui/material';
+import { Box, Card, CardContent, Typography, Table, TableHead, TableRow, TableCell, TableBody, Chip, Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, Select, MenuItem, InputLabel, FormControl, Tabs, Tab, Alert, CircularProgress, IconButton } from '@mui/material';
 import { motion } from 'framer-motion';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
@@ -193,7 +193,7 @@ export default function ExpiryView() {
                 </Select>
               </FormControl>
               <TextField fullWidth label="Cantidad" type="number" value={form.quantity || ''} onChange={e => setForm({...form, quantity: parseInt(e.target.value) || 0})} sx={{ mt: 2 }} />
-              <TextField fullWidth label="Fecha de Caducidad" type="date" value={form.expiry_date || ''} onChange={e => setForm({...form, expiry_date: e.target.value})} sx={{ mt: 2 }} InputLabelProps={{ shrink: true }} />
+              <TextField fullWidth label="Fecha de Caducidad" type="date" value={form.expiry_date || ''} onChange={e => setForm({...form, expiry_date: e.target.value})} sx={{ mt: 2 }} slotProps={{ inputLabel: { shrink: true } }} />
             </>
           )}
         </DialogContent>

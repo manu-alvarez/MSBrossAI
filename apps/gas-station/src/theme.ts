@@ -1,7 +1,6 @@
 import { createTheme } from '@mui/material';
 
 const repsolOrange = '#FF6600';
-const repsolDark = '#1a1a2e';
 
 export const theme = createTheme({
   palette: {
@@ -34,11 +33,11 @@ export const theme = createTheme({
     },
     MuiButton: {
       styleOverrides: {
-        root: { borderRadius: 8, padding: '8px 20px' },
-        containedPrimary: {
+        root: { borderRadius: 8, padding: '8px 20px',
+          '&.MuiButton-contained.MuiButton-colorPrimary': {
           background: `linear-gradient(135deg, ${repsolOrange}, #FF8C00)`,
           '&:hover': { background: `linear-gradient(135deg, #CC5200, ${repsolOrange})` },
-        },
+        } },
       },
     },
     MuiChip: {

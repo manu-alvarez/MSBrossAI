@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:practice": "vite build --mode practice",
+    "test:practice": "node --test tests/practice-store.test.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

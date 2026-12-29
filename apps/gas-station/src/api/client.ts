@@ -1,8 +1,12 @@
+import {practiceApi,loadPractice} from './practice/store.mjs';
+export const isPractice=import.meta.env.VITE_GAS_PUBLIC_PRACTICE==='1';
+if(isPractice)loadPractice();
 const BASE = '/_gas-station/api';
 
-let _token: string | null = localStorage.getItem('gas-station_token');
+let _token: string | null = isPractice?null:localStorage.getItem('gas-station_token');
 
 export function setToken(t: string | null) {
+  if(isPractice)return;
   _token = t;
   if (t) localStorage.setItem('gas-station_token', t);
   else localStorage.removeItem('gas-station_token');
@@ -27,7 +31,7 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
 }
 
 
-export const api = {
+const privateApi = {
   login: (name: string, pin: string) => req<{ token: string; user: any }>('POST', '/auth/login', { name, pin }),
   register: (data: any) => req('POST', '/auth/register', data),
   me: () => req<any>('GET', '/auth/me'),
@@ -76,3 +80,6 @@ export const api = {
   exportData: () => req<any>('GET', '/settings/export'),
   importData: (d: any) => req('POST', '/settings/import', d),
 };
+
+// The production/private API contract remains unchanged; the practice build uses the same original components.
+export const api:typeof privateApi=isPractice?practiceApi as unknown as typeof privateApi:privateApi;

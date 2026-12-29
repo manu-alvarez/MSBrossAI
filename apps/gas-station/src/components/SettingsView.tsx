@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Box, Card, CardContent, Typography, TextField, Button, Alert, Divider, Switch, FormControlLabel, Dialog, DialogTitle, DialogContent, DialogActions, CircularProgress } from '@mui/material';
+import { Box, Card, CardContent, Typography, TextField, Button, Alert, Switch, FormControlLabel, Dialog, DialogTitle, DialogContent, DialogActions, CircularProgress } from '@mui/material';
 import { motion } from 'framer-motion';
 import LockResetIcon from '@mui/icons-material/LockReset';
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import FileUploadIcon from '@mui/icons-material/FileUpload';
-import { api, setToken } from '../api/client';
+import { api, isPractice } from '../api/client';
 
 interface Props {
   user: any;
@@ -62,6 +62,7 @@ export default function SettingsView({ user, onLogout }: Props) {
     input.accept = '.json';
     input.onchange = async (e: any) => {
       try {
+        if(isPractice&&!window.confirm('¿Importar esta copia de práctica? Sustituye datos locales; el sistema guarda la copia anterior.'))return;
         const text = await e.target.files[0].text();
         await api.importData(JSON.parse(text));
         setMessage('Datos importados correctamente');
@@ -87,7 +88,7 @@ export default function SettingsView({ user, onLogout }: Props) {
               </Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
                 <Typography variant="body2">Usuario: <strong>{user?.name}</strong></Typography>
-                <Button variant="outlined" size="small" onClick={() => setPinDialog(true)}>Cambiar PIN</Button>
+                {!isPractice&&<Button variant="outlined" size="small" onClick={() => setPinDialog(true)}>Cambiar PIN</Button>}
               </Box>
             </CardContent>
           </Card>
@@ -131,13 +132,13 @@ export default function SettingsView({ user, onLogout }: Props) {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <Card>
             <CardContent>
-              <Button variant="outlined" color="error" onClick={onLogout}>Cerrar Sesión</Button>
+              {!isPractice&&<Button variant="outlined" color="error" onClick={onLogout}>Cerrar Sesión</Button>}{isPractice&&<Typography variant="body2" color="text.secondary">Sesión de práctica local; sin usuario ni PIN de la estación real.</Typography>}
             </CardContent>
           </Card>
         </motion.div>
       </Box>
 
-      <Dialog open={pinDialog} onClose={() => setPinDialog(false)} maxWidth="xs" fullWidth>
+      {!isPractice&&<Dialog open={pinDialog} onClose={() => setPinDialog(false)} maxWidth="xs" fullWidth>
         <DialogTitle>Cambiar PIN</DialogTitle>
         <DialogContent>
           <TextField fullWidth label="PIN Actual" type="password" value={pinForm.pin} onChange={e => setPinForm({...pinForm, pin: e.target.value})} sx={{ mt: 2 }} />
@@ -148,7 +149,7 @@ export default function SettingsView({ user, onLogout }: Props) {
           <Button onClick={() => setPinDialog(false)}>Cancelar</Button>
           <Button variant="contained" onClick={changePin}>Cambiar</Button>
         </DialogActions>
-      </Dialog>
+      </Dialog>}
     </Box>
   );
 }

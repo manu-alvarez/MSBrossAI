@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Grid, Card, CardContent, Typography, Box, Chip, CircularProgress, Button, Alert, IconButton, ButtonGroup } from '@mui/material';
+import { Grid, Card, CardContent, Typography, Box, Chip, CircularProgress, Button, ButtonGroup } from '@mui/material';
 import { motion } from 'framer-motion';
 import ChecklistIcon from '@mui/icons-material/Checklist';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
@@ -8,8 +8,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import TodayIcon from '@mui/icons-material/Today';
 import WbSunnyIcon from '@mui/icons-material/WbSunny';
 import WbTwilightIcon from '@mui/icons-material/WbTwilight';
-import AddTaskIcon from '@mui/icons-material/AddTask';
-import { api } from '../api/client';
+import { api,isPractice } from '../api/client';
 
 interface Props {
   user: any;
@@ -28,21 +27,21 @@ export default function Dashboard({ user, onNavigate }: Props) {
     Promise.all([
       api.getAlerts().catch(() => []),
       api.getIncidentStats().catch(() => ({})),
-      api.getSummary('period=month').catch(() => ({})),
+      api.getSummary(isPractice?`shift=${encodeURIComponent(shift)}`:'period=month').catch(() => ({})),
     ]).then(([a, s, sum]) => {
       setAlerts(a);
       setStats(s);
       setSummary(sum);
     }).finally(() => setLoading(false));
-  }, []);
+  }, [shift]);
 
   const today = new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
   const cards = [
-    { title: 'Checklists', icon: <ChecklistIcon sx={{ fontSize: 40 }} />, color: '#2ecc71', value: summary.completed !== undefined ? `${summary.completed}/${summary.total}` : '-', desc: 'Hoy', onClick: () => onNavigate('checklist') },
+    { title: 'Checklists', icon: <ChecklistIcon sx={{ fontSize: 40 }} />, color: '#2ecc71', value: summary.completed !== undefined ? `${summary.completed}/${summary.total}` : '-', desc: isPractice?'Hoy · turno seleccionado':'Hoy', onClick: () => onNavigate('checklist') },
     { title: 'Alertas Caducidad', icon: <WarningAmberIcon sx={{ fontSize: 40 }} />, color: alerts.length > 0 ? '#f39c12' : '#2ecc71', value: alerts.length, desc: 'Productos próximos a caducar', onClick: () => onNavigate('expiry') },
     { title: 'Incidencias', icon: <ReportProblemIcon sx={{ fontSize: 40 }} />, color: '#e74c3c', value: stats.open !== undefined ? stats.open : '-', desc: 'Abiertas', onClick: () => onNavigate('incidents') },
-    { title: 'Timesheet', icon: <AccessTimeIcon sx={{ fontSize: 40 }} />, color: '#3498db', value: summary.hours ? `${summary.hours}h` : '-', desc: 'Este mes', onClick: () => onNavigate('timesheet') },
+    { title: 'Timesheet', icon: <AccessTimeIcon sx={{ fontSize: 40 }} />, color: '#3498db', value: Number.isFinite(summary.hours) ? `${Number(summary.hours).toFixed(1)}h` : '-', desc: 'Este mes', onClick: () => onNavigate('timesheet') },
   ];
 
   if (loading) return <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}><CircularProgress /></Box>;
@@ -82,8 +81,8 @@ export default function Dashboard({ user, onNavigate }: Props) {
                 <Card className="portal-card-inner" sx={{ border: 'none', background: 'transparent', boxShadow: 'none' }}>
                   <CardContent sx={{ textAlign: 'center', py: 2 }}>
                     <Box sx={{ color: card.color, mb: 1 }}>{card.icon}</Box>
-                    <Typography variant="h4" fontWeight={700}>{card.value}</Typography>
-                    <Typography variant="body2" fontWeight={600}>{card.title}</Typography>
+                    <Typography variant="h4" sx={{ fontWeight: 700 }}>{card.value}</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>{card.title}</Typography>
                     <Typography variant="caption" color="text.secondary">{card.desc}</Typography>
                   </CardContent>
                 </Card>
@@ -103,7 +102,7 @@ export default function Dashboard({ user, onNavigate }: Props) {
             {alerts.slice(0, 5).map((a: any, i: number) => (
               <Box key={i} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', py: 0.5, borderBottom: i < alerts.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
                 <Typography variant="body2">{a.product_name} - {a.batch_code || a.batch_id}</Typography>
-                <Chip size="small" label={a.days_left !== undefined ? `${a.days_left} días` : a.expiry_date} color={a.days_left <= 7 ? 'error' : 'warning'} />
+                <Chip size="small" label={a.days_left===null?"Sin fecha":a.days_left<0?"Caducado":a.days_left===0?"Caduca hoy":a.days_left!==undefined?`${a.days_left} días`:a.expiry_date} color={a.days_left <= 7 ? 'error' : 'warning'} />
               </Box>
             ))}
             <Button size="small" sx={{ mt: 1 }} onClick={() => onNavigate('expiry')}>Ver todas</Button>

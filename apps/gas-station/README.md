@@ -71,3 +71,11 @@ export default defineConfig([
   },
 ])
 ```
+
+## Una fuente, dos entornos de ejecución
+
+- `npm run build`: cliente original React/MUI, mismo contrato FastAPI y autenticación PIN/usuario, datos existentes sin migración ni cambios de servidor. No expone el servicio de práctica. No publicar este build privado en la web pública.
+- `npm run build:practice`: mismos `App.tsx`, seis vistas, identidad visual y estilos originales; Vite activa únicamente el adaptador de práctica mediante `.env.practice`. Exporta `dist-practice/` bajo `/app/gas-station/`, con assets en `assets-base/assets/` para el origen Caddy existente. Conserva el namespace local y sesión anónima D1 ya existentes (`msbross:gas-station-public:v1` y `:sync:v1`), validación, backup de importación, CRUD, cálculos de checklist/caducidad/turnos nocturnos, sincronización voluntaria y asistencia IA pública con consentimiento. No contiene rutas de autenticación ni token del backend privado; no hay nóminas, usuarios reales, datos operativos o cuentas de la estación real en modo práctica.
+- `npm run test:practice`: pruebas de almacenamiento ficticio, CRUD/horarios, fail-closed e importación; no llama a red. `npx tsc --noEmit -p tsconfig.app.json` comprueba el cliente original.
+
+El Worker D1 y el Worker IA existentes no se modifican. No se toca el backend FastAPI ni archivos de base de datos. El modo privado no se habilita mediante un parámetro de la URL pública. Publicar sólo `dist-practice/` tras aprobación.

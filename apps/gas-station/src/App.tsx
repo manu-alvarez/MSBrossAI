@@ -1,7 +1,10 @@
-import { useState, useEffect } from 'react';
-import { ThemeProvider, CssBaseline, Box, AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Avatar, Badge } from '@mui/material';
+import { useState, useEffect,useRef } from 'react';
+import { ThemeProvider, CssBaseline, Box, AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Avatar, Badge, Alert } from '@mui/material';
 import { theme } from './theme';
-import { api, getToken, setToken } from './api/client';
+import { api, getToken, setToken,isPractice } from './api/client';
+import {practiceData,restorePractice,connectPracticeSync,practiceNotice} from './api/practice/store.mjs';
+import {mountDemoSync} from './api/practice/demo-sync.mjs';
+import {mountAssist} from './api/practice/public-assist.mjs';
 import LoginScreen from './components/LoginScreen';
 import Dashboard from './components/Dashboard';
 import CheckListView from './components/CheckListView';
@@ -12,7 +15,6 @@ import SettingsView from './components/SettingsView';
 
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import ChecklistIcon from '@mui/icons-material/Checklist';
-import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
@@ -29,12 +31,15 @@ const navItems = [
 ];
 
 export default function App() {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<any>(isPractice?{name:'Práctica local',role:'practice'}:null);
+  const [notice,setNotice]=useState(isPractice?practiceNotice():'');
+  const practiceHost=useRef<HTMLDivElement>(null);
   const [view, setView] = useState('dashboard');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
+    if(isPractice){setChecking(false);return;}
     const token = getToken();
     if (token) {
       api.me().then(u => setUser(u)).catch(() => { setToken(null); }).finally(() => setChecking(false));
@@ -42,6 +47,8 @@ export default function App() {
       setChecking(false);
     }
   }, []);
+
+  useEffect(()=>{if(!isPractice||checking||!practiceHost.current)return;const host=practiceHost.current;const sync=mountDemoSync({target:host,getData:practiceData,applyData:restorePractice});connectPracticeSync(sync);const assist=mountAssist({target:host,app:'gas-station',title:'Ayuda de gestión de turno',accent:'#ff6600'});const onNotice=(event:Event)=>setNotice((event as CustomEvent<string>).detail);window.addEventListener('gasstation-notice',onNotice);return()=>{connectPracticeSync(null);sync.dispose();assist.remove();window.removeEventListener('gasstation-notice',onNotice);};},[checking]);
 
   const renderView = () => {
     switch (view) {
@@ -59,7 +66,7 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       {checking ? null : !user ? (
-        <LoginScreen onLogin={u => setUser(u)} />
+        isPractice?<Alert severity="info">Abre la práctica local desde su inicio.</Alert>:<LoginScreen onLogin={u => setUser(u)} />
       ) : (
         <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
         <AppBar position="fixed" sx={{ bgcolor: 'background.paper', borderBottom: '1px solid rgba(255,102,0,0.2)', boxShadow: 'none' }}>
@@ -68,7 +75,7 @@ export default function App() {
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" sx={{ flex: 1, fontWeight: 700, color: 'primary.main' }}>
-              Gas Station
+              Gas Station {isPractice?'· Práctica':''}
             </Typography>
             <Badge overlap="circular" anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
               <Avatar sx={{ bgcolor: 'primary.main', width: 32, height: 32, fontSize: 14, fontWeight: 700 }}>
@@ -80,7 +87,7 @@ export default function App() {
 
         <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} sx={{ '& .MuiDrawer-paper': { bgcolor: 'background.paper', borderRight: '1px solid rgba(255,102,0,0.1)', width: 250 } }}>
           <Toolbar>
-            <Typography variant="h6" fontWeight={700} color="primary.main">Gas Station</Typography>
+            <Typography variant="h6" sx={{ fontWeight: 700 }} color="primary.main">Gas Station</Typography>
           </Toolbar>
           <List>
             {navItems.map(item => (
@@ -96,6 +103,7 @@ export default function App() {
         </Drawer>
 
         <Box component="main" sx={{ flex: 1, mt: '64px', p: { xs: 2, md: 3 }, maxWidth: 1200, mx: 'auto', width: '100%' }}>
+          {isPractice&&<><Alert severity="info" sx={{mb:2}}>Modo práctica con datos ficticios. El backend y credenciales de la estación real no se usan.</Alert>{notice&&<Alert severity="warning" sx={{mb:2}}>{notice}</Alert>}<div ref={practiceHost}/></>}
           {renderView()}
         </Box>
         </Box>

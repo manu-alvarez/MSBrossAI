@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Box, Card, CardContent, Typography, Table, TableHead, TableRow, TableCell, TableBody, Chip, Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, Select, MenuItem, InputLabel, FormControl, CircularProgress, Alert, IconButton } from '@mui/material';
+import { Box, Typography, Table, TableHead, TableRow, TableCell, TableBody, Chip, Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, Select, MenuItem, InputLabel, FormControl, CircularProgress, Alert, IconButton } from '@mui/material';
 import { motion } from 'framer-motion';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
@@ -101,7 +101,7 @@ export default function IncidentsView() {
           {incidents.map((inc, i) => (
             <motion.tr key={inc.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.02 }}>
               <TableCell sx={{ cursor: 'pointer' }} onClick={() => openDetail(inc)}>
-                <Typography variant="body2" fontWeight={500}>{inc.category}</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 500 }}>{inc.category}</Typography>
                 <Typography variant="caption" color="text.secondary">{inc.description?.substring(0, 60)}{inc.description?.length > 60 ? '...' : ''}</Typography>
               </TableCell>
               <TableCell><Chip size="small" label={inc.urgency} color={severityColor(inc.urgency) as any} /></TableCell>

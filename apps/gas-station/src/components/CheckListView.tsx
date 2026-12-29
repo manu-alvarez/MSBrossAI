@@ -129,7 +129,7 @@ export default function CheckListView() {
           );
         })}
         {filteredTemplates.length === 0 && (
-          <Card><CardContent><Typography color="text.secondary" textAlign="center">No hay tareas para {phases.find(p => p.id === phase)?.label}. Crea una nueva.</Typography></CardContent></Card>
+          <Card><CardContent><Typography color="text.secondary" sx={{ textAlign: "center" }}>No hay tareas para {phases.find(p => p.id === phase)?.label}. Crea una nueva.</Typography></CardContent></Card>
         )}
       </Box>
 
