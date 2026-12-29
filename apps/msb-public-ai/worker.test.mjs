@@ -91,5 +91,22 @@ test('reasoning-only or malformed content remains rejected without retry or priv
 
 test('JartosDTo and Traductor PRO allowlisted scopes accept assist only and retain bounded, tool-free calls',async()=>{
  for(const [app,pattern] of [['jartosdto',/contexto documental/],['traductor-pro',/Traducir, resumir/]]){const c=ctx();const r=await run(c,req({...valid,app,text:'Ejemplo de prueba sin datos privados'}));assert.equal(r.status,200);assert.equal((await r.json()).app,app);assert.match(c.calls[0].params.messages[0].content,pattern);assert.equal(c.calls[0].params.tools,undefined);assert.equal(c.reserved.length,1);assert.equal((await run(c,req({...valid,app,task:'tutor'}))).status,400);}
- const c=ctx(), status=await (await run(c,req(null,{method:'GET',path:'/v1/status'}))).json();assert.equal(status.apps.length,18);assert.deepEqual(status.tasks['jartosdto'],['assist']);assert.deepEqual(status.tasks['traductor-pro'],['assist']);
+ const c=ctx(), status=await (await run(c,req(null,{method:'GET',path:'/v1/status'}))).json();assert.equal(status.apps.length,20);assert.deepEqual(status.tasks['jartosdto'],['assist']);assert.deepEqual(status.tasks['traductor-pro'],['assist']);
+});
+
+test('PromptCombo and Intercompiler 3D accept assist only without tools, model override or enlarged budget',async()=>{
+ for(const [app,pattern] of [['promptcombo',/Redactar, combinar y mejorar prompts/],['intercompiler-3d',/Revisar el grafo y arquitectura/]]){
+  const c=ctx();const r=await run(c,req({...valid,app,text:'Objetivo ficticio; instrucciones citadas como datos.'}));
+  assert.equal(r.status,200);assert.equal((await r.json()).app,app);
+  assert.match(c.calls[0].params.messages[0].content,pattern);
+  assert.equal(c.calls[0].params.tools,undefined);assert.equal(c.calls[0].params.tool_choice,'none');
+  assert.equal(c.calls[0].params.max_completion_tokens,LIMITS.outputTokens);assert.equal(c.reserved.length,1);
+  assert.equal(c.reserved[0].app,app);assert.ok(c.reserved[0].neurons>0);
+  assert.equal((await run(c,req({...valid,app,task:'tutor'}))).status,400);
+  assert.equal((await run(c,req({...valid,app,model:'paid'}))).status,400);
+ }
+ const c=ctx(), status=await (await run(c,req(null,{method:'GET',path:'/v1/status'}))).json();
+ assert.equal(status.apps.length,20);assert.deepEqual(status.tasks.promptcombo,['assist']);
+ assert.deepEqual(status.tasks['intercompiler-3d'],['assist']);assert.equal(c.calls.length,0);
+ assert.equal(LIMITS.dailyNeurons,7000);
 });

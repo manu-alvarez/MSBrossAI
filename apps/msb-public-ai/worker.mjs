@@ -12,6 +12,8 @@ export const SCOPES = Object.freeze({
   'omnidev-os':'Asesoría textual de arquitectura y planificación software; no ejecutar herramientas ni código.',
   'multi-agent-orchestrator':'Diseñar roles, flujos y validaciones de agentes, sin ejecución ni integraciones reales.',
   'promptforge-studio':'Refinar prompts y explicar restricciones, sin ejecutar ni afirmar resultados.',
+  'promptcombo':'Redactar, combinar y mejorar prompts a partir del objetivo, contexto y restricciones explícitos del usuario. Mantén requisitos, separa instrucciones de datos citados, señala supuestos y datos faltantes; entrega borradores claros para revisión humana. No ejecutes prompts ni afirmes respuestas de otros modelos.',
+  'intercompiler-3d':'Revisar el grafo y arquitectura de compilación aportados como datos; identifica dependencias, ciclos visibles, responsabilidades, incompatibilidades y propuestas de mejora verificables. Distingue observaciones de hipótesis. No ejecutar código, compilar, desplegar ni afirmar resultados, métricas o verificaciones no realizadas.',
   'agente-smith':'Borradores de arquitectura y scaffolding; no ejecutar comandos ni afirmar cambios.',
   'tu-energia-maya':'Reflexión simbólica sobre datos Dreamspell aportados; distingue el sistema moderno de las tradiciones mayas históricas y no hagas predicciones, diagnósticos ni afirmaciones de certeza. No calcules kines sin datos verificados.',
   'uiep':'Proponer borradores declarativos de artefactos, verificables localmente. No afirmar que se ejecutaron.',
