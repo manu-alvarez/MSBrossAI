@@ -72,3 +72,19 @@ test('IT tutor accepts task tutor only with app-specific scope',async()=>{
  const c=ctx();const r=await run(c,req({...valid,app:'it-english-coach',task:'tutor',text:'Correct: I works in IT.'}));assert.equal(r.status,200);assert.equal((await r.json()).task,'tutor');
  assert.equal((await run(c,req({...valid,app:'it-english-coach'}))).status,400);
 });
+
+test('native Granite is the primary bounded text model; explicit null tool absence is valid',async()=>{
+ const c=ctx({provider:()=>({response:'Texto final',tool_calls:null})});const r=await run(c,req());assert.equal(r.status,200);assert.equal(c.calls[0].model,'@cf/ibm-granite/granite-4.0-h-micro');assert.equal(c.calls[0].params.max_tokens,LIMITS.outputTokens);assert.equal(c.calls.length,1);
+});
+test('Gemma fallback uses bounded completion, no thinking/store/tools; null tool absence accepted',async()=>{
+ const c=ctx({provider:model=>{if(model===MODELS[0])throw {code:3040};return {choices:[{message:{content:'Texto final',tool_calls:null,function_call:null},finish_reason:'stop'}]};}});
+ const r=await run(c,req());assert.equal(r.status,200);assert.equal(c.calls.length,2);const p=c.calls[1].params;assert.equal(p.max_completion_tokens,LIMITS.outputTokens);assert.deepEqual(p.chat_template_kwargs,{enable_thinking:false});assert.equal(p.tool_choice,'none');assert.equal(p.store,false);assert.equal(p.max_tokens,undefined);assert.equal(c.reserved.length,2);
+});
+test('reasoning-only or malformed content remains rejected without retry or private reasoning disclosure',async()=>{
+ for(const output of [{choices:[{message:{content:null,reasoning_content:'private'}}]},{response:'valid',tool_calls:{}},{response:'valid',function_call:{name:'bad'}}]){const c=ctx({provider:()=>output});const r=await run(c,req());assert.equal(r.status,502);assert.equal(c.calls.length,1);assert.equal((await r.text()).includes('private'),false);}
+});
+
+test('JartosDTo and Traductor PRO allowlisted scopes accept assist only and retain bounded, tool-free calls',async()=>{
+ for(const [app,pattern] of [['jartosdto',/contexto documental/],['traductor-pro',/Traducir, resumir/]]){const c=ctx();const r=await run(c,req({...valid,app,text:'Ejemplo de prueba sin datos privados'}));assert.equal(r.status,200);assert.equal((await r.json()).app,app);assert.match(c.calls[0].params.messages[0].content,pattern);assert.equal(c.calls[0].params.tools,undefined);assert.equal(c.reserved.length,1);assert.equal((await run(c,req({...valid,app,task:'tutor'}))).status,400);}
+ const c=ctx(), status=await (await run(c,req(null,{method:'GET',path:'/v1/status'}))).json();assert.equal(status.apps.length,18);assert.deepEqual(status.tasks['jartosdto'],['assist']);assert.deepEqual(status.tasks['traductor-pro'],['assist']);
+});

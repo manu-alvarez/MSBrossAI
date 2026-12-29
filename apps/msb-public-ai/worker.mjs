@@ -15,9 +15,11 @@ export const SCOPES = Object.freeze({
   'agente-smith':'Borradores de arquitectura y scaffolding; no ejecutar comandos ni afirmar cambios.',
   'tu-energia-maya':'Reflexión simbólica sobre datos Dreamspell aportados; distingue el sistema moderno de las tradiciones mayas históricas y no hagas predicciones, diagnósticos ni afirmaciones de certeza. No calcules kines sin datos verificados.',
   'uiep':'Proponer borradores declarativos de artefactos, verificables localmente. No afirmar que se ejecutaron.',
+  'jartosdto':'Asistencia textual y consultas sobre el contexto documental que el usuario aporta voluntariamente. No ejecutar herramientas, acciones, acceso a archivos, servicios ni datos externos. Indicar lo que no consta en el texto y no inventar fuentes.',
+  'traductor-pro':'Traducir, resumir, explicar términos, ajustar tono e identificar entidades explícitas de un texto no sensible aportado voluntariamente. Distingue traducción literal de adaptación; conserva sentido, nombres y cifras. No inventes entidades, datos o hechos; no solicites datos personales ni afirmes haber transcrito audio o leído archivos no aportados.',
   'msbross-chat':'Asistente textual general de orientación sobre proyectos. No atribuir datos o funciones no documentados.',
 });
-export const MODELS = Object.freeze(['@cf/google/gemma-4-26b-a4b-it','@cf/ibm-granite/granite-4.0-h-micro']);
+export const MODELS = Object.freeze(['@cf/ibm-granite/granite-4.0-h-micro','@cf/google/gemma-4-26b-a4b-it']);
 export const LIMITS = Object.freeze({bodyBytes:12288,textBytes:6000,outputTokens:640,outputBytes:20000,dailyNeurons:7000,modelTimeout:14000});
 // Conservative estimated budget for shared account: official model neuron rates
 // and byte upper-bound of input with 256-token template safety margin.
@@ -100,13 +102,18 @@ export function createHandler(siteVerifyFetch=(...args)=>fetch(...args)){
         if(reservation.status===429)return no(origin,429,'daily_budget_exhausted');
         if(!reservation.ok||(await reservation.json())?.reserved!==true)return no(origin,503,'budget_unavailable');
         let out;
-        try{out=await withTimeout(env.AI.run(model,{messages,max_tokens:LIMITS.outputTokens,stream:false,temperature:0.2}),LIMITS.modelTimeout);}
+        // Granite uses the native schema; Gemma uses Chat Completions and must not
+        // spend the capped output budget on private reasoning tokens.
+        const options=model==='@cf/google/gemma-4-26b-a4b-it'
+          ?{messages,max_completion_tokens:LIMITS.outputTokens,stream:false,temperature:0.2,chat_template_kwargs:{enable_thinking:false},tool_choice:'none',store:false}
+          :{messages,max_tokens:LIMITS.outputTokens,stream:false,temperature:0.2};
+        try{out=await withTimeout(env.AI.run(model,options),LIMITS.modelTimeout);}
         catch(e){const kind=errorClass(e);if(kind==='quota')return no(origin,429,'provider_quota_exhausted');if(kind==='retry')continue;return no(origin,503,'model_unavailable');}
         const choice=out?.choices?.[0]?.message;
         const answer=typeof out?.response==='string'?out.response:choice?.content;
         const toolFields=[out?.tool_calls,choice?.tool_calls];
         if(typeof answer!=='string'||!answer.trim()||encoder.encode(answer).length>LIMITS.outputBytes||
-          toolFields.some(v=>v!==undefined&&(!Array.isArray(v)||v.length!==0))||choice?.function_call||out?.function_call)return no(origin,502,'model_output_rejected');
+          toolFields.some(v=>v!=null&&(!Array.isArray(v)||v.length!==0))||choice?.function_call||out?.function_call)return no(origin,502,'model_output_rejected');
         return json(origin,200,{ok:true,app:value.app,task:value.task,text:answer,model});
       }
       return no(origin,503,'model_unavailable');
