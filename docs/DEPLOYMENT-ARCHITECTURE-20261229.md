@@ -32,3 +32,7 @@ No introducir nuevos proveedores de pago, cambiar datos de usuarios, duplicar fu
 ## Hosting contratado
 
 Microhosting: PHP 8.4 y contenido estático; no incluye Node.js, Python, SSH/SFTP, FTPS ni integración Git. [Documentación oficial](https://www.nominalia.com/help/faqs-microhosting-gratuito-de-nominalia/). El gestor HTTPS se usa para la publicación evitando transferencia de credenciales en claro. No se contrata ningún upgrade.
+
+## Inventario de destinos en v17
+
+A partir del catálogo público verificado: 32 fichas enlazan a `manuelalvarez.dev` (incluidas páginas que redirigen a runtimes y el CV), 9 a `api.msbross.me`, 8 a rutas de acceso locales, 4 a `msbross.me` directamente, una a Google Play, una a un Site y una sin destino ejecutable. La disponibilidad del catálogo en Nominalia no implica que todos sus destinos estén alojados allí. Las copias equivalentes de frontend se actualizan por lotes, sin cambiar el origen de almacenamiento que ya use cada aplicación. Traductor PRO y App Generator tienen frontend en Nominalia pero su copia allí es anterior a la de Pages; por eso son el siguiente lote verificable.
