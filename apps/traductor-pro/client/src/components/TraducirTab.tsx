@@ -10,7 +10,7 @@ import { processText, Modo, Provider, LANGUAGES, TRANSLATION_MODES, ProcessResul
 const FRANC_MAP: Record<string, string> = {
   'spa': 'es', 'eng': 'en', 'fra': 'fr', 'por': 'pt',
   'ita': 'it', 'deu': 'de', 'nld': 'nl', 'cmn': 'zh', 'zho': 'zh',
-  'jpn': 'ja', 'kor': 'ko', 'rus': 'ru', 'arb': 'ar'
+  'jpn': 'ja', 'kor': 'ko', 'rus': 'ru', 'arb': 'ar', 'urd': 'ur', 'hin':'hi'
 };
 
 interface Props {
@@ -92,7 +92,7 @@ export default function TraducirTab({ provider, onResult }: Props) {
         </Button>
       </Box>
 
-      <UnifiedInput value={texto} onChange={setTexto} disabled={loading} />
+      <UnifiedInput value={texto} onChange={setTexto} disabled={loading} spokenLanguage={origen} />
       <ResultPanel result={result} error={error} provider={result.provider} />
     </motion.div>
   );

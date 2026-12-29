@@ -12,9 +12,11 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.0.0",
     "@mui/material": "^9.0.0",
+    "fflate": "^0.8.4",
     "framer-motion": "^12.40.0",
     "franc-min": "^6.2.0",
     "jspdf": "^2.5.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "tesseract.js": "^5.0.0"

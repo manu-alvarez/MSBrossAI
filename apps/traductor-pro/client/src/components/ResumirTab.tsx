@@ -40,7 +40,7 @@ export default function ResumirTab({ provider, onResult }: Props) {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Box sx={{ mb: 3, display: 'flex', flexDirection: 'column', gap: 2 }}>
-        <Grid container spacing={2} alignItems="center">
+        <Grid container spacing={2} sx={{alignItems:"center"}}>
           <Grid size={{ xs: 12, sm: 4 }}>
             <FormControl fullWidth size="small">
               <InputLabel>Nivel de detalle</InputLabel>

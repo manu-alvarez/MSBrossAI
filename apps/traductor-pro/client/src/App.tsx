@@ -6,6 +6,8 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import ConstructionIcon from '@mui/icons-material/Construction';
 import HistoryIcon from '@mui/icons-material/History';
 import CloseIcon from '@mui/icons-material/Close';
+import StarIcon from '@mui/icons-material/Star';
+import StarBorderIcon from '@mui/icons-material/StarBorder';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import TraducirTab from './components/TraducirTab';
 import ResumirTab from './components/ResumirTab';
@@ -14,7 +16,7 @@ import { Provider, PROVIDERS, HistoryEntry } from './api';
 
 export default function App() {
   const [tab, setTab] = useState(0);
-  const [provider, setProvider] = useState<Provider>('groq');
+  const provider:Provider = 'public-free';
   const [history, setHistory] = useState<HistoryEntry[]>(() => {
     try { return JSON.parse(localStorage.getItem('arantxa_history') || '[]'); } catch { return []; }
   });
@@ -30,13 +32,15 @@ export default function App() {
       id: crypto.randomUUID(),
       timestamp: Date.now(),
       type: type as any,
-      input: input.slice(0, 200),
-      output: output.slice(0, 300),
-      provider,
+      input,
+      output,
+      provider: 'MSB Public AI Free',
     }, ...prev].slice(0, 100));
   };
 
   const clearHistory = () => setHistory([]);
+  const toggleFavorite=(id:string)=>setHistory(prev=>prev.map(e=>e.id===id?{...e,favorite:!e.favorite}:e));
+  const copyHistory=async(entry:HistoryEntry)=>{try{await navigator.clipboard.writeText(entry.output);}catch{}};
 
   const tabs = [
     { id: 0, icon: <TranslateIcon />, label: 'Traducir' },
@@ -57,7 +61,7 @@ export default function App() {
               Traductor <span style={{ color: '#34d399', textShadow: '0 0 20px rgba(16,185,129,0.8), 0 0 40px rgba(16,185,129,0.4)' }}>PRO</span>
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-              Traducción y resumen inteligente con alta disponibilidad automática
+              Traducción, resumen y herramientas de texto con IA gratuita bajo demanda
             </Typography>
           </motion.div>
         </Box>
@@ -108,11 +112,11 @@ export default function App() {
           <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', py: 4 }}>Sin historial</Typography>
         ) : (
           <List>
-            {history.map(entry => (
+            {[...history].sort((a,b)=>Number(!!b.favorite)-Number(!!a.favorite)||b.timestamp-a.timestamp).map(entry => (
               <ListItemButton key={entry.id} sx={{ borderRadius: 2, mb: 0.5, flexDirection: 'column', alignItems: 'flex-start' }}>
                 <Box sx={{ display: 'flex', gap: 0.5, mb: 0.5 }}>
                   <Chip size="small" label={entry.type.split(':')[0]} variant="outlined" />
-                  <Chip size="small" label={entry.provider} variant="outlined" />
+                  <Chip size="small" label={entry.provider} variant="outlined" /><IconButton aria-label={entry.favorite?"Quitar favorito":"Marcar favorito"} onClick={e=>{e.stopPropagation();toggleFavorite(entry.id);}} size="small">{entry.favorite?<StarIcon/>:<StarBorderIcon/>}</IconButton><Tooltip title="Copiar resultado"><IconButton size="small" aria-label="Copiar resultado" onClick={e=>{e.stopPropagation();copyHistory(entry);}}>⎘</IconButton></Tooltip>
                 </Box>
                 <ListItemText
                   primary={<Typography variant="caption" noWrap color="text.secondary">{entry.input}</Typography>}

@@ -9,7 +9,7 @@ import { ProcessResult, Provider, PROVIDERS } from '../api';
 interface Props {
   result: ProcessResult;
   error: string;
-  provider?: Provider;
+  provider?: string;
 }
 
 export default function ResultPanel({ result, error, provider }: Props) {
@@ -25,38 +25,15 @@ export default function ResultPanel({ result, error, provider }: Props) {
     await navigator.clipboard.writeText(text);
   };
 
-  const handleExportPDF = () => {
-    const doc = new jsPDF({ orientation: 'p', unit: 'pt', format: 'a4' });
-    const margin = 40;
-    const maxWidth = 515;
-    doc.setFontSize(18);
-    doc.setTextColor('#1a73e8');
-    doc.text('Traductor PRO - Resultado', margin, 50);
-    let y = 90;
-
-    if (traduccion) {
-      doc.setFontSize(13);
-      doc.setTextColor('#333');
-      doc.setFont('helvetica', 'bold');
-      doc.text('Traducción', margin, y);
-      y += 18;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(11);
-      doc.text(doc.splitTextToSize(traduccion, maxWidth), margin, y);
-      y += (doc.splitTextToSize(traduccion, maxWidth).length * 14) + 20;
-    }
-    if (resumen) {
-      doc.setFontSize(13);
-      doc.setTextColor('#333');
-      doc.setFont('helvetica', 'bold');
-      doc.text('Resumen', margin, y);
-      y += 18;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(11);
-      doc.text(doc.splitTextToSize(resumen, maxWidth), margin, y);
-    }
-    doc.save('resultado.pdf');
+  const handleExportPDF=()=>{
+    const doc=new jsPDF({orientation:'p',unit:'pt',format:'a4'});let y=48;const margin=40;
+    doc.setFontSize(18);doc.text('Traductor PRO - Resultado',margin,y);y+=32;
+    for(const [title,content] of [['Traducción',traduccion],['Resumen',resumen]]){
+      if(!content)continue;doc.setFontSize(13);doc.setFont('helvetica','bold');if(y>760){doc.addPage();y=45;}doc.text(title,margin,y);y+=18;doc.setFont('helvetica','normal');doc.setFontSize(11);
+      for(const line of doc.splitTextToSize(content,515) as string[]){if(y>790){doc.addPage();y=45;}doc.text(line,margin,y);y+=14;}y+=18;
+    }doc.save('resultado.pdf');
   };
+  const handleExportText=()=>{const url=URL.createObjectURL(new Blob([[traduccion,resumen].filter(Boolean).join('\n\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='resultado.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 
   return (
     <Box sx={{ mt: 3 }}>
@@ -72,8 +49,8 @@ export default function ResultPanel({ result, error, provider }: Props) {
         <Fade in timeout={500}>
           <Box sx={{ mb: 3 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-              <Typography variant="subtitle2" color="primary" fontWeight={700}>Traducción</Typography>
-              {provInfo && <Chip size="small" label={provInfo.label} sx={{ bgcolor: provInfo.color, color: '#fff', fontWeight: 600 }} />}
+              <Typography variant="subtitle2" color="primary" sx={{fontWeight:700}}>Traducción</Typography>
+              {provider && <Chip size="small" label={provInfo?.label||provider} sx={{ bgcolor: provInfo?.color||'#16734a', color: '#fff', fontWeight: 600 }} />}
             </Box>
             <Box sx={{ p: 3, bgcolor: 'rgba(255,255,255,0.03)', borderRadius: 2, border: '1px solid rgba(255,255,255,0.08)' }}>
               <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.8 }}>{traduccion}</Typography>
@@ -86,8 +63,8 @@ export default function ResultPanel({ result, error, provider }: Props) {
         <Fade in timeout={500}>
           <Box sx={{ mb: 3 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-              <Typography variant="subtitle2" color="secondary" fontWeight={700}>Resumen</Typography>
-              {provInfo && <Chip size="small" label={provInfo.label} sx={{ bgcolor: provInfo.color, color: '#fff', fontWeight: 600 }} />}
+              <Typography variant="subtitle2" color="secondary" sx={{fontWeight:700}}>Resumen</Typography>
+              {provider && <Chip size="small" label={provInfo?.label||provider} sx={{ bgcolor: provInfo?.color||'#16734a', color: '#fff', fontWeight: 600 }} />}
             </Box>
             <Box sx={{ p: 3, bgcolor: 'rgba(255,255,255,0.03)', borderRadius: 2, border: '1px solid rgba(255,255,255,0.08)' }}>
               <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.8 }}>{resumen}</Typography>
@@ -97,7 +74,10 @@ export default function ResultPanel({ result, error, provider }: Props) {
       )}
 
       {hasResult && (
-        <Stack direction="row" spacing={1} justifyContent="center">
+        <Stack direction="row" spacing={1} sx={{justifyContent:"center",flexWrap:"wrap"}}>
+          <Button size="small" onClick={()=>{const speech=new SpeechSynthesisUtterance([traduccion,resumen].filter(Boolean).join('\n'));speechSynthesis.cancel();speechSynthesis.speak(speech);}} disabled={typeof window==='undefined'||!('speechSynthesis' in window)}>Leer</Button>
+          <Button size="small" onClick={()=>speechSynthesis.cancel()} disabled={typeof window==='undefined'||!('speechSynthesis' in window)}>Parar</Button>
+          <Button size="small" onClick={handleExportText}>TXT</Button>
           <Tooltip title="Copiar al portapapeles">
             <IconButton onClick={handleCopy} color="primary"><ContentCopyIcon /></IconButton>
           </Tooltip>

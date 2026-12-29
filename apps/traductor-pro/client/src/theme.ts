@@ -19,10 +19,10 @@ export const getAppTheme = () =>
     components: {
       MuiButton: {
         styleOverrides: {
-          containedPrimary: {
+          root: { '&.MuiButton-containedPrimary': {
             background: 'linear-gradient(135deg, #10b981, #6ee7b7)',
             '&:hover': { background: 'linear-gradient(135deg, #059669, #34d399)' },
-          },
+          } },
         },
       },
       MuiOutlinedInput: {
