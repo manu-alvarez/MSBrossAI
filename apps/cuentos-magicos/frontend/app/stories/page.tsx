@@ -37,7 +37,7 @@ export default function StoriesPage() {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-black font-kid-title tracking-tight text-white flex items-center justify-center sm:justify-start gap-2">
               📚 Estantería <span className="text-amber-300">Mágica</span>
             </h1>
-              0 cuento mágico guardado en tu biblioteca.
+              Tus cuentos guardados en la biblioteca.
           </div>
           
           <Link

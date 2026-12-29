@@ -6,6 +6,7 @@ declare module "next-pwa" {
     register?: boolean;
     skipWaiting?: boolean;
     disable?: boolean;
+    publicExcludes?: string[];
     runtimeCaching?: Array<{
       urlPattern: RegExp;
       handler: string;

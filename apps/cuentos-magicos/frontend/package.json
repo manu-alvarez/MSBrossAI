@@ -7,7 +7,8 @@
     "dev": "next dev --turbopack --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:public": "NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK=1 next build"
   },
   "dependencies": {
     "next": "^15.1.3",

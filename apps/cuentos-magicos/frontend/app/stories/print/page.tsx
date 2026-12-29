@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import PrintTrigger from "./PrintTrigger";
+import {releaseLocalStory} from "@/lib/local-library";
 import { fetchStory, resolveMediaUrl } from "@/lib/api";
 
 interface Chapter {
@@ -18,7 +19,9 @@ interface StoryData {
   id: string;
   title: string;
   child_name: string;
-  child_age: number;
+  child_age?: number;
+  local?:boolean;
+  audience_label?:string;
   status: string;
   chapters: Chapter[];
 }
@@ -40,16 +43,17 @@ function StoryPrintContent() {
       setError(true);
       return;
     }
+    let cancelled=false;let loaded:any=null;
     fetchStory(id)
       .then((data) => {
         if (!data) throw new Error();
-        setStoryData(data);
+        if(cancelled){releaseLocalStory(data);return;}loaded=data;setStoryData(data);
         setLoading(false);
       })
       .catch(() => {
-        setError(true);
-        setLoading(false);
+        if(!cancelled){setError(true);setLoading(false);}
       });
+    return()=>{cancelled=true;releaseLocalStory(loaded);};
   }, [id]);
 
   if (loading) {
@@ -74,7 +78,7 @@ function StoryPrintContent() {
       <PrintTrigger />
       <div className="text-center mb-10 pb-6 border-b-2 border-gray-200">
         <h1 className="text-4xl font-bold mb-2">{storyData.title}</h1>
-        <p className="text-lg text-gray-600 italic">Para {storyData.child_name}, {storyData.child_age} años</p>
+        <p className="text-lg text-gray-600 italic">{storyData.local?`Lectura familiar · ${storyData.audience_label||"ficción"}`:`Para ${storyData.child_name}, ${storyData.child_age} años`}</p>
         {textOnly && (
           <p className="inline-block mt-4 text-xs font-bold uppercase tracking-widest border border-gray-300 px-3 py-1 rounded-full text-gray-500">
             Versión solo texto

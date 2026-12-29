@@ -21,7 +21,9 @@ interface Story {
   id: string;
   title: string;
   child_name: string;
-  child_age: number;
+  child_age?: number;
+  local?:boolean;
+  audience_label?:string;
   status: string;
   error_message?: string | null;
   text_generated: boolean;
@@ -54,7 +56,7 @@ export default function StoryPlayer({ story, chapters }: StoryPlayerProps) {
   const printRef = useRef<HTMLDivElement>(null!);
 
   const current = localChapters[currentIndex] || null;
-  const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || (typeof window !== 'undefined' ? `http://${window.location.hostname}:8007` : "http://localhost:8007");
+  const apiBase = process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1"||story.local?"":process.env.NEXT_PUBLIC_API_BASE_URL || (typeof window !== 'undefined' ? `http://${window.location.hostname}:8007` : "http://localhost:8007");
 
   const [retrying, setRetrying] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
@@ -123,11 +125,12 @@ export default function StoryPlayer({ story, chapters }: StoryPlayerProps) {
   // Resolve media URLs: prepend API base for local storage paths
   const resolveMediaUrl = (url: string | null | undefined) => {
     if (!url) return null;
-    if (url.startsWith("http://") || url.startsWith("https://")) return url;
+    if (url.startsWith("http://") || url.startsWith("https://") || (story.local&&url.startsWith("blob:"))) return url;
     return `${apiBase}${url}`;
   };
 
   const handleRetry = useCallback(async () => {
+    if(process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1"||story.local)return;
     setRetrying(true);
     playSpell();
     try {
@@ -150,7 +153,7 @@ export default function StoryPlayer({ story, chapters }: StoryPlayerProps) {
 
   // Poll for progress updates and refresh chapter data
   useEffect(() => {
-    if (!isProcessing) return;
+    if (process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1"||!isProcessing||story.local) return;
 
     const poll = async () => {
       try {
@@ -481,10 +484,11 @@ export default function StoryPlayer({ story, chapters }: StoryPlayerProps) {
             {story.title || "Tu cuento mágico"}
           </h1>
           <p className="text-sm font-kid-body text-amber-200/60 mt-0.5">
-            Una maravillosa aventura para <span className="font-bold text-amber-200">{story.child_name}</span> ({story.child_age} años)
+            {story.local?`Lectura familiar · ${story.audience_label||"ficción"}`:<>Una maravillosa aventura para <span className="font-bold text-amber-200">{story.child_name}</span> ({story.child_age} años)</>}
           </p>
         </div>
 
+        {story.local&&<div className="no-print flex gap-2 flex-wrap"><button className="px-3 py-2 rounded-xl border border-amber-400/40 text-sm font-bold" onClick={()=>{const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&/^es[-_]/i.test(v.lang));if(!voice){alert("No hay voz española local instalada.");return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(localChapters.map(c=>c.chapter_text).join("\n\n"));u.voice=voice;u.lang=voice.lang;window.speechSynthesis.speak(u);}}>🔊 Lectura local</button><button className="px-3 py-2 rounded-xl border border-amber-400/40 text-sm" onClick={()=>window.speechSynthesis?.cancel()}>Detener voz</button></div>}
         {/* Action Toggles */}
         <div className="flex flex-wrap items-center gap-3 no-print">
           {/* Media Selector */}
@@ -961,7 +965,7 @@ export default function StoryPlayer({ story, chapters }: StoryPlayerProps) {
             {story.title || "Tu cuento mágico"}
           </h1>
           <p className="text-gray-600">
-            Para {story.child_name}, {story.child_age} años
+            {story.local?`Lectura familiar · ${story.audience_label||"ficción"}`:`Para ${story.child_name}, ${story.child_age} años`}
           </p>
         </div>
 

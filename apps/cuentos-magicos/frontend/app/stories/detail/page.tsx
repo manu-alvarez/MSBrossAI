@@ -5,6 +5,7 @@ import StoryPlayer from "@/components/StoryPlayer";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import {releaseLocalStory} from "@/lib/local-library";
 import { fetchStory } from "@/lib/api";
 
 function StoryDetailContent() {
@@ -21,16 +22,17 @@ function StoryDetailContent() {
       setError(true);
       return;
     }
+    let cancelled=false;let loaded:any=null;
     fetchStory(id)
       .then((data) => {
         if (!data) throw new Error();
-        setStoryData(data);
+        if(cancelled){releaseLocalStory(data);return;}loaded=data;setStoryData(data);
         setLoading(false);
       })
       .catch(() => {
-        setError(true);
-        setLoading(false);
+        if(!cancelled){setError(true);setLoading(false);}
       });
+    return()=>{cancelled=true;releaseLocalStory(loaded);};
   }, [id]);
 
   if (loading) {

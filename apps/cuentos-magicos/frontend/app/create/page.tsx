@@ -3,11 +3,12 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import StoryForm from "@/components/StoryForm";
+import PublicStoryForm from "@/components/PublicStoryForm";
 
 function CreateStoryClient() {
   const searchParams = useSearchParams();
   const initialType = searchParams.get("type") || "text_image_audio";
-  return <StoryForm initialContentType={initialType} />;
+  return process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1"?<PublicStoryForm initialContentType={initialType}/>:<StoryForm initialContentType={initialType} />;
 }
 
 export default function CreateStoryPage() {

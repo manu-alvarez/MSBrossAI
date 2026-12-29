@@ -1,12 +1,14 @@
 import type { NextConfig } from "next";
 import withPWAInit from "next-pwa";
 
+const publicMode=process.env.NEXT_PUBLIC_CUENTOS_PUBLIC_BYOK==="1";
 const withPWA = withPWAInit({
   dest: "public",
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === "development",
-  runtimeCaching: [
+  publicExcludes: publicMode?["!sw 2.js","!sw 3.js","!harry_potter.mp3"]:undefined,
+  runtimeCaching: publicMode?[]:[
 
     {
       urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp|mp3|mp4)$/i,
@@ -37,7 +39,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   output: "export",
-  basePath: "/app/cuentos-magicos",
+  basePath: publicMode?"/MSB/apps/cuentos-magicos":"/app/cuentos-magicos",
   images: {
     unoptimized: true
   },

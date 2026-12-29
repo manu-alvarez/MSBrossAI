@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { playBubble, playChime } from "@/lib/sound";
+import {listStories} from "@/lib/api";
+import {LOCAL_MODE} from "@/lib/local-library";
 
 interface StoryItem {
   id: string;
@@ -125,6 +127,7 @@ export default function StoriesListClient({ initialStories = [], totalCount = 0 
   const [statusFilter, setStatusFilter] = useState("all");
   const [stories, setStories] = useState<StoryItem[]>(initialStories);
   const [total, setTotal] = useState<number>(totalCount);
+  const [loadError,setLoadError]=useState("");
   const [isLoading, setIsLoading] = useState<boolean>(initialStories.length === 0);
 
   // Fetch stories on mount to ensure we always have the latest data
@@ -133,15 +136,9 @@ export default function StoriesListClient({ initialStories = [], totalCount = 0 
       setIsLoading(true);
       try {
         // In the browser, this proxy path works perfectly.
-        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || (typeof window !== 'undefined' ? `http://${window.location.hostname}:8007` : "http://localhost:8007");
-        const res = await fetch(`${apiBase}/api/stories/?page=1&page_size=50`);
-        if (res.ok) {
-          const data = await res.json();
-          setStories(data.stories || []);
-          setTotal(data.total || 0);
-        }
+        const data=await listStories(1,50);if(!data)throw Error("No se pudo acceder a la biblioteca.");setStories(data.stories||[]);setTotal(data.total||0);setLoadError("");
       } catch (err) {
-        console.error("Failed to fetch stories client-side:", err);
+        setLoadError(LOCAL_MODE?"No se pudo abrir la biblioteca local en este navegador.":"No se pudo conectar con la biblioteca original.");
       } finally {
         setIsLoading(false);
       }
@@ -166,6 +163,7 @@ export default function StoriesListClient({ initialStories = [], totalCount = 0 
   const processingCount = stories.filter((s) => ["processing", "text_pending", "pending", "text_ready"].includes(s.status)).length;
   const failedCount = stories.filter((s) => s.status === "failed").length;
 
+  if(loadError)return <p role="alert" className="text-center text-amber-200 p-6">{loadError}</p>;
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-20">

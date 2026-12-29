@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { playBubble, playSpell, playChime } from "@/lib/sound";
+import {LOCAL_MODE} from "@/lib/local-library";
 
 type ContentKey = "text" | "images" | "audio" | "video";
 
@@ -48,7 +49,7 @@ export default function HomePage() {
   const handleCreate = async () => {
     await playSpell();
     setTimeout(() => {
-      router.push(`/create?type=${buildContentType()}`);
+      router.push(LOCAL_MODE?"/create?type=api":`/create?type=${buildContentType()}`);
     }, 300);
   };
 
@@ -74,24 +75,25 @@ export default function HomePage() {
         </h1>
         
         <p className="text-lg md:text-2xl text-amber-100/90 max-w-3xl mb-12 font-medium leading-relaxed">
-          ¡Crea cuentos fantásticos personalizados donde <span className="text-orange-300">tu hijo/a es el protagonista principal</span>!
-          Genera texto, bellos dibujos, voces y películas animadas con pura magia.
+          {LOCAL_MODE?<>Crea cuentos de fantasía con <span className="text-orange-300">protagonistas ficticios</span>.</>:<>¡Crea cuentos fantásticos personalizados donde <span className="text-orange-300">tu hijo/a es el protagonista principal</span>!</>}
+          {LOCAL_MODE?" Crea el texto con tu API y añade imágenes o narración opcionales después de revisarlo.":" Genera texto, bellos dibujos, voces y películas animadas con pura magia."}
         </p>
 
         {/* Content type selector */}
         <div className="portal-card w-full max-w-4xl mb-12" style={{ borderRadius: '2.5rem', padding: 0 }}>
           <div className="portal-card-inner p-6 md:p-8" style={{ borderRadius: '2.3rem' }}>
           <p className="text-base md:text-lg text-amber-200 font-bold mb-6 flex items-center justify-center gap-2">
-            ⭐ ¿Qué ingredientes llevará tu cuento mágico? ⭐
+            {LOCAL_MODE?"⭐ Ingredientes de tu cuento · texto primero ⭐":"⭐ ¿Qué ingredientes llevará tu cuento mágico? ⭐"}
           </p>
           
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
             {FEATURES.map((f) => {
-              const isOn = selected[f.key];
+              const isOn = LOCAL_MODE?f.key==="text":selected[f.key];
               return (
                 <button
                   key={f.key}
                   onClick={() => toggle(f.key)}
+                  disabled={LOCAL_MODE}
                   className={`group relative rounded-[2rem] border-3 p-4 md:p-5 backdrop-blur-sm transition duration-300 text-center cursor-pointer select-none flex flex-col items-center justify-between min-h-[10rem] h-full ${
                     isOn
                       ? "bg-amber-500/20 border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.5)] scale-[1.03] magic-glow"
@@ -114,7 +116,7 @@ export default function HomePage() {
                           ? "bg-amber-400/20 border-amber-300 text-amber-200" 
                           : "bg-white/5 border-white/10 text-white/50"
                       }`}>
-                        {isOn ? "✨ Activo" : "✕ Inactivo"}
+                        {LOCAL_MODE?"Opcional después":isOn ? "✨ Activo" : "✕ Inactivo"}
                       </span>
                     ) : (
                       <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300 text-amber-200">
@@ -151,7 +153,7 @@ export default function HomePage() {
         </div>
 
         <p className="mt-6 text-sm text-amber-200/60 font-semibold italic">
-          {selected.video
+          {LOCAL_MODE?"🪄 Generación en línea con tu proveedor; lectura y biblioteca guardada localmente. Vídeo no conectado.":selected.video
             ? "🪄 Hechizo actual: Generarás Texto + Bellos Dibujos + Voz + Película Animada"
             : selected.audio && selected.images
             ? "🪄 Hechizo actual: Generarás Texto + Bellos Dibujos + Voz Narrada"
