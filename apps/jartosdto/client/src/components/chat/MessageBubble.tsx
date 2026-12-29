@@ -8,6 +8,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import type { ChatMessage, Source } from "@/types/chat";
 import { executeCode } from "@/lib/api";
+import { MessageFrame } from "./shared/ChatWorkspace";
 
 /**
  * Renders a single chat message with markdown, code blocks, thinking, and sources.
@@ -48,21 +49,7 @@ export default function MessageBubble({
     }
   };
 
-  return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: isUser ? "flex-end" : "flex-start",
-        marginBottom: 16,
-        padding: "0 20px",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: isUser ? "75%" : "85%",
-          width: isUser ? "auto" : "100%",
-        }}
-      >
+  return <MessageFrame isUser={isUser}>
         {/* Role label and Voice button */}
         {!isUser && (
           <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: 12, color: "var(--text-tertiary)", marginBottom: 6, fontWeight: 500 }}>
@@ -79,7 +66,7 @@ export default function MessageBubble({
         )}
 
         {/* Message body */}
-        <div className={isUser ? "message-user" : "message-assistant"} style={{ padding: isUser ? "12px 16px" : "0" }}>
+        <div>
           <div className={`markdown-body ${isStreaming ? "streaming-cursor" : ""}`}>
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
@@ -105,9 +92,7 @@ export default function MessageBubble({
         {message.sources && message.sources.length > 0 && (
           <SourceCitations sources={message.sources} />
         )}
-      </div>
-    </div>
-  );
+    </MessageFrame>;
 }
 
 /** Collapsible chain-of-thought thinking block. */

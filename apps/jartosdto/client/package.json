@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/prepare-public-pdf.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "build:public": "node scripts/prepare-public-pdf.mjs && next build public-edition",
-    "test:public": "node --experimental-strip-types --test public-edition/lib/*.test.mts"
+    "test:public": "node --experimental-strip-types --test src/lib/public-chat/*.test.mts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.61",

@@ -19,3 +19,9 @@ Pruebas offline: `npm run test:public` (8 casos: límites UTF-8, adjuntos e hist
 Despliegue de lector PDF: publicar también `pdf.worker.min.mjs` y `pdfjs-LICENSE.txt` bajo `/app/jartosdto/`; mantener el Worker de PDF en mismo origen (`worker-src 'self'`) y no permitir red adicional. El script de build copia el Worker y licencia de PDF.js desde la versión fijada, no añade recursos remotos.
 
 Tavily de LogiSearch no es un servicio genérico: origen, verificación y sesión dedicados y cuota propia. No se comparten claves ni se abre ese backend desde JartosDTo.
+
+## Fuente única (actualización)
+
+La variante pública es sólo el punto de entrada estático y sus ajustes de despliegue. Ahora importa el componente de conversación de `src/components/chat/PublicConversation.tsx` y reutiliza la misma estructura, panel, mensajes, compositor, sidebar y sistema de diseño del cliente original (`src/components/chat/shared`, `src/components/sidebar/shared`, `src/app/design-system.css`). El lector de documentos, búsqueda y contrato IA viven en `src/lib/public-chat/`; `DocumentLibrary` se utiliza tanto en el compositor original como en el público. En el cliente autenticado, los archivos PDF/DOCX se leen localmente y el usuario elige fragmentos que inserta en el mensaje editable para su modelo original. No se suben archivos ni se cambia el backend.
+
+`npm run build` mantiene todas las rutas originales autenticadas, administración y ajustes y prepara el mismo lector PDF local. `npm run build:public` exporta únicamente la conversación pública, **sin login, administración ni el API privado**. Ambos compilan desde componentes originales editables. Las credenciales, sesiones privadas y RAG se mantienen sólo en su flujo original; no publicar el build privado. La búsqueda web y OCR escaneado no se han añadido al runtime público.

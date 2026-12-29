@@ -1,39 +1,14 @@
 "use client";
 
 import Sidebar from "@/components/sidebar/Sidebar";
+import { ChatWorkspace } from "@/components/chat/shared/ChatWorkspace";
 import ModelSelector from "@/components/chat/ModelSelector";
 import { useUIStore, useChatStore } from "@/stores";
 
 export default function ChatLayout({ children }: { children: React.ReactNode }) {
   const { sidebarOpen, toggleSidebar } = useUIStore();
 
-  return (
-    <div style={{ display: "flex", height: "100vh", overflow: "hidden" }}>
-      <Sidebar />
-
-      <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-        {/* Header */}
-        <header style={{
-          height: "var(--header-height)", display: "flex", alignItems: "center",
-          justifyContent: "space-between", padding: "0 20px",
-          borderBottom: "1px solid var(--border-subtle)", background: "var(--bg-secondary)",
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            {!sidebarOpen && (
-              <button onClick={toggleSidebar} style={{ background: "none", border: "none", color: "var(--text-secondary)", cursor: "pointer", fontSize: 20 }}>☰</button>
-            )}
-            <ModelSelector />
-          </div>
-          <ParameterControls />
-        </header>
-
-        {/* Page content */}
-        <main style={{ flex: 1, overflow: "hidden" }}>
-          {children}
-        </main>
-      </div>
-    </div>
-  );
+  return <ChatWorkspace sidebar={<Sidebar/>} header={<><div style={{display:"flex",alignItems:"center",gap:12}}>{!sidebarOpen&&<button onClick={toggleSidebar} style={{background:"none",border:"none",color:"var(--text-secondary)",cursor:"pointer",fontSize:20}}>☰</button>}<ModelSelector/></div><ParameterControls/></>}><main style={{flex:1,overflow:"hidden",display:"flex",minHeight:0}}>{children}</main></ChatWorkspace>;
 }
 
 function ParameterControls() {

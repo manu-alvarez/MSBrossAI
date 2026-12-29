@@ -2,6 +2,10 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useChatStore } from "@/stores";
+import { ComposerFrame } from "./shared/ChatWorkspace";
+import DocumentLibrary from './shared/DocumentLibrary';
+import {readDocument,MAX_DOCUMENT_TEXT,type LocalDocument,type DocumentHit} from '../../lib/public-chat/document-reader';
+import {readAttachment} from '../../lib/public-chat/chat-core';
 
 export default function MessageInput({
   onSend,
@@ -11,7 +15,10 @@ export default function MessageInput({
   disabled?: boolean;
 }) {
   const [input, setInput] = useState("");
-  const [files, setFiles] = useState<File[]>([]);
+  const [docs,setDocs]=useState<LocalDocument[]>([]),[query,setQuery]=useState(''),[hits,setHits]=useState<DocumentHit[]>([]),[reading,setReading]=useState(false),[notice,setNotice]=useState('');
+  // Documents stay in this browser; selected excerpts are inserted into the editable message.
+  async function attachLocal(files:FileList|null){if(!files||reading)return;setReading(true);try{const selected=Array.from(files);if(selected.length>8)throw Error('Selecciona hasta ocho archivos.');let total=docs.reduce((n,d)=>n+d.size,0);const parsed:LocalDocument[]=[];const plain:string[]=[];for(const f of selected){if(/\.(pdf|docx)$/i.test(f.name)){if(docs.length+parsed.length>=8)throw Error('Biblioteca local llena. Retira un documento.');const doc=await readDocument(f);total+=doc.size;if(total>4*MAX_DOCUMENT_TEXT)throw Error('Biblioteca local demasiado grande.');parsed.push(doc);}else{const a=await readAttachment(f);plain.push(`[Documento ${a.name}]\n${a.text}`);}}if(parsed.length)setDocs(d=>[...d,...parsed]);if(plain.length)setInput(x=>[x,...plain].filter(Boolean).join('\n\n'));setNotice('Archivos leídos localmente. Revisa el texto antes de enviarlo al modelo elegido.');}catch(e){setNotice(e instanceof Error?e.message:'Archivo no válido.');}finally{setReading(false);if(fileRef.current)fileRef.current.value='';}}
+  function insertExcerpt(hit:DocumentHit){setInput(x=>[x,`[${hit.name} · ${hit.label}]\n${hit.excerpt}`].filter(Boolean).join('\n\n'));setNotice('Fragmento añadido al mensaje editable.');}
   const [isListening, setIsListening] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<any>(null);
@@ -57,11 +64,10 @@ export default function MessageInput({
 
   const handleSubmit = useCallback(() => {
     const text = input.trim();
-    if (!text && files.length === 0) return;
-    onSend(text, files.length > 0 ? files : undefined);
+    if (!text || reading || disabled) return;
+    onSend(text);
     setInput("");
-    setFiles([]);
-  }, [input, files, onSend]);
+  }, [input, reading, disabled, onSend]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(); }
@@ -69,19 +75,10 @@ export default function MessageInput({
 
   return (
     <div style={{ padding: "12px 20px 20px", borderTop: "1px solid var(--border-subtle)" }}>
-      {files.length > 0 && (
-        <div style={{ display: "flex", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
-          {files.map((f, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: "var(--bg-tertiary)", borderRadius: 8, padding: "4px 10px", fontSize: 12, color: "var(--text-secondary)" }}>
-              📎 {f.name.slice(0, 25)}
-              <button onClick={() => setFiles(fs => fs.filter((_, idx) => idx !== i))} style={{ background: "none", border: "none", color: "var(--text-tertiary)", cursor: "pointer" }}>×</button>
-            </div>
-          ))}
-        </div>
-      )}
-      <div className="glass-card" style={{ display: "flex", alignItems: "flex-end", gap: 8, padding: 8, borderRadius: "var(--radius-lg)" }}>
-        <button onClick={() => fileRef.current?.click()} style={{ background: "transparent", border: "none", color: "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8 }}>📎</button>
-        <input ref={fileRef} type="file" multiple hidden onChange={e => e.target.files && setFiles(Array.from(e.target.files))} />
+      {notice&&<p className="notice" role="status">{notice}</p>}<DocumentLibrary docs={docs} query={query} setQuery={setQuery} hits={hits} setHits={setHits} onRemove={id=>{setDocs(d=>d.filter(x=>x.id!==id));setHits(h=>h.filter(x=>x.documentId!==id));}} onExcerpt={insertExcerpt} onNotice={setNotice} disabled={reading||disabled}/>
+      <ComposerFrame>
+        <button disabled={reading||disabled} onClick={() => fileRef.current?.click()} title="Leer texto, PDF o DOCX localmente" style={{ background: "transparent", border: "none", color: "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8 }}>📎</button>
+        <input ref={fileRef} type="file" accept=".pdf,.docx,.txt,.md,.csv,.json,.log,.xml,.yaml,.yml,.html,.js,.ts,.py,.css" multiple hidden onChange={e => void attachLocal(e.target.files)} />
         <button onClick={() => setWebSearchEnabled(!webSearchEnabled)} style={{ background: webSearchEnabled ? "var(--accent-glow)" : "transparent", border: webSearchEnabled ? "1px solid var(--border-active)" : "none", color: webSearchEnabled ? "var(--text-accent)" : "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8 }} title={webSearchEnabled ? "Disable web search" : "Enable web search"}>🌐</button>
         <button onClick={() => setAutoSpeak(!autoSpeak)} style={{ background: autoSpeak ? "var(--accent-glow)" : "transparent", border: autoSpeak ? "1px solid var(--border-active)" : "none", color: autoSpeak ? "var(--text-accent)" : "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8, transition: "all 0.2s" }} title={autoSpeak ? "Disable Auto-Speak" : "Enable Auto-Speak"}>🔊</button>
         <button onClick={toggleListening} style={{ background: isListening ? "rgba(255, 60, 60, 0.2)" : "transparent", border: isListening ? "1px solid rgba(255, 60, 60, 0.5)" : "none", color: isListening ? "#ff4444" : "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8, transition: "all 0.2s" }} title={isListening ? "Stop listening" : "Start dictation"}>🎙️</button>
@@ -89,9 +86,9 @@ export default function MessageInput({
           style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "var(--text-primary)", fontSize: 15, fontFamily: "inherit", resize: "none", minHeight: 40, maxHeight: 160, padding: "8px 4px", lineHeight: 1.5 }}
           onInput={e => { const el = e.currentTarget; el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, 160) + "px"; }}
         />
-        <button onClick={handleSubmit} disabled={disabled || (!input.trim() && files.length === 0)}
+        <button onClick={handleSubmit} disabled={disabled || reading || !input.trim()}
           style={{ width: 40, height: 40, borderRadius: 10, border: "none", background: input.trim() ? "linear-gradient(135deg, var(--accent-start), var(--accent-end))" : "var(--bg-tertiary)", color: input.trim() ? "white" : "var(--text-tertiary)", cursor: input.trim() ? "pointer" : "default", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>↑</button>
-      </div>
+      </ComposerFrame>
       <div style={{ textAlign: "center", marginTop: 8 }}>
         <span style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Using {selectedModel}{webSearchEnabled ? " • 🌐 Web Search" : ""}{autoSpeak ? " • 🔊 Auto-Speak" : ""}</span>
       </div>

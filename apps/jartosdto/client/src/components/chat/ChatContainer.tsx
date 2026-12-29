@@ -6,6 +6,7 @@ import { streamChat } from "@/lib/api";
 import type { ChatMessage, StreamChunk } from "@/types/chat";
 import MessageBubble from "./MessageBubble";
 import MessageInput from "./MessageInput";
+import { ConversationPanel, ChatEmptyState } from "./shared/ChatWorkspace";
 
 /**
  * Main chat container: message list + input.
@@ -104,8 +105,7 @@ export default function ChatContainer() {
   }, [messages, selectedModel, webSearchEnabled, conversationId, temperature, maxTokens, addMessage, updateLastAssistant, setIsStreaming, setConversationId]);
 
   return (
-    <div className="portal-card" style={{ display: "flex", flexDirection: "column", height: "calc(100vh - 32px)", margin: "16px", flex: 1 }}>
-      <div className="portal-card-inner" style={{ display: "flex", flexDirection: "column", height: "100%", borderRadius: "18px" }}>
+    <ConversationPanel>
       {/* Messages area */}
       <div ref={scrollRef} style={{ flex: 1, overflowY: "auto", paddingTop: 20, paddingBottom: 20 }}>
         {messages.length === 0 ? (
@@ -119,24 +119,8 @@ export default function ChatContainer() {
 
       {/* Input */}
       <MessageInput onSend={handleSend} disabled={isStreaming} />
-      </div>
-    </div>
+    </ConversationPanel>
   );
 }
 
-function EmptyState() {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 16 }}>
-      <div style={{ width: 72, height: 72, borderRadius: 20, background: "linear-gradient(135deg, var(--accent-start), var(--accent-end))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, boxShadow: "var(--shadow-glow)" }}>⚡</div>
-      <h2 className="gradient-text" style={{ fontSize: 28, fontWeight: 700 }}>JartosDTo</h2>
-      <p style={{ color: "var(--text-tertiary)", fontSize: 15, maxWidth: 400, textAlign: "center", lineHeight: 1.6 }}>
-        Your unified AI chat. Choose a model, enable web search, upload documents, or just start typing.
-      </p>
-      <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-        {["🔍 Web Search", "📎 Upload Files", "🧠 Deep Thinking", "💻 Code Execution"].map(f => (
-          <span key={f} style={{ background: "var(--bg-tertiary)", padding: "6px 14px", borderRadius: 20, fontSize: 12, color: "var(--text-secondary)", border: "1px solid var(--border-subtle)" }}>{f}</span>
-        ))}
-      </div>
-    </div>
-  );
-}
+function EmptyState() {return <ChatEmptyState features={["🔍 Web Search", "📎 Upload Files", "🧠 Deep Thinking", "💻 Code Execution"]}>Your unified AI chat. Choose a model, enable web search, upload documents, or just start typing.</ChatEmptyState>;}
