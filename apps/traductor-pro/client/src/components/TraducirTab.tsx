@@ -1,3 +1,4 @@
+import type { AiProviderConfig } from '../session-provider';
 import { useState, useEffect } from 'react';
 import { Grid, FormControl, InputLabel, Select, MenuItem, Button, CircularProgress, Box } from '@mui/material';
 import { motion } from 'framer-motion';
@@ -14,8 +15,8 @@ const FRANC_MAP: Record<string, string> = {
 };
 
 interface Props {
-  provider: Provider;
-  onResult: (input: string, output: string, type: string) => void;
+  provider: AiProviderConfig|null;
+  onResult: (input: string, output: string, type: string, model?:string) => void;
 }
 
 export default function TraducirTab({ provider, onResult }: Props) {
@@ -44,7 +45,7 @@ export default function TraducirTab({ provider, onResult }: Props) {
     try {
       const data = await processText({ texto, origen, destino, modo: modo as Modo, nivelResumen: 'normal', provider });
       setResult({ traduccion: data.traduccion, resumen: '', provider: data.provider });
-      onResult(texto, data.traduccion, 'traduccion');
+      onResult(texto, data.traduccion, 'traduccion', data.provider);
     } catch (e: any) {
       setError(e?.message || 'Error en la traducción');
     } finally {

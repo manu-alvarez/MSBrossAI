@@ -1,3 +1,4 @@
+import type { AiProviderConfig } from '../session-provider';
 import { useState } from 'react';
 import { Grid, FormControl, InputLabel, Select, MenuItem, Button, CircularProgress, Box, Switch, FormControlLabel } from '@mui/material';
 import { motion } from 'framer-motion';
@@ -6,8 +7,8 @@ import ResultPanel from './ResultPanel';
 import { processText, Nivel, Provider, LANGUAGES, SUMMARY_LEVELS, ProcessResult } from '../api';
 
 interface Props {
-  provider: Provider;
-  onResult: (input: string, output: string, type: string) => void;
+  provider: AiProviderConfig|null;
+  onResult: (input: string, output: string, type: string, model?:string) => void;
 }
 
 export default function ResumirTab({ provider, onResult }: Props) {
@@ -27,7 +28,7 @@ export default function ResumirTab({ provider, onResult }: Props) {
       const mode = traducir ? 'traducir_resumir' : 'resumir';
       const data = await processText({ texto, origen: 'auto', destino, modo: mode as any, nivelResumen: nivel as Nivel, provider });
       setResult({ traduccion: data.traduccion, resumen: data.resumen, provider: data.provider });
-      onResult(texto, data.resumen || data.traduccion, 'resumen');
+      onResult(texto, data.resumen || data.traduccion, 'resumen', data.provider);
     } catch (e: any) {
       setError(e?.message || 'Error en el resumen');
     } finally {

@@ -1,3 +1,4 @@
+import type { AiProviderConfig } from '../session-provider';
 import { useState } from 'react';
 import { FormControl, InputLabel, Select, MenuItem, Button, CircularProgress, Box, Card, CardContent, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
@@ -6,8 +7,8 @@ import ResultPanel from './ResultPanel';
 import { Provider, processExtras, EXTRA_TOOLS, ProcessResult } from '../api';
 
 interface Props {
-  provider: Provider;
-  onResult: (input: string, output: string, type: string) => void;
+  provider: AiProviderConfig|null;
+  onResult: (input: string, output: string, type: string, model?:string) => void;
 }
 
 export default function ExtrasTab({ provider, onResult }: Props) {
@@ -26,7 +27,7 @@ export default function ExtrasTab({ provider, onResult }: Props) {
     try {
       const data = await processExtras({ texto, herramienta, provider });
       setResult({ traduccion: '', resumen: data.resultado, provider: data.provider as any });
-      onResult(texto, data.resultado, `extras:${herramienta}`);
+      onResult(texto, data.resultado, `extras:${herramienta}`, data.provider);
     } catch (e: any) {
       setError(e?.message || 'Error');
     } finally {

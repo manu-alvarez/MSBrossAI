@@ -12,11 +12,13 @@ import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import TraducirTab from './components/TraducirTab';
 import ResumirTab from './components/ResumirTab';
 import ExtrasTab from './components/ExtrasTab';
-import { Provider, PROVIDERS, HistoryEntry } from './api';
+import { HistoryEntry } from './api';
+import type { AiProviderConfig } from './session-provider';
+import { SessionProvider } from './SessionProvider';
 
 export default function App() {
   const [tab, setTab] = useState(0);
-  const provider:Provider = 'public-free';
+  const [provider,setProvider]=useState<AiProviderConfig|null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>(() => {
     try { return JSON.parse(localStorage.getItem('arantxa_history') || '[]'); } catch { return []; }
   });
@@ -26,7 +28,7 @@ export default function App() {
     localStorage.setItem('arantxa_history', JSON.stringify(history));
   }, [history]);
 
-  const addToHistory = (input: string, output: string, type: string) => {
+  const addToHistory = (input: string, output: string, type: string, model?:string) => {
     if (!output) return;
     setHistory(prev => [{
       id: crypto.randomUUID(),
@@ -34,7 +36,7 @@ export default function App() {
       type: type as any,
       input,
       output,
-      provider: 'MSB Public AI Free',
+      provider: model||'Proveedor no informado',
     }, ...prev].slice(0, 100));
   };
 
@@ -66,6 +68,7 @@ export default function App() {
           </motion.div>
         </Box>
 
+        <SessionProvider config={provider} onChange={setProvider}/>
         {/* Tab Content */}
         <Box sx={{ width: '100%', maxWidth: 900, mx: 'auto', flex: 1 }}>
           <AnimatePresence mode="wait">
