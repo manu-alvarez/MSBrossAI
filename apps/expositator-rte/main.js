@@ -72,18 +72,30 @@ function updateMetricsUI(state) {
 }
 
 async function initMedia() {
-    try {
-        activeStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        DOM.video.srcObject = new MediaStream([activeStream.getVideoTracks()[0]]);
-        return true;
-    } catch (err) {
-        logToTribunal({ level: 'CRITICAL', error: 'Hardware access denied' });
-        return false;
+    if(!navigator.mediaDevices?.getUserMedia){
+        logToTribunal({level:'WARNING',event:'MEDIA_UNAVAILABLE',message:'Usa la práctica de texto sin cámara ni micrófono.'});return false;
     }
+    try {
+        activeStream = await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    } catch {
+        try {
+            activeStream=await navigator.mediaDevices.getUserMedia({video:false,audio:true});
+            logToTribunal({level:'INFO',event:'MIC_ONLY',message:'Práctica sin cámara.'});
+        } catch {
+            logToTribunal({level:'WARNING',event:'MIC_DENIED',message:'Usa la práctica de texto sin permisos.'});return false;
+        }
+    }
+    const videoTrack=activeStream.getVideoTracks()[0];
+    DOM.video.srcObject=videoTrack?new MediaStream([videoTrack]):null;
+    return true;
 }
 
 DOM.btnStart.addEventListener('click', async () => {
     if (!isRunning) {
+        if(!(window.SpeechRecognition||window.webkitSpeechRecognition)){
+            document.getElementById('written-fallback').open=true;logToTribunal({level:'WARNING',event:'VOICE_UNSUPPORTED',message:'Reconocimiento de voz no disponible; utiliza la práctica escrita.'});return;
+        }
+        if(!window.confirm('Se solicitará permiso de micrófono y cámara si está disponible. El reconocimiento de voz puede enviar el audio al proveedor del navegador. ¿Iniciar la práctica?'))return;
         if (await initMedia()) {
             isRunning = true;
             DOM.btnStart.textContent = 'FINALIZAR';
@@ -93,7 +105,7 @@ DOM.btnStart.addEventListener('click', async () => {
             DOM.logs.innerHTML = '';
             evaluator = new EvaluatorEngine(logToTribunal, updateMetricsUI);
             
-            if (DOM.apiKeyInput.value && knowledgeBaseText) {
+            if (DOM.apiKeyInput.value && knowledgeBaseText && window.confirm("¿Enviar texto transcrito y contenido de referencia a tu proveedor Gemini configurado para evaluar coincidencia? Pulsa cancelar para usar métricas locales sin IA.")) {
                 evaluator.setupRAG(DOM.apiKeyInput.value, knowledgeBaseText);
                 logToTribunal({ level: 'INFO', event: 'RAG_ENGINE_ARMED' });
             }
@@ -111,6 +123,7 @@ DOM.btnStart.addEventListener('click', async () => {
     } else {
         isRunning = false;
         if (activeStream) activeStream.getTracks().forEach(t => t.stop());
+        activeStream=null;DOM.video.srcObject=null;
         stopSpeechEngine();
         evaluator.stop();
         

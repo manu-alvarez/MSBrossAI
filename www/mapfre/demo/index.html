@@ -25,7 +25,7 @@
 
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --text-dim: #a4b4c8;
 
       --font-display: 'Outfit', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -437,6 +437,16 @@
       transform: translateY(0);
       opacity: 1;
     }
+    .workspace-grid{grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+    .filter-group{flex-wrap:wrap}.claims-table{min-width:620px}
+    .claims-table th,.claims-table td{padding:12px 14px}
+    .invoice-demo{margin-top:16px;border:1px solid var(--border-subtle);border-radius:12px;padding:12px;color:var(--text-main);font-size:.875rem;line-height:1.55}
+    .invoice-demo summary{cursor:pointer;font-weight:700;color:var(--accent-cyan)}
+    .invoice-demo textarea{width:100%;margin:8px 0;padding:10px;border:1px solid #536478;background:#0b111c;color:#fff;border-radius:8px;font:inherit;resize:vertical}
+    .invoice-demo label,.invoice-demo p{display:block;margin-top:8px;color:var(--text-muted)}
+    .invoice-demo button{min-height:44px;width:100%}
+    @media(max-width:900px){.workspace-grid{grid-template-columns:minmax(0,1fr)}.stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}.mapfre-header{flex-wrap:wrap}.main-content{padding:16px}.panel-header{padding:14px}}
+    @media(max-width:480px){.stats-row{gap:10px}.stat-card{padding:12px}.stat-info h3{font-size:1.3rem}.header-pills{display:none}.brand-group{flex-wrap:wrap}.filter-btn{min-height:44px}.detail-card{padding:14px}}
   </style>
 </head>
 <body>
@@ -451,7 +461,7 @@
       <div class="logo-badge">
         <div class="mapfre-logo-box">M</div>
         <div class="logo-text">
-          <h1>MAPFRE PERITACIÓN INTELIGENTE</h1><p style="font-size:.8rem;color:var(--text-muted);margin:.4rem 0">Demostración pública independiente. No usa datos reales, no realiza OCR real, ni se conecta a MAPFRE.</p>
+          <h1>MAPFRE PERITACIÓN INTELIGENTE</h1><p style="font-size:.8rem;color:var(--text-muted);margin:.4rem 0">Demostración pública independiente. Datos ficticios, importación local de texto de prueba y simulación OCR; sin conexión a MAPFRE.</p>
           <span>DEMOSTRACIÓN INDEPENDIENTE · DATOS FICTICIOS</span>
         </div>
       </div>
@@ -482,22 +492,22 @@
       </div>
       <div class="stat-card">
         <div class="stat-info">
-          <span>Tiempo ilustrativo</span>
-          <h3>1m 24s</h3>
+          <span>Por revisar</span>
+          <h3 id="statReview">0</h3>
         </div>
         <span class="stat-trend trend-up">Ejemplo</span>
       </div>
       <div class="stat-card">
         <div class="stat-info">
-          <span>Aprobación de ejemplo</span>
-          <h3>91.7%</h3>
+          <span>Validados (demo)</span>
+          <h3 id="statApproved">0%</h3>
         </div>
         <span class="stat-trend trend-up">Dato ficticio</span>
       </div>
       <div class="stat-card">
         <div class="stat-info">
-          <span>Ahorro ilustrativo</span>
-          <h3>€42.850</h3>
+          <span>Total de ejemplos</span>
+          <h3 id="statValue">€0</h3>
         </div>
         <span class="stat-trend trend-up">Dato ficticio</span>
       </div>
@@ -530,7 +540,7 @@
                 <th>Asegurado</th>
                 <th>Tipo Daño</th>
                 <th>Importe</th>
-                <th>Estado IA</th>
+                <th>Estado demo</th>
               </tr>
             </thead>
             <tbody id="claimsTbody">
@@ -556,6 +566,14 @@
             <p style="font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:4px;">Simular lectura OCR</p>
             <p style="font-size:0.75rem;color:var(--text-muted);">No se cargan ni envían documentos reales</p>
           </div>
+          <details class="invoice-demo"><summary>Crear expediente desde texto de ejemplo</summary><p>Solo texto ficticio. Se procesa en este navegador; no se envía ni se guarda.</p>
+            <label for="invoiceInput">Parte de prueba: tres importes en euros</label>
+            <textarea id="invoiceInput" rows="4" maxlength="600" spellcheck="false">Mano de obra: 240,50
+Pintura: 125,00
+Recambios: 460,25</textarea>
+            <button type="button" class="btn-action btn-outline" id="importInvoice">Importar y calcular</button>
+            <p id="invoiceResult" role="status" aria-live="polite"></p>
+          </details>
           <button class="btn-action" style="margin-top:14px;" onclick="simulateNewClaim()">
             <span>⚡ Simular nuevo siniestro</span>
           </button>
@@ -678,6 +696,10 @@
       });
 
       document.getElementById('statTotal').innerText = CLAIMS.length;
+      const approved = CLAIMS.filter(c=>c.status==='aprobado').length;
+      document.getElementById('statReview').innerText = CLAIMS.length - approved;
+      document.getElementById('statApproved').innerText = `${Math.round(100*approved/CLAIMS.length)}%`;
+      document.getElementById('statValue').innerText = CLAIMS.reduce((a,c)=>a+c.total,0).toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2});
     }
 
     function selectClaim(id) {
@@ -766,6 +788,29 @@
       showToast(`¡Simulación completada! Expediente ${randomId} incorporado`);
     }
 
+    function parseInvoice(text) {
+      const names = [['Mano de obra','labor'],['Pintura','paint'],['Recambios','parts']];
+      const values = {};
+      for (const [label,key] of names) {
+        const lines = text.split(/\r?\n/).filter(line=>line.toLowerCase().startsWith(label.toLowerCase()+':'));
+        if (lines.length !== 1) throw Error(`Se necesita una línea única: ${label}.`);
+        const raw = lines[0].slice(label.length+1).trim().replace(/\s*€\s*$/,'');
+        if (!/^\d{1,6}(?:[.,]\d{1,2})?$/.test(raw)) throw Error(`Importe inválido: ${label}.`);
+        values[key]=Math.round(Number(raw.replace(',','.'))*100)/100;
+      }
+      values.total=Math.round((values.labor+values.paint+values.parts)*100)/100;
+      return values;
+    }
+    function importInvoice() {
+      const msg=document.getElementById('invoiceResult');
+      try {
+        const values=parseInvoice(document.getElementById('invoiceInput').value);
+        const id='DEMO-TXT-'+Date.now();
+        CLAIMS.unshift({id,vehicle:'Vehículo de ejemplo',plate:'DEMO-TEXTO',owner:'Persona ficticia',policy:'POL-DEMO',garage:'Taller ficticio',type:'Texto de prueba importado',status:'revision',verdict:'Importes extraídos localmente; sin peritación automática',...values});
+        currentFilter='all'; document.querySelectorAll('.filter-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+        selectClaim(id);msg.textContent='Importado: '+values.total.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+      } catch(e) {msg.textContent=e.message;}
+    }
     function approveClaim() {
       const c = CLAIMS.find(item => item.id === selectedClaimId);
       if (c) {
@@ -814,6 +859,7 @@ Sin firma digital ni validez contractual.
     window.addEventListener('DOMContentLoaded', () => {
       renderClaims();
       selectClaim(CLAIMS[0].id);
+      document.getElementById('importInvoice').addEventListener('click',importInvoice);
     });
   </script>
 </body>

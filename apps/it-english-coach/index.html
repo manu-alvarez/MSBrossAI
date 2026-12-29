@@ -666,9 +666,53 @@ const QUICK = [
   "Corrige este email: 'Dear team, I writing for inform the server is down since morning.'",
   "Hazme una pregunta de entrevista para IT Junior y espera mi respuesta.",
 ];
+const FREE_TUTOR_BASE="https://msb-public-ai.manuelalvarezdianez.workers.dev";
+let tutorTurnstileLoading;
+function loadTutorTurnstile(){
+ if(window.turnstile) return Promise.resolve(window.turnstile);
+ if(tutorTurnstileLoading)return tutorTurnstileLoading;
+ tutorTurnstileLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.async=true;script.onload=()=>window.turnstile?resolve(window.turnstile):reject(Error("Verificación no disponible"));
+  script.onerror=()=>{tutorTurnstileLoading=null;script.remove();reject(Error("No se pudo cargar la verificación"));};document.head.append(script);
+ });return tutorTurnstileLoading;
+}
 function viewTutor(view){
-  if(!activeProviderReady()){ needKeyBanner(view,"El tutor con IA"); return; }
-  chatScreen(view, {mode:"tutor"});
+ const personal=activeProviderReady();
+ const section=h("div",{class:"card pad",style:"margin-bottom:14px"},h("div",{class:"grot t17",style:"font-weight:700"},"Tutor gratuito"));
+ const status=h("p",{class:"t125 muted",role:"status","aria-live":"polite"},"Consultando disponibilidad…");section.append(status);view.append(section);
+ (async()=>{
+  try{
+   const response=await fetch(FREE_TUTOR_BASE+"/v1/status",{signal:AbortSignal.timeout(9000),cache:"no-store"});
+   if(!response.ok)throw Error("Servicio no disponible");const info=await response.json();
+   if(!info.enabled||!info.siteKey||!info.apps?.includes("it-english-coach"))throw Error("Tutor gratuito aún no disponible");
+   if(!section.isConnected)return;
+   status.textContent="Conexión gratuita disponible. Pregunta o pega una frase de práctica, sin datos personales.";
+   const question=h("textarea",{class:"input",rows:"4",maxlength:"2400",placeholder:"Ej.: How do I explain a network outage in English?","aria-label":"Pregunta para el tutor"});
+   const shortcuts=h("div",{style:"display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"});
+   QUICK.slice(0,3).forEach(prompt=>shortcuts.append(h("button",{class:"btn",type:"button",onclick:()=>{question.value=prompt;question.dispatchEvent(new Event("input"));question.focus();}},prompt)));
+   const consent=h("input",{type:"checkbox",id:"tutor-consent"}); const label=h("label",{for:"tutor-consent",class:"t125 muted",style:"display:flex;gap:8px;align-items:flex-start;margin:12px 0"},consent,"Acepto enviar únicamente el texto de práctica al modelo de IA. No incluyo datos sensibles.");
+   const verify=h("div",{style:"margin:12px 0"});let token="",widget=null,ts=null;
+   const submit=h("button",{class:"btn primary",type:"button",disabled:"disabled"},"Consultar al tutor");
+   const result=h("div",{class:"t135",style:"white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-top:12px",role:"status","aria-live":"polite"});
+   let busy=false; const ready=()=>{submit.disabled=busy||!consent.checked||!token||!question.value.trim();};
+   consent.addEventListener("change",ready);question.addEventListener("input",ready);
+   section.append(shortcuts,question,label,verify,submit,result);
+   ts=await loadTutorTurnstile();if(!section.isConnected)return;
+   widget=ts.render(verify,{sitekey:info.siteKey,action:info.action||"msb_assist",callback:value=>{token=value;ready();},"expired-callback":()=>{token="";ready();},"error-callback":()=>{token="";status.textContent="No se pudo verificar el acceso gratuito.";ready();}});
+   submit.addEventListener("click",async()=>{
+    if(busy||!consent.checked||!token||!question.value.trim())return;
+    busy=true;ready();result.textContent="El tutor está preparando la explicación…";
+    try{
+     const reply=await fetch(FREE_TUTOR_BASE+"/v1/assist",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(35000),body:JSON.stringify({app:"it-english-coach",task:"tutor",text:question.value.trim(),consent:true,turnstileToken:token})});
+     const data=await reply.json();if(!reply.ok||!data.ok||!data.text)throw Error(reply.status===429?"Cuota gratuita agotada. Los ejercicios locales siguen disponibles.":"No se ha podido responder. Usa el curso local o tu proveedor configurado.");
+     result.textContent=data.text+"\n\nModelo: "+(data.model||"IA gratuita");
+    }catch(error){result.textContent=String(error.message||error);}finally{token="";busy=false;if(widget!==null)try{ts.reset(widget);}catch{}ready();}
+   });
+  }catch(error){if(section.isConnected)status.textContent="Tutor gratuito no disponible ahora mismo. Puedes seguir practicando sin IA o con tu proveedor de Ajustes.";}
+ })();
+ if(!personal){needKeyBanner(view,"El tutor con tu proveedor");return;}
+ chatScreen(view,{mode:"tutor"});
 }
 
 /* =========================================================================

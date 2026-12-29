@@ -2,7 +2,7 @@
 
 Curso de inglés **A1 → B2** para **Técnico Junior de Sistemas**. App instalable (PWA),
 100 % estática, sin build ni dependencias. Funciona offline (temario, reading, listening)
-y usa tu propia API key para las partes con IA (role-play y tutor).
+y permite practicar role-play y tutor con tu API key. El tutor dispone además de IA gratuita pública (cuando el servicio esté disponible), sin clave propia; sólo envía el texto de práctica tras consentimiento y verificación.
 
 ## Contenido del bundle
 
@@ -93,3 +93,7 @@ Anthropic, Google, OpenRouter, Mistral, Perplexity y OpenCode Zen.
 - Si Anthropic o algún proveedor falla por CORS en el navegador, activa el proxy (Opción B).
 - Sin conexión: Temario, Reading y Listening funcionan; Práctica y Tutor necesitan red.
 ```
+
+## Tutor gratuito (29/12/2026)
+
+Consulta explícita al Worker MSB Public AI: `it-english-coach` / `tutor`. No se envían historial, credenciales ni datos de progreso. Si la cuota se agota, se mantiene el temario, los ejercicios y los proveedores BYOK previamente configurados. El service worker sólo retira sus propias cachés y procesa rutas de su ámbito.

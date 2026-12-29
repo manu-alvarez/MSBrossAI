@@ -18,16 +18,23 @@ export default function HomePage() {
   const [searchMode, setSearchMode] = useState<"product" | "travel">("product");
   const [providerNotice,setProviderNotice] = useState("");
 
+  const [externalLinks,setExternalLinks] = useState<{label:string;url:string}[]>([]);
+  const google = (q: string, shopping = false) => 'https://www.google.com/search?' + new URLSearchParams(shopping ? {q,tbm:'shop'} : {q}).toString();
   const handleSearch = (customQuery?: string) => {
-    if (!(customQuery || query).trim()) return;
-    setProviderNotice("La búsqueda automática aún no está conectada a un proveedor público verificado. Puedes comparar ofertas manualmente sin gastar cuota.");
+    const term = (customQuery || query).trim();
+    if (!term) return;
+    setExternalLinks([{label:"Google Shopping",url:google(term,true)},{label:"Búsqueda web de precios",url:google(term+" precio oferta")}]);
+    setProviderNotice("Abre una fuente y añade sus ofertas verificadas al comparador. No se consultan proveedores automáticamente.");
   };
-  const handleTravelSearch = () => {
-    setProviderNotice("La consulta automática de viajes está pendiente de una fuente de precios verificada.");
+  const handleTravelSearch = (data: {origin:string;destination:string;mode:"plane"|"train"|"car";departDate:string;returnDate:string;adults:number;children:number;infants:number;tripType:"roundtrip"|"oneway"}) => {
+    const mode = data.mode==="plane"?"vuelos":data.mode==="train"?"trenes":"viaje en coche";
+    const term = [mode,data.origin ? "desde "+data.origin:"","a "+data.destination,data.departDate,data.tripType==="roundtrip"?"regreso "+data.returnDate:"solo ida",data.adults+" adultos",data.children+" niños",data.infants+" bebés"].filter(Boolean).join(" ");
+    setExternalLinks([{label:"Consultar transporte",url:google(term)},{label:"Buscar alojamiento",url:google("alojamiento en "+data.destination+" "+data.departDate)}]);
+    setProviderNotice("Los enlaces abren una búsqueda externa. Comprueba condiciones, disponibilidad y precio final antes de añadirla al comparador.");
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen px-6 py-12 mesh-bg relative">
+    <div className="flex flex-col items-center min-h-screen px-4 md:px-6 py-6 mesh-bg relative">
       {/* Dynamic Luxury Accents */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-gold/5 blur-[120px] animate-pulse-glow" />
@@ -36,7 +43,7 @@ export default function HomePage() {
 
       {/* Header / Logo Section */}
       <motion.div
-        className="text-center mt-12 mb-16 z-10"
+        className="text-center mt-4 mb-8 z-10"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
@@ -46,10 +53,10 @@ export default function HomePage() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
           </span>
-          Next-Gen Elite Intelligence
+          Comparación de ofertas
         </div>
 
-        <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-6">
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6">
           <span className="text-white">Elite</span>
           <span className="gold-gradient-text ml-2">Scout</span>
         </h1>
@@ -60,8 +67,13 @@ export default function HomePage() {
       </motion.div>
 
       <ManualComparison />
-      <p className="w-full max-w-4xl z-10 mb-4 text-center text-sm text-text-secondary">Búsqueda automática: pendiente de proveedor verificado. No se muestran ofertas simuladas.</p>
+      <p className="w-full max-w-4xl z-10 mb-4 text-center text-sm text-text-secondary">Busca en fuentes externas y compara el coste final introducido por ti. No se muestran ofertas simuladas.</p>
       {providerNotice && <p role="status" className="w-full max-w-4xl z-10 mb-4 text-center text-sm text-gold">{providerNotice}</p>}
+      {externalLinks.length > 0 && <section className="w-full max-w-4xl z-10 rounded-2xl border border-gold/20 p-4 mb-6" aria-label="Fuentes externas">
+        <h2 className="font-bold text-gold mb-3">Fuentes de búsqueda</h2>
+        <div className="flex flex-wrap gap-3">{externalLinks.map(link=><a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-white/20 px-4 py-2 hover:border-gold">{link.label} ↗</a>)}</div>
+        <p className="text-sm text-text-secondary mt-2">Al pulsar, la consulta se compartirá con el sitio de búsqueda externo.</p>
+      </section>}
       {/* Mode Selector */}
       <div className="flex p-1 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl mb-8 z-10">
         <button
@@ -123,7 +135,7 @@ export default function HomePage() {
         transition={{ delay: 0.3 }}
       >
         <button
-          onClick={() => setProviderNotice('Family Mode está pendiente de fuentes públicas verificadas. No se han generado precios.')}
+          onClick={() => {setSearchMode('travel');setProviderNotice('Configura el viaje, incluyendo niños y bebés, en el formulario de búsqueda.');}}
           className="group w-full relative overflow-hidden rounded-3xl border border-white/[0.08] transition-all duration-500 hover:border-[#FF6B6B]/30 hover:shadow-[0_0_40px_rgba(255,107,107,0.1)]"
         >
           {/* Background gradient */}
@@ -147,17 +159,17 @@ export default function HomePage() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6B6B] opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FF6B6B]"></span>
                   </span>
-                  Pendiente
+                  Planifica
                 </span>
               </div>
               <p className="text-sm text-white/50 leading-relaxed max-w-xl">
-                Planificador de viajes familiares. Las ofertas, los transportes y el chat de IA requieren fuentes públicas verificadas antes de activarse.
+                Planifica destinos y pasajeros, consulta fuentes externas y compara los importes obtenidos.
               </p>
             </div>
 
             {/* CTA arrow */}
             <div className="hidden md:flex flex-shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF6B6B] opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1">
-              Pendiente
+              Planifica
               <span className="text-xl">→</span>
             </div>
           </div>
@@ -197,7 +209,7 @@ export default function HomePage() {
               <p className="text-xs text-text-muted leading-relaxed max-w-[80%]">{cat.description}</p>
               
               <div className="mt-auto flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gold opacity-0 group-hover:opacity-100 transition-opacity">
-                Pendiente <span className="text-base">→</span>
+                Consultar <span className="text-base">→</span>
               </div>
               </div>
             </motion.button>

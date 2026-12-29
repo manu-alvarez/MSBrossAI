@@ -46,7 +46,7 @@ export function initSpeechEngine(onPartial, onUtterance, onSilence, onError) {
         }
     };
 
-    recognition.onerror = (e) => onError(e.error);
+    recognition.onerror = (e) => {if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){isRecording=false;if(silenceInterval)clearInterval(silenceInterval);}onError(e.error);};
     
     recognition.onend = () => {
         if (isRecording) {
