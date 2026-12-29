@@ -10,6 +10,14 @@ export type WorkerStatus={enabled:true;siteKey:string;action:'msb_assist';apps:s
 export function readHistory(raw:string|null):Chat[]{
  try{const x=JSON.parse(raw||'[]');if(!Array.isArray(x))return [];return x.filter((c):c is Chat=>typeof c?.id==='string'&&typeof c.title==='string'&&typeof c.updatedAt==='string'&&Array.isArray(c.messages)&&c.messages.every((m:Message)=>typeof m?.id==='string'&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&typeof m.createdAt==='string'&&(m.model===undefined||typeof m.model==='string')));}catch{return [];}
 }
+/** Fail closed on damaged saved histories; never overwrite them with an empty list. */
+export function readHistoryStrict(raw:string|null):Chat[]{
+ if(raw===null)return [];
+ let parsed:unknown;try{parsed=JSON.parse(raw)}catch{throw Error('Historial guardado no válido.');}
+ if(!Array.isArray(parsed))throw Error('Historial guardado no válido.');
+ const valid=readHistory(raw);if(valid.length!==parsed.length)throw Error('Historial parcialmente dañado. No se sobrescribirá.');
+ return valid;
+}
 export function makePayload(text:string,files:Attachment[],history:Message[],withHistory:boolean,limit=MAX_INPUT){
  const query=[text.trim(),...files.map(f=>`[Documento de contexto: ${f.name.replace(/[\r\n]/g,' ')}]\n${f.text}`)].filter(Boolean).join('\n\n');
  if(!query.trim())throw Error('Escribe una consulta o adjunta un texto.');

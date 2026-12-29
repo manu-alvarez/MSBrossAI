@@ -1,4 +1,4 @@
-import { bytes } from './chat-core.ts';
+import { bytes,makePayload,type Attachment } from './chat-core.ts';
 export const MAX_DOCUMENT_BYTES=20*1024*1024;
 export const MAX_DOCUMENT_TEXT=512_000;
 export const MAX_PDF_PAGES=120;
@@ -49,4 +49,21 @@ export function searchDocuments(docs:LocalDocument[],query:string,limit=8):Docum
    hits.push({documentId:doc.id,name:doc.name,label:part.label,excerpt,score});
   }}
  const seen=new Set<string>();return hits.sort((a,b)=>b.score-a.score).filter(h=>{const key=`${h.documentId}|${h.label}|${h.excerpt}`;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,limit);
+}
+
+/** Local lexical retrieval with bounded, reviewable excerpts. No network or persistent index. */
+export function suggestDocumentContext(docs:LocalDocument[],query:string,manual:Attachment[],limit:number){
+ if(!Number.isSafeInteger(limit)||limit<1||limit>6000)throw Error('Presupuesto de consulta no válido.');
+ const files=manual.slice(),selected:DocumentHit[]=[];
+ if(!query.trim()||!docs.length)return {files,selected,omitted:0};
+ const stop=new Set(['el','la','los','las','de','del','un','una','unos','unas','en','por','para','con','que','qué','como','cómo','the','and','for','with','what']);
+ const terms=normalize(query).match(/[\p{L}\p{N}]{2,}/gu)||[];
+ const filtered=terms.filter(t=>!stop.has(t));
+ if(!filtered.length)return {files,selected,omitted:0};
+ const hits=searchDocuments(docs,filtered.join(' '),12);let omitted=0;
+ for(const hit of hits){const entry={name:hit.name+' · '+hit.label,text:hit.excerpt};if(files.some(f=>f.name===entry.name&&f.text===entry.text))continue;
+  if(selected.length>=3||files.length>=8){omitted++;continue;}
+  try{makePayload(query,[...files,entry],[],false,limit);files.push(entry);selected.push(hit);}catch{omitted++;}
+ }
+ return {files,selected,omitted};
 }
