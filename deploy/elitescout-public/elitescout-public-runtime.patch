@@ -1,0 +1,224 @@
+diff --git a/apps/elitescout/src/components/layout/Navbar.tsx b/apps/elitescout/src/components/layout/Navbar.tsx
+--- a/apps/elitescout/src/components/layout/Navbar.tsx
++++ b/apps/elitescout/src/components/layout/Navbar.tsx
+@@ -49,12 +49,9 @@
+               >
+                 Buscar
+               </Link>
+-              <Link
+-                href="/family-travel"
+-                className="hover:text-gold transition-colors"
+-              >
+-                🌍 Viajes
+-              </Link>
++              <span title="Planificador familiar no disponible en la versión pública" aria-disabled="true" className="text-text-muted opacity-60">
++                🌍 Viajes familiares
++              </span>
+               <span className="w-px h-3 bg-white/10" />
+               <span className="text-[10px] text-text-muted font-mono">
+                 v1.0
+diff --git a/apps/elitescout/src/components/ui/ServiceWorkerRegister.tsx b/apps/elitescout/src/components/ui/ServiceWorkerRegister.tsx
+--- a/apps/elitescout/src/components/ui/ServiceWorkerRegister.tsx
++++ b/apps/elitescout/src/components/ui/ServiceWorkerRegister.tsx
+@@ -7,7 +7,7 @@
+     if ("serviceWorker" in navigator) {
+       window.addEventListener("load", () => {
+         navigator.serviceWorker
+-          .register("/sw.js")
++          .register("/app/elitescout/sw.js", { scope: "/app/elitescout/" })
+           .then((registration) => {
+             console.log("ServiceWorker registration successful with scope: ", registration.scope);
+           })
+diff --git a/apps/elitescout/src/app/layout.tsx b/apps/elitescout/src/app/layout.tsx
+--- a/apps/elitescout/src/app/layout.tsx
++++ b/apps/elitescout/src/app/layout.tsx
+@@ -10,7 +10,7 @@
+   title: "EliteScout — MSBrossAI",
+   description: "Plataforma de Scouting y Análisis Deportivo",
+   keywords: ["comparador de precios", "análisis de productos", "ofertas", "cupones", "IA"],
+-  manifest: "/manifest.json",
++  manifest: "/app/elitescout/manifest.json",
+   appleWebApp: {
+     capable: true,
+     statusBarStyle: "black-translucent",
+@@ -37,8 +37,8 @@
+         <link rel="preconnect" href="https://fonts.googleapis.com" />
+         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700;900&amp;display=swap" />
+-        <link rel="icon" href="/favicon.ico" sizes="any" />
+-        <link rel="apple-touch-icon" href="/icon-192.png" />
++        <link rel="icon" href="/app/elitescout/favicon.ico" sizes="any" />
++        <link rel="apple-touch-icon" href="/app/elitescout/icon-192.png" />
+         <script id="msbross-config" type="application/json">{`{"apiBase":"__TUNNEL_URL__","NIKOLINA_SERVER":"__TUNNEL_URL__/_atenea","LIVEKIT_URL":"wss://nikolina-1jg7t00i.livekit.cloud"}`}</script>
+       </head>
+       <body className="antialiased">
+diff --git a/apps/elitescout/public/manifest.json b/apps/elitescout/public/manifest.json
+--- a/apps/elitescout/public/manifest.json
++++ b/apps/elitescout/public/manifest.json
+@@ -2,24 +2,30 @@
+   "name": "EliteScout — Inteligencia de Productos",
+   "short_name": "EliteScout",
+   "description": "Búsqueda, comparación y análisis de productos con IA",
+-  "start_url": "/",
++  "start_url": "/app/elitescout/",
+   "display": "standalone",
+   "background_color": "#050505",
+   "theme_color": "#050505",
+   "orientation": "portrait-primary",
+-  "categories": ["shopping", "utilities", "productivity"],
++  "categories": [
++    "shopping",
++    "utilities",
++    "productivity"
++  ],
+   "icons": [
+     {
+-      "src": "/icon-192.png",
++      "src": "/app/elitescout/icon-192.png",
+       "sizes": "192x192",
+       "type": "image/png",
+       "purpose": "any maskable"
+     },
+     {
+-      "src": "/icon-512.png",
++      "src": "/app/elitescout/icon-512.png",
+       "sizes": "512x512",
+       "type": "image/png",
+       "purpose": "any maskable"
+     }
+-  ]
++  ],
++  "scope": "/app/elitescout/",
++  "id": "/app/elitescout/"
+ }
+diff --git a/apps/elitescout/public/sw.js b/apps/elitescout/public/sw.js
+--- a/apps/elitescout/public/sw.js
++++ b/apps/elitescout/public/sw.js
+@@ -1,118 +1,10 @@
+-/**
+- * EliteScout PWA Service Worker v2.0
+- * Strategies:
+- *   - Static assets: Cache-first (stale-while-revalidate)
+- *   - API /search: Network-first with offline cache fallback (TTL: 10min)
+- *   - Pages: Network-first with offline fallback
+- */
+-
+-const CACHE_STATIC = 'elitescout-static-v4';
+-const CACHE_API = 'elitescout-api-v4';
+-const API_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+-
+-const PRECACHE = [
+-  '/',
+-  '/manifest.json',
+-  '/favicon.ico',
+-];
+-
+-// ━━━ INSTALL ━━━
+-self.addEventListener('install', (event) => {
+-  event.waitUntil(
+-    caches.open(CACHE_STATIC).then((cache) => cache.addAll(PRECACHE))
+-  );
+-  self.skipWaiting();
++/* EliteScout public PWA: no API/search caching; isolated origin/path and cache. */
++const BASE='/app/elitescout/';
++const CACHE='elitescout-static-v5-public';
++self.addEventListener('install',()=>self.skipWaiting());
++self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('elitescout-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})()));
++self.addEventListener('fetch',event=>{const r=event.request;const u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(BASE)||u.pathname.startsWith(BASE+'api/'))return;
++ const isStatic=u.pathname.startsWith(BASE+'_next/static/')||[BASE+'manifest.json',BASE+'icon-192.png',BASE+'icon-512.png',BASE+'favicon.ico'].includes(u.pathname);
++ if(!isStatic)return;
++ event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(r);if(cached)return cached;const response=await fetch(r);if(response.ok)await cache.put(r,response.clone());return response;})());
+ });
+-
+-// ━━━ ACTIVATE ━━━
+-self.addEventListener('activate', (event) => {
+-  const keep = new Set([CACHE_STATIC, CACHE_API]);
+-  event.waitUntil(
+-    caches.keys().then((names) =>
+-      Promise.all(names.filter((n) => !keep.has(n)).map((n) => caches.delete(n)))
+-    )
+-  );
+-  self.clients.claim();
+-});
+-
+-// ━━━ FETCH ━━━
+-self.addEventListener('fetch', (event) => {
+-  const url = new URL(event.request.url);
+-
+-  // Strategy 1: API search — Network-first with cache fallback
+-  if (url.pathname === '/app/elitescout/api/search/' && event.request.method === 'POST') {
+-    event.respondWith(handleAPISearch(event.request));
+-    return;
+-  }
+-
+-  // Strategy 2: Static assets — Cache-first (stale-while-revalidate)
+-  if (
+-    url.pathname.startsWith('/_next/') ||
+-    url.pathname.includes('/fonts/') ||
+-    url.pathname.endsWith('.css') ||
+-    url.pathname.endsWith('.js') ||
+-    url.pathname.endsWith('.woff2') ||
+-    PRECACHE.includes(url.pathname)
+-  ) {
+-    event.respondWith(handleStatic(event.request));
+-    return;
+-  }
+-
+-  // Strategy 3: Pages — Network-first
+-  event.respondWith(
+-    fetch(event.request).catch(() => caches.match(event.request))
+-  );
+-});
+-
+-// ━━━ API SEARCH HANDLER ━━━
+-async function handleAPISearch(request) {
+-  const body = await request.clone().text();
+-  const safeBody = encodeURIComponent(body);
+-  const cacheKey = new Request('/app/elitescout/api/search/?body=' + btoa(safeBody).slice(0, 100));
+-
+-  try {
+-    const networkResponse = await fetch(request);
+-
+-    if (networkResponse.ok) {
+-      const cache = await caches.open(CACHE_API);
+-      const headers = new Headers(networkResponse.headers);
+-      headers.set('x-sw-cached-at', Date.now().toString());
+-      const cachedResponse = new Response(await networkResponse.clone().blob(), {
+-        status: networkResponse.status,
+-        headers,
+-      });
+-      cache.put(cacheKey, cachedResponse);
+-    }
+-
+-    return networkResponse;
+-  } catch (err) {
+-    // Offline — try cache
+-    const cached = await caches.match(cacheKey);
+-    if (cached) {
+-      const cachedAt = parseInt(cached.headers.get('x-sw-cached-at') || '0');
+-      if (Date.now() - cachedAt < API_CACHE_TTL) {
+-        return cached;
+-      }
+-    }
+-    return new Response(JSON.stringify({ success: false, error: 'Offline' }), {
+-      status: 503,
+-      headers: { 'Content-Type': 'application/json' },
+-    });
+-  }
+-}
+-
+-// ━━━ STATIC HANDLER ━━━
+-async function handleStatic(request) {
+-  const cached = await caches.match(request);
+-  const fetchPromise = fetch(request)
+-    .then((response) => {
+-      if (response.ok) {
+-        const cache = caches.open(CACHE_STATIC);
+-        cache.then((c) => c.put(request, response.clone()));
+-      }
+-      return response;
+-    })
+-    .catch(() => cached);
+-
+-  return cached || fetchPromise;
+-}

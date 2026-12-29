@@ -11,4 +11,6 @@ Publicado y verificado el 29/12/2026 en [la misma URL pública](https://api.msbr
 - Service worker aislado al ámbito de EliteScout, sin caché de APIs ni borrado de otras aplicaciones.
 - Reversión de origen preparada; solo se modificaron las rutas del servicio EliteScout. No se alteró DNS ni se consumieron inferencias.
 
-La integración de los ajustes de fuente se documentará contra la revisión original; no se sustituye el repositorio ni se eliminan fuentes originales.
+## Reproducción del release
+
+Fuente original: `apps/elitescout/` a partir de `ea4fc40ba58bb02b6c5aca287af27f4aa0378291`; 56 archivos versionados del perfil publicado coinciden con la revisión. El archivo generado por Next no se incorpora al repositorio original. El [parche público](../deploy/elitescout-public/elitescout-public-runtime.patch) se aplica únicamente en una copia de release aislada, seleccionando los archivos según el [manifiesto](../deploy/elitescout-public/public-source-manifest.sha256). Excluye módulos no publicados y todos los datos, variables de entorno y credenciales; no elimina ni modifica las fuentes originales. [Hashes de los cinco cambios](../deploy/elitescout-public/changed-source-sha256.json). El parche se comprobó con `git apply --check` y los cinco archivos resultantes coinciden byte a byte con el despliegue. SHA-256 del parche: `ab29810f205ec9d3a0c529fafa54188e6ce159d74a5c5e59fdeac09be7bd5aee`.

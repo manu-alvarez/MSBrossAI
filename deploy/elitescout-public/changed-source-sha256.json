@@ -1,0 +1,33 @@
+{
+  "repository": "manu-alvarez/MSBrossAI",
+  "base_commit": "ea4fc40ba58bb02b6c5aca287af27f4aa0378291",
+  "tracked_source_exact": 56,
+  "generated_untracked": "next-env.d.ts",
+  "changes": [
+    {
+      "path": "apps/elitescout/src/components/layout/Navbar.tsx",
+      "base_sha256": "268f83c23da7a6abd42bda3b9cc682a52ec861ef24929a529c9b016bfefb54fd",
+      "public_sha256": "bb2c2d69de88c77c629b177e67428de4b4778c491f28f83b3da7770f0816582b"
+    },
+    {
+      "path": "apps/elitescout/src/components/ui/ServiceWorkerRegister.tsx",
+      "base_sha256": "cf01130aa9e0c8c23a754b28caecc0f5aee365022af1604256f3db084f4e19bd",
+      "public_sha256": "679487bb30c7408086ab662fd7288e3f4c9d03f027bfaa844c5cce7d512e061d"
+    },
+    {
+      "path": "apps/elitescout/src/app/layout.tsx",
+      "base_sha256": "a15a734344146e5c966bd6565f793a1b3778f0f8c29e359434d564f3976f6d8a",
+      "public_sha256": "347cc13b1bd3854422e926bae78d933c4db4589221b0506d126748eece2076e5"
+    },
+    {
+      "path": "apps/elitescout/public/manifest.json",
+      "base_sha256": "ed3316a147ea7057dbb8d9f358038e802c47f42c5d3144a071c720eaa432ce57",
+      "public_sha256": "47e61f020e56483a69355a89e12f414452198b97cf9c960e5354eee1f45c7ea1"
+    },
+    {
+      "path": "apps/elitescout/public/sw.js",
+      "base_sha256": "10d7c00370f8821e964eed431a8d6647db835c440bfbefd0d06d2382bb5aff0c",
+      "public_sha256": "fe013dedf525ca582a288f8fcad1ec3ab4df76797ba59ed83a3f3241a8127996"
+    }
+  ]
+}
