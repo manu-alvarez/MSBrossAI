@@ -1,6 +1,6 @@
 const API_ORIGIN='https://api.msbross.me';
 const ORIGINS = new Set(['https://manuelalvarez.dev','https://manu-alvarez.github.io','https://msbross.me',API_ORIGIN]);
-const API_SCOPES=new Set(['gas-station','jartosdto']);
+const API_SCOPES=new Set(['gas-station','jartosdto','lessence']);
 const appAllowed=(origin,app)=>origin!==API_ORIGIN||API_SCOPES.has(app);
 export const SCOPES = Object.freeze({
   'it-english-coach':'Tutor de inglés general e IT: explica, corrige, simula conversaciones y ofrece ejemplos según el nivel; no pide ni trata datos personales, no ejecuta herramientas.',

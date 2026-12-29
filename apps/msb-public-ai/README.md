@@ -66,4 +66,4 @@ Fuentes oficiales:
 
 Pruebas: `node --test worker.test.mjs`, 21/21 offline y sin acceso a APIs reales.
 
-El origen adicional exacto `https://api.msbross.me` admite únicamente scopes `gas-station` y `jartosdto`, con verificación Turnstile del mismo hostname. Status filtra los IDs de ese origen; los demás orígenes y límites no cambian.
+El origen adicional exacto `https://api.msbross.me` admite únicamente scopes `gas-station`, `jartosdto` y `lessence`, con verificación Turnstile del mismo hostname. Status filtra los IDs de ese origen; los demás orígenes y límites no cambian.

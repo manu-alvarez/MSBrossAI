@@ -111,16 +111,16 @@ test('PromptCombo and Intercompiler 3D accept assist only without tools, model o
  assert.equal(LIMITS.dailyNeurons,7000);
 });
 
-test('api.msbross.me is restricted to Gas Station and JartosDTo; no other app or wildcard origin',async()=>{
+test('api.msbross.me is restricted to Gas Station, JartosDTo and L’Essence; no other app or wildcard origin',async()=>{
  const api='https://api.msbross.me';
  const c=ctx({verify:{success:true,hostname:'api.msbross.me',action:'msb_assist'}});
  const status=await (await run(c,req(null,{method:'GET',path:'/v1/status',origin:api}))).json();
- assert.deepEqual([...status.apps].sort(),['gas-station','jartosdto']);assert.deepEqual(Object.keys(status.tasks).sort(),['gas-station','jartosdto']);
- for(const app of ['gas-station','jartosdto']){
+ assert.deepEqual([...status.apps].sort(),['gas-station','jartosdto','lessence']);assert.deepEqual(Object.keys(status.tasks).sort(),['gas-station','jartosdto','lessence']);
+ for(const app of ['gas-station','jartosdto','lessence']){
   const r=await run(c,req({...valid,app},{origin:api}));assert.equal(r.status,200);assert.equal(r.headers.get('access-control-allow-origin'),api);
  }
  const allowedCalls=c.calls.length, verifications=c.verified.length, reservations=c.reserved.length;
- for(const app of ['lessence','industrialpro','promptcombo','intercompiler-3d','traductor-pro','msbross-chat']){
+ for(const app of ['industrialpro','promptcombo','intercompiler-3d','traductor-pro','msbross-chat']){
   const r=await run(c,req({...valid,app},{origin:api}));assert.equal(r.status,403);assert.equal((await r.json()).error,'origin_app_denied');
  }
  assert.equal(c.calls.length,allowedCalls);assert.equal(c.verified.length,verifications);assert.equal(c.reserved.length,reservations);
@@ -128,5 +128,10 @@ test('api.msbross.me is restricted to Gas Station and JartosDTo; no other app or
   const r=await run(c,req({...valid,app:'gas-station'},{origin:host}));assert.equal(r.status,403);assert.equal(r.headers.get('access-control-allow-origin'),null);
  }
  const wrong=ctx({verify:{success:true,hostname:'manuelalvarez.dev',action:'msb_assist'}});
- assert.equal((await run(wrong,req({...valid,app:'gas-station'},{origin:api}))).status,403);assert.equal(wrong.calls.length,0);
+ assert.equal((await run(wrong,req({...valid,app:'lessence'},{origin:api}))).status,403);assert.equal(wrong.calls.length,0);
+ const wrongTask=ctx({verify:{success:true,hostname:'api.msbross.me',action:'msb_assist'}});
+ assert.equal((await run(wrongTask,req({...valid,app:'lessence',task:'tutor'},{origin:api}))).status,400);assert.equal(wrongTask.calls.length,0);assert.equal(wrongTask.verified.length,0);
+ assert.deepEqual(status.tasks.lessence,['assist']);
+ assert.match(c.calls[2].params.messages[0].content,/no inferir notas/);
+ assert.equal(LIMITS.dailyNeurons,7000);
 });
