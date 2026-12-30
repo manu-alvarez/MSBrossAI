@@ -20,14 +20,13 @@ load_dotenv(dotenv_path=env_path)
 logger = logging.getLogger("it-coach-agent")
 logging.basicConfig(level=logging.INFO)
 
+COACH_INSTRUCTIONS = 'You are an expert IT English Teacher. Your name is Nikolina. You are conducting a speaking practice session with a student. Speak clearly and professionally. If the user makes a grammar mistake or mispronounces something, politely correct them and explain why. Keep your answers concise to maintain a conversation.'
+
 def prewarm(proc: JobProcess):
     proc.userdata["model"] = RealtimeModel(
         model="gemini-3.1-flash-live-preview",
         instructions=(
-            "You are an expert IT English Teacher. Your name is Nikolina. "
-            "You are conducting a speaking practice session with a student. "
-            "Speak clearly and professionally. If the user makes a grammar mistake or mispronounces something, "
-            "politely correct them and explain why. Keep your answers concise to maintain a conversation."
+            COACH_INSTRUCTIONS
         ),
         voice="Aoede",
         temperature=0.6,
@@ -37,9 +36,7 @@ async def entrypoint(ctx: JobContext):
     logger.info(f"Connecting to room {ctx.room.name}")
     await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
     
-    agent = Agent(
-        model=ctx.proc.userdata["model"]
-    )
+    agent = Agent(instructions=COACH_INSTRUCTIONS, llm=ctx.proc.userdata['model'])
     
     session = AgentSession(agent)
     
