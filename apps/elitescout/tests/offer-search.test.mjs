@@ -4,7 +4,7 @@ import {mkdtempSync,writeFileSync,rmSync,readFileSync,mkdirSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {extractOffers,merchantUrl,displayedTotal} from "../src/lib/offer-evidence.ts";
-import {reserveCredits} from "../src/lib/search-budget.ts";
+import {reserveCredits,beginSearch} from "../src/lib/search-budget.ts";
 import {searchConfig,tavilyBody,tavilyHeaders,ownerAuthorized} from "../src/lib/search-config.ts";
 const hosts=["store-a.example","store-b.example"];
 const date="2026-12-30T00:00:00Z";
@@ -26,7 +26,7 @@ test("no auto mode or generated answers; caps result and credits",()=>{
 test("persistent cap, absent state and stale lock fail closed",()=>{
   const dir=mkdtempSync(join(tmpdir(),"elite-budget-"));try{
     assert.equal(reserveCredits(dir,1,new Date(date)),false);
-    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:8,monthly:98}));
+    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:8,monthly:998}));
     assert.equal(reserveCredits(dir,2,new Date(date)),true);
     assert.equal(reserveCredits(dir,1,new Date(date)),false);
     assert.equal(reserveCredits(dir,1,new Date("2026-12-31")),false);
@@ -62,4 +62,21 @@ test("owner keyed Free requires attested plan and credential; no public keyless"
   const cfg=searchConfig(env,Date.parse(date));assert.equal(cfg.enabled,true);assert.equal(cfg.siteKey,"");
   assert.equal(searchConfig({...env,ELITESCOUT_TAVILY_PLAN:"paid"},Date.parse(date)).enabled,false);
   assert.equal(searchConfig({...env,ELITESCOUT_TAVILY_KEY:""},Date.parse(date)).enabled,false);
+});
+
+test("Free key has full monthly allowance, no artificial daily limit; one in-flight",()=>{
+  const dir=mkdtempSync(join(tmpdir(),"elite-full-free-"));try{
+    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:100,monthly:999}));
+    const release=beginSearch(dir);assert.ok(release);assert.equal(beginSearch(dir),null);
+    assert.equal(reserveCredits(dir,1,new Date(date),"keyed-free"),true);
+    assert.equal(reserveCredits(dir,1,new Date("2026-12-30T00:01:00Z"),"keyed-free"),false);
+    release();const second=beginSearch(dir);assert.ok(second);second();
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test("standalone direct price only next to matching product heading",()=>{
+ const valid=hit("19,90",0,"# Aurora X100 auriculares\n**19,90 €**");
+ assert.equal(extractOffers([valid],"Aurora X100",hosts,date)[0].price.current,19.9);
+ const reject=hit("19,90",0,"# Aurora X100 auriculares\nDesde\n19,90 €");
+ assert.deepEqual(extractOffers([reject],"Aurora X100",hosts,date),[]);
 });

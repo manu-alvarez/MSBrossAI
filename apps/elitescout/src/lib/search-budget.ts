@@ -14,9 +14,10 @@ export function reserveCredits(dir:string, credits:number, now=new Date(),mode:"
     const day=now.toISOString().slice(0,10), month=day.slice(0,7);
     if(previous.day>day||previous.month>month)return false;
     const daily=(previous.day===day?previous.daily:0)+credits, monthly=(previous.month===month?previous.monthly:0)+credits;
-    if(daily>(mode==="keyless-light"?2:10)||monthly>(mode==="keyless-light"?10:100))return false;
+    if((mode==="keyless-light"&&daily>2)||monthly>(mode==="keyless-light"?10:1000))return false;
+    if(mode==="keyed-free"&&Number.isFinite(previous.lastRequestMs)&&now.getTime()-previous.lastRequestMs<600)return false;
     const tmp=path.join(lock,"usage.json");
-    writeFileSync(tmp,JSON.stringify({version:1,day,month,daily,monthly}),{mode:0o600,flag:"wx"});
+    writeFileSync(tmp,JSON.stringify({version:1,day,month,daily,monthly,lastRequestMs:now.getTime()}),{mode:0o600,flag:"wx"});
     renameSync(tmp,file);
     return true;
   }catch{return false;}
@@ -26,4 +27,11 @@ export function reserveCredits(dir:string, credits:number, now=new Date(),mode:"
 // Unknown upstream billing contract: stop until owner reviews evidence; no query data saved.
 export function blockBudget(dir:string){
   try{writeFileSync(path.join(dir,"blocked"),"Review provider credit contract and plan before re-enabling.\n",{flag:"wx",mode:0o600});}catch{/* existing block or disk failure -> reserve fails if disk unavailable */}
+}
+
+// One in-flight provider request across all processes. No retry/refund on failure.
+export function beginSearch(dir:string):(()=>void)|null{
+ if(!path.isAbsolute(dir))return null;
+ const lock=path.join(dir,"inflight.lock");
+ try{mkdirSync(lock,{mode:0o700});return ()=>{try{rmdirSync(lock);}catch{/* stale lock -> fail closed */}};}catch{return null;}
 }

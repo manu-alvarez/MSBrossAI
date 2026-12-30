@@ -100,6 +100,7 @@ function ResultsContent() {
 
       <section className="glass rounded-2xl p-4 mb-8 space-y-3">
         {config.enabled&&type==="product" ? <>
+          {config.mode==="keyed-free"&&<p className="text-sm text-gold">Tavily Free · cuota compartida de la cuenta (hasta 1.000 créditos/mes), sin cargos ni recargas.</p>}
           {config.mode==="keyless-light"&&<p className="text-sm text-gold">Piloto personal gratuito de uso ligero · hasta 2 créditos/día, 10/mes; disponibilidad limitada.</p>}
           <div className="flex flex-wrap gap-3">
             <label><input type="radio" checked={depth==="basic"} onChange={()=>setDepth("basic")}/> Básica · 1 crédito</label>

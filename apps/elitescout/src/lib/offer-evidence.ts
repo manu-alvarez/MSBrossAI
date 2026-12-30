@@ -34,9 +34,15 @@ export function extractOffers(hits:MerchantHit[], query:string, domains:string[]
       const row=lines[i].replace(/\*\*/g,"");
       if(row.length>220)continue;
       if(/\b(?:antes|anterior|pvp|ahorra|descuento|cuota|mes|mensual|financia|desde|hasta|entre|por unidad|sin iva|sin impuestos|envio|gastos|transporte|agotado|no disponible|similar|recomendad|usad|reacondicionad|segunda mano)\b/i.test(clean(row)))continue;
-      if(!/^(?:precio(?: actual| final| de venta| oferta)?|oferta|ahora)\s*[:–-]?\s*(?:\d)/i.test(clean(row)))continue;
+      const labelled=/^(?:precio(?: actual| final| de venta| oferta)?|oferta|ahora)\s*[:–-]?\s*(?:\d)/i.test(clean(row));
+      // A standalone exact amount is also direct evidence when immediately below a matching product heading.
+      // Do not admit unrelated recommendations, prices starting from, strike-through or financing.
+      const heading=lines.slice(Math.max(0,i-2),i).find(l=>/^#{1,2}\s/.test(l)&&qt.every(t=>tokens(l).includes(t)));
+      const standalone=Boolean(heading)&&/^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{2})?\s*(?:€|EUR)\s*(?:IVA incluido)?\s*$/i.test(row);
+      if(!labelled&&!standalone)continue;
+      if(standalone&&lines.slice(Math.max(0,i-2),i).some(l=>/\b(?:antes|anterior|pvp|ahorra|descuento|cuota|mensual|financia|desde|hasta|agotado|no disponible)\b/i.test(clean(l))))continue;
       const matches=[...row.matchAll(pricePattern)]; if(matches.length!==1)continue;
-      if(!/^(?:precio(?: actual| final| de venta| oferta)?|oferta|ahora)\s*[:–-]?\s*(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{2})?\s*(?:€|EUR)\s*(?:IVA incluido)?\s*$/i.test(row))continue;
+      if(labelled&&!/^(?:precio(?: actual| final| de venta| oferta)?|oferta|ahora)\s*[:–-]?\s*(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{2})?\s*(?:€|EUR)\s*(?:IVA incluido)?\s*$/i.test(row))continue;
       // Exact title token coverage in nearby heading: not a recommendation elsewhere on a product page.
       const adjacent=lines.slice(Math.max(0,i-5),i).join(" ");
       const adjacentTokens=tokens(adjacent);

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { extractOffers } from "@/lib/offer-evidence";
-import { reserveCredits,blockBudget } from "@/lib/search-budget";
+import { reserveCredits,blockBudget,beginSearch } from "@/lib/search-budget";
 import { searchConfig,tavilyBody,tavilyHeaders,ownerAuthorized } from "@/lib/search-config";
 import type {SearchResponse} from "@/types/schema";
 
@@ -15,6 +15,7 @@ export async function POST(req:NextRequest){
   const cfg=searchConfig();
   if(!cfg.enabled)return response(503,"Búsqueda automática no disponible: no hay proveedor Free verificado. Puedes consultar los enlaces externos mientras se restablece el proveedor.");
   if(cfg.ownerMode?!ownerAuthorized(req.headers,process.env,true):req.headers.get("origin")!=="https://api.msbross.me")return response(403,"Origen o identidad no permitidos.");
+  let finish:(()=>void)|null=null;
   try {
     if(!req.headers.get("content-type")?.startsWith("application/json")||Number(req.headers.get("content-length")||0)>6000)return response(400,"Formato no válido.");
     const input=await req.text();
@@ -26,6 +27,8 @@ export async function POST(req:NextRequest){
     const verified=await verification.json();
     if(!verification.ok||verified.success!==true||verified.action!=="elite_search"||verified.hostname!=="api.msbross.me")return response(403,"Verificación no válida.");
     }
+    finish=beginSearch(process.env.ELITESCOUT_BUDGET_DIR!);
+    if(!finish)return response(429,"Ya hay una búsqueda en curso. Espera a que termine.");
     const credits=body.depth==="advanced"?2:1;
     if(!reserveCredits(process.env.ELITESCOUT_BUDGET_DIR!,credits,new Date(),cfg.mode))return response(429,"Límite Free de EliteScout agotado o contador no disponible. Sin cobros ni reintentos.");
     const start=Date.now();
@@ -37,4 +40,5 @@ export async function POST(req:NextRequest){
     const data:SearchResponse={products,layers:[{layer:1,status:"done",resultCount:result.results.length},{layer:2,status:"done",resultCount:products.length},{layer:3,status:"idle",resultCount:0}],totalResults:products.length,query,searchTime:Date.now()-start,coupons:[]};
     return NextResponse.json({success:true,data},{headers:{"Cache-Control":"no-store"}});
   }catch{return response(503,"Búsqueda no disponible. No se realizó ningún reintento automático.");}
+  finally{finish?.();}
 }
