@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,writeFileSync,rmSync,readFileSync,mkdirSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {extractOffers,merchantUrl,displayedTotal} from "../src/lib/offer-evidence.ts";
+import {reserveCredits} from "../src/lib/search-budget.ts";
+import {searchConfig,tavilyBody,tavilyHeaders} from "../src/lib/search-config.ts";
+const hosts=["store-a.example","store-b.example"];
+const date="2026-12-30T00:00:00Z";
+const hit=(price,store=0,raw)=>({title:"Aurora X100 auriculares",url:`https://${hosts[store]}/p/x100?utm_source=fixture`,raw_content:raw||`# Aurora X100 auriculares\nPrecio actual: ${price} €\n`});
+test("original merchant evidence sorted, URL dedup and explicit total only",()=>{
+  const results=extractOffers([hit("29,90",0),hit("24,90",1,"# Aurora X100 auriculares\nPrecio: 24,90 €\nTotal con envío e impuestos incluidos: 30,00 €"),hit("29,90",0)],"Aurora X100",hosts,date);
+  assert.equal(results.length,2);assert.equal(results[0].price.current,24.9);assert.equal(displayedTotal(results[0]),30);assert.equal(displayedTotal(results[1]),null);assert.equal(results[0].source.scrapedAt,date);assert.equal(results[0].source.evidence.priceText,"Precio: 24,90 €");assert.equal(results[0].source.url,"https://store-b.example/p/x100");
+});
+test("reject summary, old price, financing, wrong model, ambiguity, malicious URL",()=>{
+  const bad=[{...hit("10"),raw_content:null,content:"Precio: 10 €"},hit("10",0,"# Aurora X100\nPrecio antes: 10 €"),hit("10",0,"# Aurora X100\nPrecio: 10 €/mes"),hit("10",0,"# Otro Z999\nPrecio: 10 €"),hit("10",0,"# Aurora X100\nPrecio: 10 €\nPrecio: 12 €"),{...hit("10"),url:"https://store-a.example.evil.test/p/x100"}];
+  assert.deepEqual(extractOffers(bad,"Aurora X100",hosts,date),[]);assert.equal(merchantUrl("http://store-a.example/p/x100",hosts),null);
+  assert.deepEqual(extractOffers([hit("19"),hit("20")],"Aurora X100",hosts,date),[]);
+});
+test("no auto mode or generated answers; caps result and credits",()=>{
+  assert.equal(tavilyBody("Aurora","basic",hosts).max_results,12);
+  const a=tavilyBody("Aurora","advanced",hosts);assert.equal(a.max_results,20);assert.equal(a.auto_parameters,false);assert.equal(a.include_answer,false);
+  assert.equal(searchConfig({},Date.parse(date)).enabled,false);
+});
+test("persistent cap, absent state and stale lock fail closed",()=>{
+  const dir=mkdtempSync(join(tmpdir(),"elite-budget-"));try{
+    assert.equal(reserveCredits(dir,1,new Date(date)),false);
+    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:8,monthly:98}));
+    assert.equal(reserveCredits(dir,2,new Date(date)),true);
+    assert.equal(reserveCredits(dir,1,new Date(date)),false);
+    assert.equal(reserveCredits(dir,1,new Date("2026-12-31")),false);
+    assert.equal(reserveCredits(dir,1,new Date("2027-01-01")),true);
+    assert.equal(JSON.parse(readFileSync(join(dir,"usage.json"),"utf8")).monthly,1);
+    mkdirSync(join(dir,"reservation.lock"));assert.equal(reserveCredits(dir,1,new Date("2027-01-01")),false);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test("explicit keyless light: never sends existing key, never falls back, separate lower cap",()=>{
+  const header=tavilyHeaders("keyless-light","fixture-not-a-real-key");
+  assert.equal(header["X-Tavily-Access-Mode"],"keyless");assert.equal(header.Authorization,undefined);
+  assert.throws(()=>tavilyHeaders("keyed-free"));
+  const dir=mkdtempSync(join(tmpdir(),"elite-light-"));try{
+    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:0,monthly:8}));
+    assert.equal(reserveCredits(dir,2,new Date(date),"keyless-light"),true);
+    assert.equal(reserveCredits(dir,1,new Date(date),"keyless-light"),false);
+    assert.equal(reserveCredits(dir,1,new Date("2026-12-31"),"keyless-light"),false);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

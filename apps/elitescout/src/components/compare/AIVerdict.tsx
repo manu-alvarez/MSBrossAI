@@ -19,7 +19,7 @@ export function AIVerdict({ verdict, reasons, isLoading }: AIVerdictProps) {
         <div className="flex items-center gap-2">
           <div className="w-5 h-5 border-2 border-cyan/30 border-t-cyan rounded-full animate-spin" />
           <span className="text-sm text-cyan font-medium">
-            Analizando con IA...
+            Comparando importes…
           </span>
         </div>
         <div className="space-y-2">
@@ -39,9 +39,9 @@ export function AIVerdict({ verdict, reasons, isLoading }: AIVerdictProps) {
     >
       <GlassCard variant="cyan" className="space-y-4">
         <div className="flex items-center gap-2">
-          <span className="text-cyan text-lg">🤖</span>
+          <span className="text-cyan text-lg">⚖️</span>
           <h3 className="text-sm font-semibold text-cyan">
-            Veredicto del Análisis IA
+            Resultado de la comparación
           </h3>
         </div>
 

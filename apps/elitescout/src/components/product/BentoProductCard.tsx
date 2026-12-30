@@ -75,7 +75,7 @@ export function BentoProductCard({ product, index, isSelected, onAnalyze }: Bent
               {product.source.name}
             </span>
           </div>
-          <OpportunityBadge score={product.opportunityScore} size={isElite ? "md" : "sm"} />
+          {!product.source.evidence&&<OpportunityBadge score={product.opportunityScore} size={isElite ? "md" : "sm"} />}
         </div>
 
         {/* Price Block */}
@@ -154,7 +154,7 @@ export function BentoProductCard({ product, index, isSelected, onAnalyze }: Bent
         </div>
 
         {/* Trend Chart */}
-        {product.price.current > 0 && !product.isTravelPack && (
+        {product.price.current > 0 && !product.isTravelPack && (product.price.historical?.length??0)>1 && (
           <div className="flex-1 w-full min-h-[50px] relative my-2">
             <TrendChart
               currentPrice={product.price.current}
@@ -167,6 +167,11 @@ export function BentoProductCard({ product, index, isSelected, onAnalyze }: Bent
           </div>
         )}
 
+        {product.source.evidence&&<div className="text-xs text-white/60 space-y-1 mb-2">
+          <p>{product.source.evidence.priceText}</p>
+          <p>{product.source.evidence.total===null?"Total/envío no confirmado":product.source.evidence.totalText}</p>
+          <p>Consultado: {new Date(product.source.scrapedAt).toLocaleString("es-ES")}</p>
+        </div>}
         {/* Actions */}
         <div className="flex items-center gap-2 mt-auto z-10 pt-3 border-t border-white/[0.04]">
           <button
@@ -177,7 +182,7 @@ export function BentoProductCard({ product, index, isSelected, onAnalyze }: Bent
                 : "bg-[#22d3ee]/10 text-[#22d3ee] hover:bg-[#22d3ee]/20 border border-[#22d3ee]/15"
             }`}
           >
-            Analizar Deal
+            {isSelected?"Quitar":"Comparar"}
           </button>
           <a
             href={product.source.url}

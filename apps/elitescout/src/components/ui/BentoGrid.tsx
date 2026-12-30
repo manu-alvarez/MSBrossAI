@@ -17,7 +17,7 @@ export function BentoGrid({ products, selectedIds, onAnalyze }: BentoGridProps) 
   if (products.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[250px]">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[minmax(290px,auto)]">
       {products.map((product, index) => {
         const isElite = (product as any).isElite === true;
 

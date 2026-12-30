@@ -22,6 +22,7 @@ export interface ProductSource {
   url: string;
   layer: 1 | 2 | 3;
   scrapedAt: string;
+  evidence?: {priceText:string;total:number|null;totalText?:string;confidence:"source-text"};
 }
 
 /** Core product entity */
@@ -38,7 +39,7 @@ export interface Product {
   shipping: {
     cost: number | null;
     estimatedDays: number | null;
-    hiddenFees: number;
+    hiddenFees: number | null;
   };
   source: ProductSource;
   ratings: {

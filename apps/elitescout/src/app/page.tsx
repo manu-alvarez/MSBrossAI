@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import {useRouter} from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SearchBar } from "@/components/search/SearchBar";
 import { TravelSearchForm } from "@/components/search/TravelSearchForm";
@@ -14,6 +15,7 @@ const CATEGORIES = [
 ];
 
 export default function HomePage() {
+  const router=useRouter();
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"product" | "travel">("product");
   const [providerNotice,setProviderNotice] = useState("");
@@ -23,8 +25,7 @@ export default function HomePage() {
   const handleSearch = (customQuery?: string) => {
     const term = (customQuery || query).trim();
     if (!term) return;
-    setExternalLinks([{label:"Google Shopping",url:google(term,true)},{label:"Búsqueda web de precios",url:google(term+" precio oferta")}]);
-    setProviderNotice("Abre una fuente y añade sus ofertas verificadas al comparador. No se consultan proveedores automáticamente.");
+    router.push("/results?q="+encodeURIComponent(term));
   };
   const handleTravelSearch = (data: {origin:string;destination:string;mode:"plane"|"train"|"car";departDate:string;returnDate:string;adults:number;children:number;infants:number;tripType:"roundtrip"|"oneway"}) => {
     const mode = data.mode==="plane"?"vuelos":data.mode==="train"?"trenes":"viaje en coche";
@@ -53,7 +54,7 @@ export default function HomePage() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
           </span>
-          Comparación de ofertas
+          Búsqueda y comparación de ofertas
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6">
@@ -62,12 +63,11 @@ export default function HomePage() {
         </h1>
         
         <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-          Compara ofertas aportadas y sus costes reales. La búsqueda automática y los análisis externos están pendientes de fuentes públicas verificadas.
+          Busca productos en comercios, compara precios observados y consulta su fuente original. El precio final se confirma siempre en la tienda.
         </p>
       </motion.div>
 
-      <ManualComparison />
-      <p className="w-full max-w-4xl z-10 mb-4 text-center text-sm text-text-secondary">Busca en fuentes externas y compara el coste final introducido por ti. No se muestran ofertas simuladas.</p>
+
       {providerNotice && <p role="status" className="w-full max-w-4xl z-10 mb-4 text-center text-sm text-gold">{providerNotice}</p>}
       {externalLinks.length > 0 && <section className="w-full max-w-4xl z-10 rounded-2xl border border-gold/20 p-4 mb-6" aria-label="Fuentes externas">
         <h2 className="font-bold text-gold mb-3">Fuentes de búsqueda</h2>
@@ -127,6 +127,7 @@ export default function HomePage() {
         </AnimatePresence>
       </div>
 
+      <ManualComparison />
       {/* ═══ FAMILY MODE — Dedicated Premium Banner ═══ */}
       <motion.div
         className="w-full max-w-6xl z-10 mb-14"

@@ -125,7 +125,7 @@ function shippingEfficiency(product: Product): number {
   }
 
   // Hidden fees penalty
-  score -= product.shipping.hiddenFees * 10;
+  score -= (product.shipping.hiddenFees ?? 0) * 10;
 
   // Fast delivery bonus
   if (product.shipping.estimatedDays !== null) {

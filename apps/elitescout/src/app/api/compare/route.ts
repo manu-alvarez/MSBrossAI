@@ -14,8 +14,9 @@ function knownPrice(p: CompareRequest["products"][number]): NumericValue {
   return Number.isFinite(p.price.current) && p.price.current > 0 ? p.price.current : null;
 }
 function knownShipping(p: CompareRequest["products"][number]): NumericValue {
+  if(p.source?.evidence){const total=p.source.evidence.total;return Number.isFinite(total)&&total!==null&&knownPrice(p)!==null&&total>=p.price.current?total-p.price.current:null;}
   const {cost, hiddenFees} = p.shipping;
-  return typeof cost === "number" && Number.isFinite(cost) && cost >= 0 && Number.isFinite(hiddenFees) && hiddenFees >= 0 ? cost + hiddenFees : null;
+  return typeof cost === "number" && Number.isFinite(cost) && cost >= 0 && typeof hiddenFees === "number" && Number.isFinite(hiddenFees) && hiddenFees >= 0 ? cost + hiddenFees : null;
 }
 function knownTotal(p: CompareRequest["products"][number]): NumericValue {
   const price = knownPrice(p), shipping = knownShipping(p);
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
       values: Object.fromEntries(products.map(p => [p.id, p.ratings.sentiment ? `${p.ratings.sentiment.positive}% positivo` : "N/D"])),
       winnerId: selectWinner(sentimentEntries, "max"),
     });
-    matrix.push({
+    if(products.every(p=>!p.source.evidence))matrix.push({
       metric: "Puntuación Oportunidad (orientativa)",
       values: Object.fromEntries(products.map(p => [p.id, `${p.opportunityScore}/100`])),
       winnerId: selectWinner(products.map(p => [p.id, p.opportunityScore]), "max"),

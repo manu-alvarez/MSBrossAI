@@ -11,6 +11,8 @@ import { LayerIndicator } from "@/components/ui/LayerIndicator";
 import { ComparisonTable } from "@/components/compare/ComparisonTable";
 import { AIVerdict } from "@/components/compare/AIVerdict";
 import { CouponCard } from "@/components/ui/CouponCard";
+import { SearchVerification } from "@/components/search/SearchVerification";
+import { displayedTotal } from "@/lib/offer-evidence";
 
 function ResultsContent() {
   const searchParams = useSearchParams();
@@ -28,6 +30,7 @@ function ResultsContent() {
     isLoading,
     error,
     executeSearch,
+    config,
   } = useSearch({
     initialQuery,
     type,
@@ -46,7 +49,11 @@ function ResultsContent() {
     canCompare,
   } = useCompare();
 
-  const [sortBy, setSortBy] = useState<"score" | "price" | "rating">("score");
+  const [sortBy, setSortBy] = useState<"total" | "price">("price");
+  const [depth,setDepth]=useState<"basic"|"advanced">("basic");
+  const [consent,setConsent]=useState(false);
+  const [token,setToken]=useState("");
+  const [attempt,setAttempt]=useState(0);
   const [showComparison, setShowComparison] = useState(false);
 
   // Sort products
@@ -56,11 +63,8 @@ function ResultsContent() {
     switch (sortBy) {
       case "price":
         return sorted.sort((a, b) => a.price.current - b.price.current);
-      case "rating":
-        return sorted.sort((a, b) => (b.ratings.score ?? 0) - (a.ratings.score ?? 0));
-      case "score":
-      default:
-        return sorted.sort((a, b) => b.opportunityScore - a.opportunityScore);
+      case "total":
+        return sorted.sort((a,b)=>(displayedTotal(a)??Infinity)-(displayedTotal(b)??Infinity)||a.price.current-b.price.current);
     }
   }, [results?.products, sortBy]);
 
@@ -69,9 +73,12 @@ function ResultsContent() {
     [selectedProducts]
   );
 
-  const handleSearch = () => {
-    executeSearch();
+  const handleSearch = async () => {
+    if(!token||!consent||!config.enabled||isLoading||type!=="product")return;
+    clearSelection();setShowComparison(false);
+    const t=token;setToken("");
     router.replace(`/results?q=${encodeURIComponent(query)}`);
+    await executeSearch(depth,t,consent);setAttempt(a=>a+1);
   };
 
   const handleCompare = () => {
@@ -91,6 +98,25 @@ function ResultsContent() {
         />
       </div>
 
+      <section className="glass rounded-2xl p-4 mb-8 space-y-3">
+        {config.enabled&&type==="product" ? <>
+          {config.mode==="keyless-light"&&<p className="text-sm text-gold">Piloto gratuito de uso ligero · hasta 2 créditos/día, 10/mes; disponibilidad limitada.</p>}
+          <div className="flex flex-wrap gap-3">
+            <label><input type="radio" checked={depth==="basic"} onChange={()=>setDepth("basic")}/> Básica · 1 crédito</label>
+            <label><input type="radio" checked={depth==="advanced"} onChange={()=>setDepth("advanced")}/> Profunda · 2 créditos</label>
+          </div>
+          <label className="block text-sm"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> Acepto enviar esta consulta de producto a Tavily. No incluyas datos personales.</label>
+          {consent&&<SearchVerification siteKey={config.siteKey} onToken={setToken} attempt={attempt}/>}
+          <button type="button" disabled={!token||!consent||isLoading||!query.trim()} onClick={handleSearch} className="rounded-xl bg-gold/20 px-4 py-2 text-gold disabled:opacity-40">{isLoading?"Buscando…":"Buscar ofertas"}</button>
+          <p className="text-xs text-text-secondary">Solo precios EUR identificados en el texto de comercios; no confirmamos stock, envío ni precio de caja.</p>
+        </>:<p role="status">Búsqueda automática no disponible para esta consulta. No se han inventado ofertas.</p>}
+        <div className="flex flex-wrap gap-3 text-cyan text-sm">
+          <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query,tbm:"shop"})}>Google Shopping ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query+" precio oferta"})}>Buscar en la web ↗</a>
+          <a href="/app/elitescout/">Comparar manualmente</a>
+        </div>
+      </section>
+      {results&&<p className="text-sm mb-5 text-text-secondary">{results.products.length===0?"No se encontraron precios con evidencia suficiente. Consulta las fuentes externas.":"Precios observados en la fuente; el total se muestra solo si consta explícitamente. Los importes sin total no ganan una comparación de costes completos."}</p>}
       {/* Layer Status + Sort Controls */}
       {results && (
         <motion.div
@@ -115,7 +141,7 @@ function ResultsContent() {
           <div className="flex items-center gap-3">
             {/* Sort */}
             <div className="flex items-center gap-1.5">
-              {(["score", "price", "rating"] as const).map((s) => (
+              {(["price","total"] as const).map((s) => (
                 <button
                   key={s}
                   onClick={() => setSortBy(s)}
@@ -125,7 +151,7 @@ function ResultsContent() {
                       : "text-text-muted hover:text-text-secondary"
                   }`}
                 >
-                  {{ score: "Oportunidad", price: "Precio", rating: "Rating" }[s]}
+                  {{ price:"Precio",total:"Total conocido" }[s]}
                 </button>
               ))}
             </div>
@@ -226,6 +252,7 @@ function ResultsContent() {
       ) : (
         <BentoGrid
           products={sortedProducts}
+          selectedIds={selectedIds}
           onAnalyze={toggleProduct}
         />
       )}
@@ -238,7 +265,7 @@ function ResultsContent() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
         >
-          💡 Selecciona 2-4 productos para compararlos con IA
+          💡 Selecciona 2-4 productos para comparar sus importes
         </motion.p>
       )}
     </div>
