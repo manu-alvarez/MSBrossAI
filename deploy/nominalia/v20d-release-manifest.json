@@ -1,0 +1,15 @@
+{
+  "release": "2026.12.30.20d",
+  "state": "prepared_not_deployed_to_nominalia",
+  "parent": "f904ba5559284dab20250a4f85a7ad169101a4b4",
+  "cards": 55,
+  "files": {
+    "catalogo.json": "c4cc8a7e411320772ec6812db8063896189ca4b38e1227963546dc648d8126b6",
+    "index.html": "ecffdb87b364901b343c04f51c194182575b7fadc1bf91dc429ed7596df6d86a",
+    "livekit-nikolina/index.html": "16d0b48cc5fd7d9d1ce97de8b91d7f427ce34b04b195fa00fe44605525f6aae9"
+  },
+  "zip_sha256": "3443ad66eee9e3fd317e0c7d5dada89d640a927340cbf09631d1445eea4a6309",
+  "removed_catalog_id": 44,
+  "preserved_original_repo": "Mequi3D",
+  "tarot_targets": "Original GitHub Pages until verified Nominalia copies"
+}
