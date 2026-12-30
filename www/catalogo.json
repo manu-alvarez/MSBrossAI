@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.20g",
+  "version": "2026.12.30.20h",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -1707,8 +1707,8 @@
         "paletteVerified": true,
         "stage": "partial"
       },
-      "target": "https://manuelalvarez.dev/logisearch/",
-      "alternative": "https://msbross.me/apps/logisearch/",
+      "target": "https://msbross.me/app/logisearch/",
+      "alternative": "https://manuelalvarez.dev/logisearch/",
       "features": [
         "Análisis IA",
         "Comparación de tarifas",
@@ -1720,7 +1720,7 @@
       "repo": "LogiSearch",
       "version": null,
       "existing": true,
-      "verification": "Calculadora CBM con plano escalado, altura/puerta/carga útil y distribución de pallets; Tavily y catálogo UE disponibles. Tracking de transportistas no certificado.",
+      "verification": "Calculadora CBM con plano escalado, altura/puerta/carga útil y distribución de pallets. Backend Free: IA texto/imágenes y Tavily configurados, CORS comprobado en ambos dominios; exportación PDF reparada. Tracking de transportistas no certificado; modo personal en la versión original.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {

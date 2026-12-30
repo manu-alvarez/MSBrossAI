@@ -1,0 +1,386 @@
+{
+  "release": "2026.12.30.20h",
+  "status": "deployed_verified",
+  "previous_release": "2026.12.30.20g",
+  "count": 36,
+  "source_portfolio_commit": "3b924a3acfdecd2a50cbfc662e6a399c2bcad4e2",
+  "original_pages_pdf_repair_commit": "ff47058682fc911dfef07d329df0cfd97edf918d",
+  "worker_version": "e826a3b1-066a-4e3f-b24f-d5069b2623b9",
+  "source_mirror_zip_sha256": "d9de15db64a15c92a8f00940f083d1a148f9d2817bb05c610358000b6fb1456d",
+  "zip_sha256": "39733ebc05937cedf48112164a3f51ee093fc838b741d7dda8cccff807285aa7",
+  "verified_at": "2026-12-30T18:54:46.059927+00:00",
+  "files": [
+    {
+      "path": "app/logisearch/assets/index-C1gtAoXh.css",
+      "bytes": 6270,
+      "sha256": "4b7d37eed539757a5102a1dbc87829590dfbcabde32159f3841b1be3b02670b9",
+      "source_path": "assets/index-C1gtAoXh.css",
+      "source_sha256": "4b7d37eed539757a5102a1dbc87829590dfbcabde32159f3841b1be3b02670b9",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-300-normal-BVlfKGgI.woff2",
+      "bytes": 23916,
+      "sha256": "be0276550393a72b94d673505567dceba801511d5e1ca5a87793190dc5d5a6ca",
+      "source_path": "assets/inter-latin-300-normal-BVlfKGgI.woff2",
+      "source_sha256": "be0276550393a72b94d673505567dceba801511d5e1ca5a87793190dc5d5a6ca",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "bytes": 23664,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "source_path": "assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "source_sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-500-normal-Cerq10X2.woff2",
+      "bytes": 24272,
+      "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "source_path": "assets/inter-latin-500-normal-Cerq10X2.woff2",
+      "source_sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-600-normal-LgqL8muc.woff2",
+      "bytes": 24452,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+      "source_path": "assets/inter-latin-600-normal-LgqL8muc.woff2",
+      "source_sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-700-normal-Yt3aPRUw.woff2",
+      "bytes": 24356,
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+      "source_path": "assets/inter-latin-700-normal-Yt3aPRUw.woff2",
+      "source_sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-800-normal-BYj_oED-.woff2",
+      "bytes": 24400,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d",
+      "source_path": "assets/inter-latin-800-normal-BYj_oED-.woff2",
+      "source_sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-ext-300-normal-CPgO9Ksf.woff2",
+      "bytes": 35880,
+      "sha256": "b11def546ac052fad7993e39c53801b55af99b0fd51a9ac0e72884b5c3fcaa3f",
+      "source_path": "assets/inter-latin-ext-300-normal-CPgO9Ksf.woff2",
+      "source_sha256": "b11def546ac052fad7993e39c53801b55af99b0fd51a9ac0e72884b5c3fcaa3f",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-ext-400-normal-C1nco2VV.woff2",
+      "bytes": 35000,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9",
+      "source_path": "assets/inter-latin-ext-400-normal-C1nco2VV.woff2",
+      "source_sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-ext-500-normal-CV4jyFjo.woff2",
+      "bytes": 36024,
+      "sha256": "2c6fbc42d315528beb06c1096df45487bf4186c4b78b8111d12c9c951f8acca2",
+      "source_path": "assets/inter-latin-ext-500-normal-CV4jyFjo.woff2",
+      "source_sha256": "2c6fbc42d315528beb06c1096df45487bf4186c4b78b8111d12c9c951f8acca2",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-ext-600-normal-D2bJ5OIk.woff2",
+      "bytes": 36260,
+      "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf",
+      "source_path": "assets/inter-latin-ext-600-normal-D2bJ5OIk.woff2",
+      "source_sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-ext-700-normal-Ca8adRJv.woff2",
+      "bytes": 36244,
+      "sha256": "143f9504f1377012aa3e39c90c4354ef429cb0494b9ac0e1437f1a81e5412236",
+      "source_path": "assets/inter-latin-ext-700-normal-Ca8adRJv.woff2",
+      "source_sha256": "143f9504f1377012aa3e39c90c4354ef429cb0494b9ac0e1437f1a81e5412236",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/assets/inter-latin-ext-800-normal-DZJjya6U.woff2",
+      "bytes": 36128,
+      "sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e",
+      "source_path": "assets/inter-latin-ext-800-normal-DZJjya6U.woff2",
+      "source_sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/logo.svg",
+      "bytes": 843,
+      "sha256": "36875eb4fef90cff3c486fd10b4c992566829200e7ac772471f971d72e3564ba",
+      "source_path": "logo.svg",
+      "source_sha256": "36875eb4fef90cff3c486fd10b4c992566829200e7ac772471f971d72e3564ba",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/pwa-192x192.svg",
+      "bytes": 800,
+      "sha256": "e5893fb0c097121e279fcc16361b26d73e11a4a6d2c32a3f0bbdf5c2beacd922",
+      "source_path": "pwa-192x192.svg",
+      "source_sha256": "e5893fb0c097121e279fcc16361b26d73e11a4a6d2c32a3f0bbdf5c2beacd922",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/cbm-planner.module.js",
+      "bytes": 9836,
+      "sha256": "737f180109c61a1b36443f0da1b20db9192b197f28a92e5c6529df3d11b30fbe",
+      "source_path": "release-v3/cbm-planner.mjs",
+      "source_sha256": "737f180109c61a1b36443f0da1b20db9192b197f28a92e5c6529df3d11b30fbe",
+      "modified": false,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/datasets.module.js",
+      "bytes": 5384,
+      "sha256": "5caf25df116a5285435e35a950d1ba46f6a8aed21f40d4e41837dbe898e04a2f",
+      "source_path": "release-v3/datasets.mjs",
+      "source_sha256": "5caf25df116a5285435e35a950d1ba46f6a8aed21f40d4e41837dbe898e04a2f",
+      "modified": false,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/grounding.module.js",
+      "bytes": 1822,
+      "sha256": "21baec7147b2164eb71c74c4c49da1b5ffeefaf576dc6cc9207bb53ce650e0f3",
+      "source_path": "release-v3/grounding.mjs",
+      "source_sha256": "21baec7147b2164eb71c74c4c49da1b5ffeefaf576dc6cc9207bb53ce650e0f3",
+      "modified": false,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/history-store.module.js",
+      "bytes": 3048,
+      "sha256": "8927274eba8cb3fce0d1630aa37d6e101c53c012065c2eaf2ddd49e49ffabadc",
+      "source_path": "release-v3/history-store.mjs",
+      "source_sha256": "8927274eba8cb3fce0d1630aa37d6e101c53c012065c2eaf2ddd49e49ffabadc",
+      "modified": false,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/html2canvas-BIoTnTrf.js",
+      "bytes": 199591,
+      "sha256": "9f79000eed62f6cc0edfb68e0d16c5794b1a08e35d35691ac55cfa5d67503ff5",
+      "source_path": "release-v3/html2canvas-BIoTnTrf.js",
+      "source_sha256": "1ed1b3cf14605a465c3664097a833fb329b798e3b097a6d31b37d924629c59bb",
+      "modified": true,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/image-prompt.module.js",
+      "bytes": 1294,
+      "sha256": "f24017c903fab2df50749607a250d22a4f5241a5aff11e7236aea5d47b1e20a1",
+      "source_path": "release-v3/image-prompt.mjs",
+      "source_sha256": "f24017c903fab2df50749607a250d22a4f5241a5aff11e7236aea5d47b1e20a1",
+      "modified": false,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/index-logisearch-premium.js",
+      "bytes": 1294985,
+      "sha256": "9a1ab50db7766727027b3de37baf392d5b0052d9a4c7261069b51071a038dd85",
+      "source_path": "release-v3/index-logisearch-premium.js",
+      "source_sha256": "9d9a8f9c30412bd51f44213d4312cdcf56668738911e7966123aa79b6442f1c6",
+      "modified": true,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/index.es-CjtzqHxI.js",
+      "bytes": 151408,
+      "sha256": "9af5e78d7bfe8a77dc090c48a2222fd4236c91b4a8f300b0d33ac827df1e97a8",
+      "source_path": "release-v3/index.es-CjtzqHxI.js",
+      "source_sha256": "a1926173165d087b171c3e64a2a4cfe78b6a863ca9f624aed73c0ae91d955fe7",
+      "modified": true,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/logisearch-gateway-client.js",
+      "bytes": 6123,
+      "sha256": "cc8c81208931ebdceb7597376192cee13675728b682e13ad9b71ad70e50ecc78",
+      "source_path": "release-v3/logisearch-gateway-client.js",
+      "source_sha256": "895acec38630cc683e211e87cb3a9863dc7afc202db19f7b39bfffdb859c5df7",
+      "modified": true,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/ls-premium.css",
+      "bytes": 19202,
+      "sha256": "16472c783dadd85d8013829aa85ffefb91b202bbc7bcf6c3bc6639a84f085c08",
+      "source_path": "release-v3/ls-premium.css",
+      "source_sha256": "16472c783dadd85d8013829aa85ffefb91b202bbc7bcf6c3bc6639a84f085c08",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/ls-route-art.svg",
+      "bytes": 1905,
+      "sha256": "83c2576b570856c2bae7c27279fdac0917bcd71fbb01a8c9de4b6263808426ce",
+      "source_path": "release-v3/ls-route-art.svg",
+      "source_sha256": "83c2576b570856c2bae7c27279fdac0917bcd71fbb01a8c9de4b6263808426ce",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/personal-text.module.js",
+      "bytes": 3045,
+      "sha256": "8dfbc724021368fc05af93c2fa0379b62864e435faca3443ebc4b2216b64a380",
+      "source_path": "release-v3/personal-text.mjs",
+      "source_sha256": "8dfbc724021368fc05af93c2fa0379b62864e435faca3443ebc4b2216b64a380",
+      "modified": false,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/purify.es-BHEQZ2W4.js",
+      "bytes": 23739,
+      "sha256": "05c041cfaa2418a0234511ff383e25b5350cf057b5276436ecee9e8b2037fe13",
+      "source_path": "release-v3/purify.es-BHEQZ2W4.js",
+      "source_sha256": "05c041cfaa2418a0234511ff383e25b5350cf057b5276436ecee9e8b2037fe13",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/saved.module.js",
+      "bytes": 4150,
+      "sha256": "b3bd12ed9515398565c451bd26eb4d6e65d78bfbae0aed442a96cdaf5c0c84d0",
+      "source_path": "release-v3/saved.mjs",
+      "source_sha256": "7f087473816e2e3bc397a774362c9d31ab5b694baeb1cbf32696cd7881dd07cf",
+      "modified": true,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/release-v3/text-only.module.js",
+      "bytes": 3991,
+      "sha256": "10166df3e195f7789358a4c4e107d261fcbb44cd90a3e6cbd9c301d4decd0c79",
+      "source_path": "release-v3/text-only.mjs",
+      "source_sha256": "53be0aa0009f3ea1cc3ad283e51c5b6d786ce728c941da974767db3b85d4b432",
+      "modified": true,
+      "rename": true,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/runtime-config.js",
+      "bytes": 150,
+      "sha256": "c2227ecab95020daa804099bf1f1caebb79b63f64e0b737ff89eb6dfe3ff21a7",
+      "source_path": "runtime-config.js",
+      "source_sha256": "c2227ecab95020daa804099bf1f1caebb79b63f64e0b737ff89eb6dfe3ff21a7",
+      "modified": false,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/datos.html",
+      "bytes": 4982,
+      "sha256": "238fde2065052a382430b1987a4caa8fec3132d49b7ca0e6ba98ce0703afa4b8",
+      "source_path": "datos.html",
+      "source_sha256": "d1cc711f4407aea3e265000e3117d549d38cdec03697c41f75a6145ab0e65d11",
+      "modified": true,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/texto.html",
+      "bytes": 5426,
+      "sha256": "3b18b9878160131ccc7a54bf4dadea3490f86c11d2333bc6f08b5b94e35b9863",
+      "source_path": "texto.html",
+      "source_sha256": "d190a62936a649fc6a9b4a334740722fea40708d2b17581963b43c0b3676368d",
+      "modified": true,
+      "rename": false,
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/logisearch/index.html",
+      "bytes": 1838,
+      "sha256": "d07f95b071ccfbac4501acd1e3a0b8545d68832fe1aaeb80eac2b60d6a661e17",
+      "source_path": "index.html",
+      "source_sha256": "14804aa18a6cf1dcec88c3eb25e65048371f8646eb449151c0fa3926428e5cca",
+      "modified": true,
+      "rename": false,
+      "baseline_sha256": "9f39357c8f98094b3cddf751aff374b04b38ae6f7c7a59516d667d1df43e9733"
+    },
+    {
+      "path": "logisearch/index.html",
+      "bytes": 16155,
+      "sha256": "a38ccdaaf1770970c761702e1cfc386952f85940f5bb10aaf9936bad2ce3f747",
+      "source_path": null,
+      "source_sha256": null,
+      "modified": null,
+      "rename": null,
+      "baseline_sha256": "d2fd8b6b35ed4976e172660b68f58a52523ab28c206e14c0f9e1a8f09f2022c6"
+    },
+    {
+      "path": "catalogo.json",
+      "bytes": 72176,
+      "sha256": "c6b04a2719e1bcc6f92fbef55982f80f25a09dbf694606df72b302f80fe84ded",
+      "source_path": null,
+      "source_sha256": null,
+      "modified": null,
+      "rename": null,
+      "baseline_sha256": "c5f679b6be33d98045450294736bf66b6c1c594eda57efbbd602d421e7e903ca"
+    }
+  ],
+  "production_checks": {
+    "files_exact_sha256_http_200": 36,
+    "root_unchanged": true,
+    "temporary_importer_http": 404,
+    "catalog_cards": 55,
+    "original_pages_preserved": true,
+    "worker_health": "generate/search/image true, datasets false, sessions true",
+    "cors": "both authorized origins HTTP204 exact ACAO; third origin 403",
+    "synthetic_browser": "main/datos/texto render; CBM verified; dynamic PDF modules imported; 8 modules correct MIME; zero local HTTP or JS errors; external requests deliberately blocked",
+    "ai_requests": 0,
+    "tavily_queries": 0
+  }
+}
