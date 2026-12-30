@@ -1,0 +1,67 @@
+{
+	admin off
+	auto_https off
+}
+# Dedicated local instance only. Serve (not Funnel) exclusively proxies to this listener.
+# Never add this listener as a target of the public Cloudflare tunnel or other proxy.
+http://:{$OWNER_PORT:18094} {
+	bind 127.0.0.1
+	@owner header Tailscale-User-Login {$OWNER_LOGIN}
+	route {
+		header {
+			Cache-Control "no-store"
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			X-Frame-Options DENY
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'"
+			-Server
+		}
+		handle @owner {
+			route {
+				@hostMismatch not header Host {$OWNER_HOST}
+				respond @hostMismatch 403
+				@badOrigin {
+					method POST PUT DELETE PATCH
+					not header Origin {$OWNER_ORIGIN}
+				}
+				respond @badOrigin 403
+				@apiMethod {
+					path /_gas-station/api/* /_industrialpro/api/*
+					not method GET HEAD POST PUT DELETE PATCH
+				}
+				respond @apiMethod 405
+				request_body {
+					max_size 16MB
+				}
+				handle /_gas-station/api/* {
+					uri strip_prefix /_gas-station
+					reverse_proxy 127.0.0.1:{$GAS_PORT:3005} {
+						header_up -Tailscale-User-Login
+						header_up -Tailscale-User-Name
+						header_up -Tailscale-User-Profile-Pic
+					}
+				}
+				handle /_industrialpro/api/* {
+					uri strip_prefix /_industrialpro
+					reverse_proxy 127.0.0.1:{$INDUSTRIAL_PORT:8002} {
+						header_up -Tailscale-User-Login
+						header_up -Tailscale-User-Name
+						header_up -Tailscale-User-Profile-Pic
+					}
+				}
+				redir /app/gas-station /app/gas-station/ 308
+				redir /app/industrialpro /app/industrialpro/ 308
+				handle_path /app/gas-station/* {
+					root * {$GAS_ROOT}
+					file_server
+				}
+				handle_path /app/industrialpro/* {
+					root * {$INDUSTRIAL_ROOT}
+					file_server
+				}
+				respond 404
+			}
+		}
+		respond 403
+	}
+}
