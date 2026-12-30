@@ -3,8 +3,6 @@ import hmac
 import ipaddress
 import json
 import os
-import stat
-from pathlib import Path
 from urllib.parse import urlsplit
 from fastapi import HTTPException, Request
 
@@ -60,10 +58,5 @@ def allowed_local_base(value):
 
 
 def local_rag_enabled():
-    raw = os.getenv('JARTOS_OWNER_INDEX_DIR')
-    if not raw: return False
-    path = Path(raw)
-    try:
-        return path.is_absolute() and path.is_dir() and not path.is_symlink() and path.stat().st_uid == os.getuid() and not (stat.S_IMODE(path.stat().st_mode) & 0o077)
-    except OSError:
-        return False
+    from app.db.semantic_owner import ready
+    return ready()

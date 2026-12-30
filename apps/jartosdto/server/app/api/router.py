@@ -10,7 +10,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 import httpx
 
-from app.db.vector import vector_db
+from app.db.semantic_owner import vector_db
 from app.owner import allowed_local_base, local_rag_enabled
 
 api_router = APIRouter()

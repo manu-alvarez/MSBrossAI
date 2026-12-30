@@ -4,11 +4,11 @@ from unittest.mock import patch, AsyncMock
 from fastapi.testclient import TestClient
 from app.main import app
 from app.api import router
-from app.db.vector import vector_db
+from app.db.semantic_owner import vector_db
 
 class TestOwner(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory(); self.token=secrets.token_urlsafe(48); self.origin='https://owner.example.invalid';self.headers={'X-Jartos-Owner-Token':self.token,'X-Jartos-Owner-Login':'synthetic-owner@example.invalid','Origin':self.origin};self.env=patch.dict(os.environ,{'JARTOS_OWNER_PROXY_TOKEN':self.token,'JARTOS_OWNER_LOGIN':self.headers['X-Jartos-Owner-Login'],'JARTOS_OWNER_ORIGIN':self.origin,'JARTOS_OWNER_INDEX_DIR':self.tmp.name,'JARTOS_LOCAL_BASES':'["http://127.0.0.1:8123"]'});self.env.start();self.client=TestClient(app,client=('127.0.0.1',99));self.chat={'model':'ollama:fixture','messages':[{'role':'user','content':'Synthetic question'}]};self.mkeys={**self.headers,'x-custom-api-keys':json.dumps({'ollama':'http://127.0.0.1:8123'})}
+  self.tmp=tempfile.TemporaryDirectory(); from pathlib import Path; model=Path(self.tmp.name)/'synthetic-model'; (model/'onnx').mkdir(parents=True); (model/'tokenizer.json').touch(); (model/'onnx/model_quint8_avx2.onnx').touch(); self.token=secrets.token_urlsafe(48); self.origin='https://owner.example.invalid';self.headers={'X-Jartos-Owner-Token':self.token,'X-Jartos-Owner-Login':'synthetic-owner@example.invalid','Origin':self.origin};self.env=patch.dict(os.environ,{'JARTOS_OWNER_PROXY_TOKEN':self.token,'JARTOS_OWNER_LOGIN':self.headers['X-Jartos-Owner-Login'],'JARTOS_OWNER_ORIGIN':self.origin,'JARTOS_OWNER_INDEX_DIR':self.tmp.name,'JARTOS_OWNER_INDEX_FORMAT':'minilm-onnx-avx2-mean-l2-v1','JARTOS_EMBED_MODEL_DIR':str(model),'JARTOS_EMBED_PYTHON':os.path.abspath(os.sys.executable),'JARTOS_LOCAL_BASES':'["http://127.0.0.1:8123"]'});self.env.start();self.client=TestClient(app,client=('127.0.0.1',99));self.chat={'model':'ollama:fixture','messages':[{'role':'user','content':'Synthetic question'}]};self.mkeys={**self.headers,'x-custom-api-keys':json.dumps({'ollama':'http://127.0.0.1:8123'})}
  def tearDown(self): self.client.close();self.env.stop();self.tmp.cleanup()
  def test_no_access_by_default(self):
   self.assertEqual(self.client.get('/health').status_code,200)

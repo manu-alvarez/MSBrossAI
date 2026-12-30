@@ -58,7 +58,8 @@ def create_app() -> FastAPI:
     @app.get("/api/v1/owner/status")
     async def owner_status():
         return {"owner": True, "rag": local_rag_enabled(), "web_search": False,
-                "sandbox": False, "conversations": "browser-local"}
+                "sandbox": False, "conversations": "browser-local",
+                "rag_engine": "minilm-onnx-sqlite" if local_rag_enabled() else None}
 
     # Mount API router
     app.include_router(api_router, prefix="/api/v1")
