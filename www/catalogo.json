@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.20a",
+  "version": "2026.12.29.20b",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -170,13 +170,13 @@
           "Plan de desarrollo"
         ],
         "category": "IA y agentes",
-        "status": "Interfaz orbital original + IA",
+        "status": "Original orbital + IA pública opcional",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
       },
-      "target": "https://manuelalvarez.dev/iaprod-os/",
-      "alternative": null,
+      "target": "https://msbross.me/app/iaprod-os/",
+      "alternative": "https://manuelalvarez.dev/iaprod-os/",
       "features": [
         "Orbe original",
         "Conversación IA",
@@ -186,10 +186,10 @@
         "Plan de desarrollo"
       ],
       "repo": "https://github.com/manu-alvarez/IAPutaOS",
-      "version": null,
+      "version": "7dcd1cd · Nominalia 20b",
       "existing": false,
-      "verification": "Orbe, paneles y componentes originales compilados y comprobados. IA pública opcional; voz y visión según navegador. Backend original Mac operativo, sus herramientas personales se mantienen separadas y pendientes de enlace autenticado.",
-      "launch_label": "ABRIR VISTA PREVIA"
+      "verification": "Orbe, paneles y componentes originales compilados. IA pública opcional, voz y visión según navegador. Las sesiones pública y personal están aisladas; esta copia pública no habilita el backend personal. Compilación y pruebas locales verificadas sin inferencias.",
+      "launch_label": "ABRIR APLICACIÓN MSB"
     },
     {
       "id": 7,
@@ -861,24 +861,24 @@
           "Procedimientos y resolución IA"
         ],
         "category": "Soporte IT y desarrollo",
-        "status": "Demo · datos ficticios",
+        "status": "Demo original · datos ficticios",
         "secondary": "#84b6ff",
         "paletteVerified": true,
         "stage": "demo",
         "originalCategory": "Soporte IT y desarrollo"
       },
-      "target": "https://manuelalvarez.dev/suite-soporte/",
-      "alternative": null,
+      "target": "https://msbross.me/app/suite-soporte/",
+      "alternative": "https://manuelalvarez.dev/suite-soporte/",
       "features": [
         "Línea Cero",
         "Radar L2",
         "Procedimientos y resolución IA"
       ],
       "repo": "suite-soporte",
-      "version": null,
+      "version": "3b924a3 · API CORS 3b86a24 · Nominalia 20b",
       "existing": false,
-      "verification": "Demostración pública de soporte con datos de ejemplo. No se ha probado la integración IA con datos reales.",
-      "launch_label": "ABRIR DEMOSTRACIÓN"
+      "verification": "Demostración pública original: Línea Cero, Radar L2, Procedimientos, Resolución y recorrido integrado. Datos de ejemplo. Conectividad de Workers habilitada para este origen y comprobada sin realizar inferencias ni utilizar datos reales.",
+      "launch_label": "ABRIR DEMOSTRACIÓN MSB"
     },
     {
       "id": 26,

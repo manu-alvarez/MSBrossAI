@@ -1,0 +1,103 @@
+{
+  "version": "2026.12.29.20b",
+  "previous": "2026.12.29.20a",
+  "catalogue_cards": 56,
+  "changed_catalogue_ids": [
+    5,
+    25
+  ],
+  "source_IAProd": {
+    "source_base": "46b2bd5ef66cc687252d2d5ec5e67c4ff92a6768",
+    "runtime_commit": "a7eb5ffcd09479946f112147ffc00f5e957cb9b4",
+    "docs_commit": "7dcd1cd9304c183d81e768ce3d3ae6448d7056ca",
+    "artifact_scope": "PUBLIC build only, owner mode disabled, no env files or runtime data; do not deploy without separate approval",
+    "files_sha256": {
+      "iaprod-os/assets/index-S6kLE7Ao.js": "f21fbd01de017c618358d668fbf8143cbfc5dab06f59256fd79ec4b60b06a960",
+      "iaprod-os/assets/index-YIxxYANs.css": "7ad9401c95449718b4dcece137c7c491143bcc41ed7488c27e6e781cda4a6fff",
+      "iaprod-os/index.html": "60e0480990ced44676a09f5beadaa59b5de424b323f88b1f6b66a343807b50d8",
+      "iaprod-os/orb.png": "29618713126972926dd5982cb02d1a38df64e6d028c3e435663f1a39b9ba01a7",
+      "iaprod-os/orb_base64.txt": "a329542c112af94e530f5757c0bc918cb75ec82579a77546deaf1092a679a0d4",
+      "iaprod-os/vite.svg": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+    },
+    "zip_sha256": "528847a3de6a35fa516905422735383dce2706be380dc3c5d742dfb11e55c3c4",
+    "zip_bytes": 1524838,
+    "verification": "Vite build 52 modules, 9/9 unit; public desktop+mobile and synthetic owner loopback browser smoke passed; 1 mock /api and blocked remote font requests only; no real inference, credential or backend access."
+  },
+  "source_Suite": {
+    "zip_sha256": "2ce82641da34627ad7bebc60a18d7d354bdea7b812eea0b03c57bd7d17e724ff",
+    "source_commits": {
+      "portfolio": "3b924a3acfdecd2a50cbfc662e6a399c2bcad4e2",
+      "suite-soporte": "5b3b9b14e26f578080fa0eb0d3d6c7e9492e23eb"
+    },
+    "worker_deployment": {
+      "commit": "3b86a24aa8d80c5069485e4140f81cbe86c0610c",
+      "resolution_version": "7ddeb392-4343-4d96-a697-089f83a62a48",
+      "n1_version": "4c84015f-9d4c-42e6-9761-7e681f07867a",
+      "previous_versions": {
+        "resolution": "1914c99a-dc90-4107-b2fd-635c8b125fd5",
+        "n1": "65cc84ec-8ee6-4b71-a126-3e084a5194fa"
+      },
+      "verification": "Both GET invalid case 400 plus exact ACAO and Vary for two origins; unrelated 403/no ACAO; OPTIONS 405 unchanged for simple GET; N1 health configured true/gated/inferenceVerified false; no inference."
+    },
+    "conditional": "Both CORS-only Worker patches deployed and validated; static package eligible for Nominalia publication by coordinator. Optional personal gateway remains unchanged."
+  },
+  "files_sha256": {
+    "app/iaprod-os/assets/index-S6kLE7Ao.js": "f21fbd01de017c618358d668fbf8143cbfc5dab06f59256fd79ec4b60b06a960",
+    "app/iaprod-os/assets/index-YIxxYANs.css": "7ad9401c95449718b4dcece137c7c491143bcc41ed7488c27e6e781cda4a6fff",
+    "app/iaprod-os/orb.png": "29618713126972926dd5982cb02d1a38df64e6d028c3e435663f1a39b9ba01a7",
+    "app/iaprod-os/orb_base64.txt": "a329542c112af94e530f5757c0bc918cb75ec82579a77546deaf1092a679a0d4",
+    "app/iaprod-os/vite.svg": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb",
+    "app/suite-soporte/_support/finish.css": "5e78a78ce8939fb8925819e83bf60034083f1342b3df0893117759ff3c2e872a",
+    "app/suite-soporte/_support/fonts/Geist-Variable.woff2": "67bf41ef6cef0fc7d3e1e5abe1e04e1e1d4ba0792ae2da13658b72c1b6b7c2ef",
+    "app/suite-soporte/_support/fonts/GeistMono-Variable.woff2": "a3046bc79f8898944237f1a313717eb814d269de934e00f8ab9501d473f84c6e",
+    "app/suite-soporte/_support/fonts/OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+    "app/suite-soporte/_support/handoff.js": "d00761ba847177d17581ebb1633a53a2105628b0ab73390c2db86ae0a3280b55",
+    "app/suite-soporte/_support/neon.css": "0faf79deabd7965a0bf74d79a94afa46b93dd8ee4bc989f31c169d384fe4fe2b",
+    "app/suite-soporte/_support/neon.js": "db6a12859b2bbb55977a94fc0e1628b7a442528582a6417884a708d0cfbf6eb3",
+    "app/suite-soporte/_support/obsidian.css": "cf411c5b39b1279f0e87fdb4ad61a3c05b059a9fdaabab713d44156766ccbdd5",
+    "app/suite-soporte/_support/obsidian.js": "2e52ef762c40e70367dbb6b2e607f24524a4d3548956ccb2bfbb1bde8e4d1a0b",
+    "app/suite-soporte/_support/personal-ai.js": "e953d37ebcdff392dd8adb1c31ca55b9d26fb5f22df2fb71f2b4600d0d5882b5",
+    "app/suite-soporte/_support/suite.css": "13f94538b91d5c1313d46672c63533bbef3f36194ef8181d9cf4eb744a6df517",
+    "app/suite-soporte/agente.css": "2c1c990ced99255b7240bb1dc8f8099f91fe0105483d833365405361be52d28a",
+    "app/suite-soporte/catalog.js": "2bcc1350ecc5f36f5ec427c3324e5624e0f6708a5691390f8467da6c91bacc64",
+    "app/suite-soporte/correlate.js": "9ad96cd331aeb47657ad529daa4224ce4b9bbcfd001ca039eb5b22007300a066",
+    "app/suite-soporte/demo.js": "7ab9f22e82699a1da62a49579e6c15a1d7aafd8103742c833c1517d10930769f",
+    "app/suite-soporte/favicon.svg": "e468ddf04642fa1fa8f15237c3c1813afb685fdb5dec692dc49fa44b5bd90cc7",
+    "app/suite-soporte/knowledge-ui.js": "708dbc67354699b96a8713c06523460fd44a4861a5e599f194dcf98552d8bafb",
+    "app/suite-soporte/laboratorio.js": "53df723ff325bffbd9887436ebb5177bd6684dd3e62da973748546ac7f57a899",
+    "app/suite-soporte/linea-cero/demo.js": "e0a5b317a73a69f73cabcfa5800003e2096321f43008ba714432bcde1b1ae6c0",
+    "app/suite-soporte/menu.css": "25975d4e9ad432a489c0d3e1a895e26ede5c7bd36e3ad9bee2f17d7d6fc038f3",
+    "app/suite-soporte/movimiento.js": "343ebdd26117f0219fdcf728de852f2c3305c22e5b228278e657dfcf733cf4f0",
+    "app/suite-soporte/portada.css": "710cf93aacfa8fb53f91ac92c358025b85755fe291264f9c13956a7305b8bfc0",
+    "app/suite-soporte/procedimientos.txt": "15830e1eba1666129c826e33b7b4786297295198f3ea28af659e7e6742af38ee",
+    "app/suite-soporte/radar-l2/demo.js": "8ab138bdcc049095c9fe1f61e3df2bdfe31818b750924eb49a92f1d0a221923c",
+    "app/suite-soporte/resolution.js": "7014a8ba40178c2cb1b0e2cdbefc4e5849d5bcbea24bca97f10e66654a8a3a3d",
+    "app/suite-soporte/rutas.js": "c314de86960d76fe19940c21368fb8969a3b70ae4e76f15b21135b6257f0355e",
+    "app/suite-soporte/studio.css": "9b50e40fb4c935639bda40ce75e2297593a1e76f63f41b242f8a3843586f6439",
+    "app/iaprod-os/index.html": "60e0480990ced44676a09f5beadaa59b5de424b323f88b1f6b66a343807b50d8",
+    "app/suite-soporte/index.html": "9c1d62f35c1d5ae1b05b7adf8fb1401bad9bf6dc0171ea6043f76d4879943094",
+    "app/suite-soporte/linea-cero/index.html": "39c206cf914195d698aab3f649bdf4dc8d51d4d71f40222d16e4f16e890b7374",
+    "app/suite-soporte/procedimientos/index.html": "011bd8f046eeb2e4495593d98a3ceda868683ebf6b50893a14eb505256093814",
+    "app/suite-soporte/radar-l2/index.html": "a8554c46f3140cbd92d8d7148eab09b307363af935e1e0b0ec43ea718f753bc0",
+    "app/suite-soporte/recorrido/index.html": "86aad12a53bd93a8cfea85c70fa360fe4fe958c2ecf02fa0e2a5d1bed324079d",
+    "app/suite-soporte/resolucion/index.html": "666fc10d2202b345c2762977d4ccaaced483b495bd19acd40180df5f6986e6e6",
+    "catalogo.json": "10feff9817ed53e50d0b1437ee2101102cfbc13e2a3ee27a403823aea2b3f310",
+    "iaprod-os/index.html": "54ec88b8ab8513eb21efc16319063dd193a0bd37f5dc3f83d0c6cb17e15cf802",
+    "suite-soporte/index.html": "7c2dcc0b3e93b3bf87594878e6c0c2bd64a9cf971cc113d30641befbe8c4b8a4",
+    "index.html": "aa9ed66bb3a94eb85a5b7b1efab0626445307d6d8d4826074a1383b2284de445"
+  },
+  "zip_sha256": "62c0bfcbbd5e480215e075ea8bb718aabe7fe53a64a96f46e6497c2ead8e0671",
+  "zip_bytes": 1777601,
+  "destination": "Nominalia /www-msbross; do not extract anywhere else. No new code/backend/deployment permissions; no browser storage migration.",
+  "verification": "43 exact staged files; no runtime owner build; Suite CORS verification prior; validate only HTTP and hashes in target after authorized upload.",
+  "published_verification": {
+    "http_200_sha256_exact": 43,
+    "total": 43,
+    "js_mime": "application/javascript",
+    "catalogue_version": "2026.12.29.20b",
+    "destinations": [
+      "https://msbross.me/app/iaprod-os/",
+      "https://msbross.me/app/suite-soporte/"
+    ]
+  }
+}
