@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.20i",
+  "version": "2026.12.30.20j",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -1330,17 +1330,17 @@
         "paletteVerified": true,
         "stage": "verified"
       },
-      "target": "https://manuelalvarez.dev/FoZ-SoundPro/",
-      "alternative": null,
+      "target": "https://msbross.me/app/foz-soundpro/",
+      "alternative": "https://manuelalvarez.dev/FoZ-SoundPro/",
       "features": [
         "Beats",
         "Looper",
         "Mezcla e IA"
       ],
       "repo": "FoZ-SoundPro",
-      "version": "1.9.0",
-      "existing": false,
-      "verification": "Controles individuales por loop, mezcla adaptable, demo editable, exportación WAV y recuperación de proyecto; verificado en producción.",
+      "version": "1.10.0",
+      "existing": true,
+      "verification": "FoZ SoundPro 1.10.0 original: controles individuales por loop, mezcla adaptable, demo integrada editable, exportación WAV, recuperación de proyecto y 129 muestras CC0 documentadas. El original Pages se conserva.",
       "launch_label": "EJECUTAR APLICACIÓN"
     },
     {
@@ -2016,8 +2016,8 @@
         "stage": "verified",
         "originalCategory": "Investigación y datos"
       },
-      "target": "https://probabilix-laboratorio.divinebard132.chatgpt.site/#datos-oficiales",
-      "alternative": null,
+      "target": "https://msbross.me/app/probabilix/#datos-oficiales",
+      "alternative": "https://probabilix-laboratorio.divinebard132.chatgpt.site/#datos-oficiales",
       "features": [
         "Análisis histórico",
         "Estadística",
@@ -2025,7 +2025,7 @@
       ],
       "repo": null,
       "version": "0.9.5",
-      "existing": false,
+      "existing": true,
       "verification": "Análisis descriptivo de 1.096 registros Bonoloto del conjunto histórico hasta el 13/12/2026. No representa datos en directo ni permite anticipar premios.",
       "launch_label": "ABRIR LABORATORIO"
     }
