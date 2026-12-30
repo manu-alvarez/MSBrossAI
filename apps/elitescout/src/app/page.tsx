@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {useRouter} from "next/navigation";
+import {ownerLaunch} from "@/lib/owner-launch";
 import { motion, AnimatePresence } from "framer-motion";
 import { SearchBar } from "@/components/search/SearchBar";
 import { TravelSearchForm } from "@/components/search/TravelSearchForm";
@@ -15,6 +16,7 @@ const CATEGORIES = [
 
 export default function HomePage() {
   const router=useRouter();
+  const ownerUrl=ownerLaunch();
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"product" | "travel">("product");
   const [providerNotice,setProviderNotice] = useState("");
@@ -64,6 +66,10 @@ export default function HomePage() {
         <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
           Busca productos en comercios y descubre sus mejores precios observados, ordenados y con enlace a la oferta. Confirma el precio final siempre en la tienda.
         </p>
+        {ownerUrl&&<div className="mt-6 mx-auto max-w-xl rounded-2xl border border-gold/20 bg-gold/5 p-4 text-sm">
+          <p className="text-text-secondary mb-3">Vista pública de EliteScout. El buscador automático de ofertas funciona en el acceso personal de Manu con Tailscale; esta portada no consulta proveedores.</p>
+          <a href={ownerUrl} className="inline-flex rounded-xl bg-gold/15 border border-gold/30 px-5 py-3 text-gold font-semibold hover:bg-gold/25">Abrir buscador personal · Tailscale ↗</a>
+        </div>}
       </motion.div>
 
 

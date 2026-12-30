@@ -80,3 +80,14 @@ test("standalone direct price only next to matching product heading",()=>{
  const reject=hit("19,90",0,"# Aurora X100 auriculares\nDesde\n19,90 €");
  assert.deepEqual(extractOffers([reject],"Aurora X100",hosts,date),[]);
 });
+test("owner launch URL is navigation only and does not accept credentials or public endpoint",async()=>{
+ const {ownerLaunch}=await import("../src/lib/owner-launch.ts");
+ const prev=process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL;
+ try{
+  delete process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL;assert.equal(ownerLaunch(),null);
+  process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL="https://node.tailnet.ts.net:18493/app/elitescout/";
+  assert.equal(ownerLaunch("Aurora X100"),"https://node.tailnet.ts.net:18493/app/elitescout/results/?q=Aurora+X100");
+  process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL="https://user:pass@node.tailnet.ts.net:18493/app/elitescout/";assert.equal(ownerLaunch(),null);
+  process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL="https://public.example/app/elitescout/";assert.equal(ownerLaunch(),null);
+ }finally{if(prev===undefined)delete process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL;else process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL=prev;}
+});

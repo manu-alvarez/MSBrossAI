@@ -13,6 +13,7 @@ import { AIVerdict } from "@/components/compare/AIVerdict";
 import { CouponCard } from "@/components/ui/CouponCard";
 import { SearchVerification } from "@/components/search/SearchVerification";
 import { displayedTotal } from "@/lib/offer-evidence";
+import { ownerLaunch } from "@/lib/owner-launch";
 
 function ResultsContent() {
   const searchParams = useSearchParams();
@@ -111,6 +112,7 @@ function ResultsContent() {
           <button type="button" disabled={(!config.owner&&!token)||!consent||isLoading||!query.trim()} onClick={handleSearch} className="rounded-xl bg-gold/20 px-4 py-2 text-gold disabled:opacity-40">{isLoading?"Buscando…":"Buscar ofertas"}</button>
           <p className="text-xs text-text-secondary">Solo precios EUR identificados en el texto de comercios; no confirmamos stock, envío ni precio de caja.</p>
         </>:<p role="status">El buscador automático no está disponible para esta consulta. No se han inventado ofertas.</p>}
+        {!config.enabled&&ownerLaunch()&&<a href={ownerLaunch(query)||ownerLaunch()!} className="inline-flex rounded-xl bg-gold/15 border border-gold/30 px-5 py-3 text-gold font-semibold">Abrir esta búsqueda en acceso personal · Tailscale ↗</a>}
         <div className="flex flex-wrap gap-3 text-cyan text-sm">
           <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query,tbm:"shop"})}>Google Shopping ↗</a>
           <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query+" precio oferta"})}>Buscar en la web ↗</a>
