@@ -1,13 +1,14 @@
 {
   "release": "2026.12.30.20j",
-  "status": "prepared_not_deployed",
+  "status": "deployed_verified",
   "previous_release": "2026.12.30.20i",
   "count": 176,
   "source_foz_commit": "428c616e2d26d724e7909e2d71683d963f11ed92",
   "source_probabilix_commit": "786ad3895c1933f50d0b0c56b0e19aa03a00abe5",
   "source_foz_zip_sha256": "2eb4ac621d3030e192d139c9cb3373f063a88d01958805d51feab015367528d9",
   "source_probabilix_zip_sha256": "b270fce9f168acd4333e9302cd7b058164b2ea0c708788cb95bd39891b418c74",
-  "zip_sha256": "155468b0eec3e152246217ef894d12c2ef54df393445e7c86aa356fa4988aa5d",
+  "zip_sha256": "4ff58f825a187cc8ae31770718644972ff365049309997d2cdae04bdd73f9355",
+  "verified_at": "2026-12-30T19:57:55.057369+00:00",
   "files": [
     {
       "path": "app/foz-soundpro/css/style.css",
@@ -1594,5 +1595,38 @@
       "baseline_sha256": "84bb7c74c18d343f2ce0d651f452042a56dfffc21e7c1812758f5c62ee20018a"
     }
   ],
-  "deployment_blocker": "Initial file manager upload HTTP404 after session expired; verified public catalog 20i unchanged and importer HTTP404. Compact exact-content importer locally verified, pending fresh authorized upload."
+  "production_checks": {
+    "files_exact_sha256_http_200": 176,
+    "root_unchanged": true,
+    "temporary_importer_http": 404,
+    "catalog_cards": 55,
+    "original_pages_sites_preserved": true,
+    "foz": {
+      "version": "1.10.0",
+      "sample_assets_CC0": 129,
+      "sample_bank_entries": 108,
+      "kit_count_including_synth": 15,
+      "isolated_CC0_kick_decode": true,
+      "looper_tracks": 12,
+      "mix_eq_and_demo_controls": true,
+      "no_audible_playback_or_recording": true,
+      "errors": 0
+    },
+    "probabilix": {
+      "version": "0.9.5",
+      "snapshot": "2026-12-13",
+      "bonoloto_records": 1096,
+      "quiniela_records": 227,
+      "live": false,
+      "history_and_audit_rendered": true,
+      "synthetic_invalid_interval_rejected": true,
+      "pwa_scope": "/app/probabilix/",
+      "pwa_registered_installing_not_full_offline_certified": true,
+      "local_app_errors": 0,
+      "root_favicon_http": 404
+    },
+    "ai_requests": 0,
+    "fdj_queries": 0,
+    "betting_actions": 0
+  }
 }
