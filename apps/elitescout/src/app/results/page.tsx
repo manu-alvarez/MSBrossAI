@@ -13,7 +13,6 @@ import { AIVerdict } from "@/components/compare/AIVerdict";
 import { CouponCard } from "@/components/ui/CouponCard";
 import { SearchVerification } from "@/components/search/SearchVerification";
 import { displayedTotal } from "@/lib/offer-evidence";
-import { ownerLaunch } from "@/lib/owner-launch";
 
 function ResultsContent() {
   const searchParams = useSearchParams();
@@ -75,7 +74,7 @@ function ResultsContent() {
   );
 
   const handleSearch = async () => {
-    if((!config.owner&&!token)||!consent||!config.enabled||isLoading||type!=="product")return;
+    if(!token||!consent||!config.enabled||isLoading||type!=="product")return;
     clearSelection();setShowComparison(false);
     const t=token;setToken("");
     router.replace(`/results?q=${encodeURIComponent(query)}`);
@@ -101,18 +100,19 @@ function ResultsContent() {
 
       <section className="glass rounded-2xl p-4 mb-8 space-y-3">
         {config.enabled&&type==="product" ? <>
-          {config.mode==="keyed-free"&&<p className="text-sm text-gold">Tavily Free · cuota compartida de la cuenta (hasta 1.000 créditos/mes), sin cargos ni recargas.</p>}
-          {config.mode==="keyless-light"&&<p className="text-sm text-gold">Piloto personal gratuito de uso ligero · hasta 2 créditos/día, 10/mes; disponibilidad limitada.</p>}
+          {config.mode==="broker-free"&&<p className="text-sm text-gold">Búsqueda gratuita · cuota compartida disponible, sin cargos ni recargas.</p>}
+
           <div className="flex flex-wrap gap-3">
             <label><input type="radio" checked={depth==="basic"} onChange={()=>setDepth("basic")}/> Básica · 1 crédito</label>
             <label><input type="radio" checked={depth==="advanced"} onChange={()=>setDepth("advanced")}/> Profunda · 2 créditos</label>
           </div>
-          <label className="block text-sm"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> Acepto enviar esta consulta de producto a Tavily. No incluyas datos personales.</label>
-          {consent&&!config.owner&&<SearchVerification siteKey={config.siteKey} onToken={setToken} attempt={attempt}/>}
-          <button type="button" disabled={(!config.owner&&!token)||!consent||isLoading||!query.trim()} onClick={handleSearch} className="rounded-xl bg-gold/20 px-4 py-2 text-gold disabled:opacity-40">{isLoading?"Buscando…":"Buscar ofertas"}</button>
+          <label className="block text-sm"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> Confirmo que soy mayor de edad y acepto enviar esta consulta de producto a Tavily conforme a su política de uso. No incluyas datos personales.</label>
+          <p className="text-xs text-text-secondary"><a href="https://www.tavily.com/acceptable-use-policy" rel="noopener noreferrer" target="_blank" className="text-cyan">Política de uso aceptable de Tavily ↗</a></p>
+          {consent&&<SearchVerification siteKey={config.siteKey} onToken={setToken} attempt={attempt}/>}
+          <button type="button" disabled={!token||!consent||isLoading||!query.trim()} onClick={handleSearch} className="rounded-xl bg-gold/20 px-4 py-2 text-gold disabled:opacity-40">{isLoading?"Buscando…":"Buscar ofertas"}</button>
           <p className="text-xs text-text-secondary">Solo precios EUR identificados en el texto de comercios; no confirmamos stock, envío ni precio de caja.</p>
         </>:<p role="status">El buscador automático no está disponible para esta consulta. No se han inventado ofertas.</p>}
-        {!config.enabled&&ownerLaunch()&&<a href={ownerLaunch(query)||ownerLaunch()!} className="inline-flex rounded-xl bg-gold/15 border border-gold/30 px-5 py-3 text-gold font-semibold">Abrir esta búsqueda en acceso personal · Tailscale ↗</a>}
+
         <div className="flex flex-wrap gap-3 text-cyan text-sm">
           <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query,tbm:"shop"})}>Google Shopping ↗</a>
           <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query+" precio oferta"})}>Buscar en la web ↗</a>

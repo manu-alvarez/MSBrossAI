@@ -1,11 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {mkdtempSync,writeFileSync,rmSync,readFileSync,mkdirSync} from "node:fs";
-import {tmpdir} from "node:os";
-import {join} from "node:path";
 import {extractOffers,merchantUrl,displayedTotal} from "../src/lib/offer-evidence.ts";
-import {reserveCredits,beginSearch} from "../src/lib/search-budget.ts";
-import {searchConfig,tavilyBody,tavilyHeaders,ownerAuthorized} from "../src/lib/search-config.ts";
+import {searchConfig,parseSearchInput} from "../src/lib/search-config.ts";
+import {brokerAvailable,brokerMerchantSearch} from "../src/lib/resource-broker.ts";
 const hosts=["store-a.example","store-b.example"];
 const date="2026-12-30T00:00:00Z";
 const hit=(price,store=0,raw)=>({title:"Aurora X100 auriculares",url:`https://${hosts[store]}/p/x100?utm_source=fixture`,raw_content:raw||`# Aurora X100 auriculares\nPrecio actual: ${price} €\n`});
@@ -18,76 +15,45 @@ test("reject summary, old price, financing, wrong model, ambiguity, malicious UR
   assert.deepEqual(extractOffers(bad,"Aurora X100",hosts,date),[]);assert.equal(merchantUrl("http://store-a.example/p/x100",hosts),null);
   assert.deepEqual(extractOffers([hit("19"),hit("20")],"Aurora X100",hosts,date),[]);
 });
-test("no auto mode or generated answers; caps result and credits",()=>{
-  assert.equal(tavilyBody("Aurora","basic",hosts).max_results,12);
-  const a=tavilyBody("Aurora","advanced",hosts);assert.equal(a.max_results,20);assert.equal(a.auto_parameters,false);assert.equal(a.include_answer,false);
-  assert.equal(searchConfig({},Date.parse(date)).enabled,false);
-});
-test("persistent cap, absent state and stale lock fail closed",()=>{
-  const dir=mkdtempSync(join(tmpdir(),"elite-budget-"));try{
-    assert.equal(reserveCredits(dir,1,new Date(date)),false);
-    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:8,monthly:998}));
-    assert.equal(reserveCredits(dir,2,new Date(date)),true);
-    assert.equal(reserveCredits(dir,1,new Date(date)),false);
-    assert.equal(reserveCredits(dir,1,new Date("2026-12-31")),false);
-    assert.equal(reserveCredits(dir,1,new Date("2027-01-01")),true);
-    assert.equal(JSON.parse(readFileSync(join(dir,"usage.json"),"utf8")).monthly,1);
-    mkdirSync(join(dir,"reservation.lock"));assert.equal(reserveCredits(dir,1,new Date("2027-01-01")),false);
-  }finally{rmSync(dir,{recursive:true,force:true});}
-});
-
-test("explicit keyless light: never sends existing key, never falls back, separate lower cap",()=>{
-  const header=tavilyHeaders("keyless-light","fixture-not-a-real-key");
-  assert.equal(header["X-Tavily-Access-Mode"],"keyless");assert.equal(header.Authorization,undefined);
-  assert.throws(()=>tavilyHeaders("keyed-free"));
-  const dir=mkdtempSync(join(tmpdir(),"elite-light-"));try{
-    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:0,monthly:8}));
-    assert.equal(reserveCredits(dir,2,new Date(date),"keyless-light"),true);
-    assert.equal(reserveCredits(dir,1,new Date(date),"keyless-light"),false);
-    assert.equal(reserveCredits(dir,1,new Date("2026-12-31"),"keyless-light"),false);
-  }finally{rmSync(dir,{recursive:true,force:true});}
-});
-
-test("owner mode requires exact private host+origin+identity and disallows public keyless",()=>{
-  const env={ELITESCOUT_AUTH:"tailscale-owner",ELITESCOUT_OWNER_LOGIN:"owner@example.test",ELITESCOUT_OWNER_ORIGIN:"https://node.tailnet.ts.net:18493",ELITESCOUT_PROVIDER:"keyless-light",ELITESCOUT_KEYLESS_LIGHT_APPROVED:"true",ELITESCOUT_SEARCH_ENABLED:"true",ELITESCOUT_FREE_ATTESTED_UNTIL:"2027-01-03T00:00:00Z",ELITESCOUT_BUDGET_DIR:"/tmp/fixture",ELITESCOUT_MERCHANT_HOSTS:"store-a.example"};
-  const cfg=searchConfig(env,Date.parse(date));assert.equal(cfg.enabled,true);assert.equal(cfg.siteKey,"");
-  assert.equal(searchConfig({...env,ELITESCOUT_AUTH:"public"},Date.parse(date)).enabled,false);
-  const headers=new Headers({host:"node.tailnet.ts.net:18493",origin:env.ELITESCOUT_OWNER_ORIGIN,"tailscale-user-login":env.ELITESCOUT_OWNER_LOGIN});
-  assert.equal(ownerAuthorized(headers,env,true),true);headers.set("origin","https://api.msbross.me");assert.equal(ownerAuthorized(headers,env,true),false);
-  headers.delete("tailscale-user-login");assert.equal(ownerAuthorized(headers,env),false);
-});
-
-test("owner keyed Free requires attested plan and credential; no public keyless",()=>{
-  const env={ELITESCOUT_AUTH:"tailscale-owner",ELITESCOUT_OWNER_LOGIN:"owner@example.test",ELITESCOUT_OWNER_ORIGIN:"https://node.tailnet.ts.net:18493",ELITESCOUT_PROVIDER:"keyed-free",ELITESCOUT_TAVILY_PLAN:"free-no-payg",ELITESCOUT_TAVILY_KEY:"fixture",ELITESCOUT_SEARCH_ENABLED:"true",ELITESCOUT_FREE_ATTESTED_UNTIL:"2027-01-03T00:00:00Z",ELITESCOUT_BUDGET_DIR:"/tmp/fixture",ELITESCOUT_MERCHANT_HOSTS:"store-a.example"};
-  const cfg=searchConfig(env,Date.parse(date));assert.equal(cfg.enabled,true);assert.equal(cfg.siteKey,"");
-  assert.equal(searchConfig({...env,ELITESCOUT_TAVILY_PLAN:"paid"},Date.parse(date)).enabled,false);
-  assert.equal(searchConfig({...env,ELITESCOUT_TAVILY_KEY:""},Date.parse(date)).enabled,false);
-});
-
-test("Free key has full monthly allowance, no artificial daily limit; one in-flight",()=>{
-  const dir=mkdtempSync(join(tmpdir(),"elite-full-free-"));try{
-    writeFileSync(join(dir,"usage.json"),JSON.stringify({version:1,day:"2026-12-30",month:"2026-12",daily:100,monthly:999}));
-    const release=beginSearch(dir);assert.ok(release);assert.equal(beginSearch(dir),null);
-    assert.equal(reserveCredits(dir,1,new Date(date),"keyed-free"),true);
-    assert.equal(reserveCredits(dir,1,new Date("2026-12-30T00:01:00Z"),"keyed-free"),false);
-    release();const second=beginSearch(dir);assert.ok(second);second();
-  }finally{rmSync(dir,{recursive:true,force:true});}
-});
-
 test("standalone direct price only next to matching product heading",()=>{
  const valid=hit("19,90",0,"# Aurora X100 auriculares\n**19,90 €**");
  assert.equal(extractOffers([valid],"Aurora X100",hosts,date)[0].price.current,19.9);
  const reject=hit("19,90",0,"# Aurora X100 auriculares\nDesde\n19,90 €");
  assert.deepEqual(extractOffers([reject],"Aurora X100",hosts,date),[]);
 });
-test("owner launch URL is navigation only and does not accept credentials or public endpoint",async()=>{
- const {ownerLaunch}=await import("../src/lib/owner-launch.ts");
- const prev=process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL;
- try{
-  delete process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL;assert.equal(ownerLaunch(),null);
-  process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL="https://node.tailnet.ts.net:18493/app/elitescout/";
-  assert.equal(ownerLaunch("Aurora X100"),"https://node.tailnet.ts.net:18493/app/elitescout/results/?q=Aurora+X100");
-  process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL="https://user:pass@node.tailnet.ts.net:18493/app/elitescout/";assert.equal(ownerLaunch(),null);
-  process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL="https://public.example/app/elitescout/";assert.equal(ownerLaunch(),null);
- }finally{if(prev===undefined)delete process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL;else process.env.NEXT_PUBLIC_ELITESCOUT_OWNER_URL=prev;}
+
+const token="fixture-server-capability-not-a-real-secret";
+const baseEnv={ELITESCOUT_PROVIDER:"broker-free",ELITESCOUT_SEARCH_ENABLED:"true",ELITESCOUT_BROKER_TOKEN:token,ELITESCOUT_TURNSTILE_SECRET:"fixture-not-a-secret",ELITESCOUT_TURNSTILE_SITEKEY:"fixture-public",ELITESCOUT_MERCHANT_HOSTS:hosts.join(",")};
+test("config requires unique server capability and verification; direct key never accepted",()=>{
+ assert.equal(searchConfig(baseEnv).enabled,true);
+ assert.equal(searchConfig({...baseEnv,ELITESCOUT_BROKER_TOKEN:"",ELITESCOUT_TAVILY_KEY:"fixture-direct"}).enabled,false);
+ assert.equal(searchConfig({...baseEnv,ELITESCOUT_PROVIDER:"keyed-free"}).enabled,false);
+ assert.equal(searchConfig({...baseEnv,ELITESCOUT_SEARCH_ENABLED:"false"}).siteKey,"");
+});
+test("reject personal or sensitive query before provider and require explicit AUP",()=>{
+ const valid={query:"Aurora X100",type:"product",depth:"basic",consent:true,acceptableUse:true,turnstileToken:"fixture"};
+ assert.equal(parseSearchInput(JSON.stringify(valid)).query,"Aurora X100");
+ for(const bad of [{acceptableUse:false},{consent:false},{query:"email user@example.test"},{query:"DNI 12345678Z"},{query:"4111 1111 1111 1111"},{query:"api key: secret"},{query:"https://example.test"}])assert.equal(parseSearchInput(JSON.stringify({...valid,...bad})),null);
+ assert.ok(parseSearchInput(JSON.stringify({...valid,query:"EAN 1234567890123"})));
+});
+test("resource status metadata only and strict Free contract",async()=>{
+ let calls=0;
+ const mock=async(url,init)=>{calls++;assert.equal(url,"http://127.0.0.1:18112/v1/resources");assert.equal(init.method,"GET");assert.equal(init.headers.Authorization,"Bearer "+token);assert.equal(init.headers["X-MSB-App"],"elitescout");return new Response(JSON.stringify({provider:"tavily",configured:true,available:true,scopes:["search"],paid_fallback:false}));};
+ assert.equal(await brokerAvailable(token,mock),true);assert.equal(calls,1);
+ assert.equal(await brokerAvailable("",mock),false);assert.equal(calls,1);
+ const paid=async()=>new Response(JSON.stringify({provider:"tavily",configured:true,available:true,scopes:["search"],paid_fallback:true}));
+ assert.equal(await brokerAvailable(token,paid),false);
+});
+test("broker merchant search contract, single request, no raw provider fallback",async()=>{
+ let calls=0;
+ const mock=async(url,init)=>{calls++;assert.equal(url,"http://127.0.0.1:18112/v1/search");assert.equal(init.method,"POST");assert.equal(init.headers["X-MSB-App"],"elitescout");assert.equal(init.headers.Authorization,"Bearer "+token);assert.deepEqual(JSON.parse(init.body),{query:"Aurora X100",depth:"advanced",public_query_consent:true});return new Response(JSON.stringify({provider:"tavily",reserved_credits:2,results:[hit("19,90")]}));};
+ const r=await brokerMerchantSearch("Aurora X100","advanced",token,mock);assert.equal(r.ok,true);assert.equal(calls,1);assert.equal(extractOffers(r.hits,"Aurora X100",hosts,date).length,1);
+});
+test("broker quota, malformed credit contract, failed request never retry",async()=>{
+ let calls=0;
+ const rate=async()=>{calls++;return new Response("",{status:429});};
+ assert.deepEqual(await brokerMerchantSearch("Aurora","basic",token,rate),{ok:false,status:429});assert.equal(calls,1);
+ const invalid=async()=>new Response(JSON.stringify({provider:"tavily",reserved_credits:2,results:[]}));
+ assert.deepEqual(await brokerMerchantSearch("Aurora","basic",token,invalid),{ok:false,status:502});
+ const unavailable=async()=>{calls++;throw Error("fixture");};assert.deepEqual(await brokerMerchantSearch("Aurora","basic",token,unavailable),{ok:false,status:503});assert.equal(calls,2);
 });
