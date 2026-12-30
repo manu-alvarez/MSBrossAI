@@ -1,0 +1,121 @@
+{
+  "release": "2026.12.30.20f",
+  "status": "prepared_not_deployed",
+  "live_baseline": "2026.12.30.20e",
+  "count": 13,
+  "files": [
+    {
+      "path": "app/cuadrante-horarios/apple-touch-icon.png",
+      "source": "apps/cuadrante-horarios/apple-touch-icon.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/cuadrante-horarios/apple-touch-icon.png",
+      "bytes": 57208,
+      "sha256": "0401d99bff3ca54b29bc8a3fc4f3a7e7b56636e1ae94b1d057cefbc4283f66cf",
+      "live_match": true,
+      "source_sha256": "0401d99bff3ca54b29bc8a3fc4f3a7e7b56636e1ae94b1d057cefbc4283f66cf"
+    },
+    {
+      "path": "app/cuadrante-horarios/favicon.ico",
+      "source": "apps/cuadrante-horarios/favicon.ico",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/cuadrante-horarios/favicon.ico",
+      "bytes": 2333,
+      "sha256": "0350bc24eeea9f1f8b2629865b600dd0b390242727ef94c7e47c0c6206ef4cc2",
+      "live_match": true,
+      "source_sha256": "0350bc24eeea9f1f8b2629865b600dd0b390242727ef94c7e47c0c6206ef4cc2"
+    },
+    {
+      "path": "app/cuadrante-horarios/favicon.svg",
+      "source": "apps/cuadrante-horarios/favicon.svg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/cuadrante-horarios/favicon.svg",
+      "bytes": 2347,
+      "sha256": "e468ddf04642fa1fa8f15237c3c1813afb685fdb5dec692dc49fa44b5bd90cc7",
+      "live_match": true,
+      "source_sha256": "e468ddf04642fa1fa8f15237c3c1813afb685fdb5dec692dc49fa44b5bd90cc7"
+    },
+    {
+      "path": "app/cuadrante-horarios/icon-192.png",
+      "source": "apps/cuadrante-horarios/icon-192.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/cuadrante-horarios/icon-192.png",
+      "bytes": 64529,
+      "sha256": "d641a2b1aacae0bacb36f8ed3179787a0050c4718bf1cd649b61c796f50153e5",
+      "live_match": true,
+      "source_sha256": "d641a2b1aacae0bacb36f8ed3179787a0050c4718bf1cd649b61c796f50153e5"
+    },
+    {
+      "path": "app/cuadrante-horarios/icon-512.png",
+      "source": "apps/cuadrante-horarios/icon-512.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/cuadrante-horarios/icon-512.png",
+      "bytes": 409395,
+      "sha256": "673887b2351cce401c7fefe58cf89eccd5069cacafb935cbfa7ef780fade707d",
+      "live_match": true,
+      "source_sha256": "673887b2351cce401c7fefe58cf89eccd5069cacafb935cbfa7ef780fade707d"
+    },
+    {
+      "path": "app/cuadrante-horarios/index.html",
+      "source": "apps/cuadrante-horarios/index.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/cuadrante-horarios/index.html",
+      "bytes": 32352,
+      "sha256": "8a758602d7b8c07a0b80dfa0ff80ca5a2ea765a91e26fb1b103b7f18f5461e9b",
+      "live_match": true,
+      "source_sha256": "8a758602d7b8c07a0b80dfa0ff80ca5a2ea765a91e26fb1b103b7f18f5461e9b"
+    },
+    {
+      "path": "app/logitrack-almacen/app.module.js",
+      "source": "apps/logitrack-almacen/app.mjs",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/logitrack-almacen/app.mjs",
+      "bytes": 2324,
+      "sha256": "f511015d60f7f964fb186254a0a6c0322bc678d4057bdc74f37157debf087976",
+      "live_match": true,
+      "source_sha256": "1bab3964613ddd31c1cdaa4189fc6925a0b42edacbc22b43132442025d601d6a"
+    },
+    {
+      "path": "app/logitrack-almacen/index.html",
+      "source": "apps/logitrack-almacen/index.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/logitrack-almacen/index.html",
+      "bytes": 1972,
+      "sha256": "299a0c78b03741441bf31757fe3f07062bc3ff1916a33792ade67b3104b80e85",
+      "live_match": true,
+      "source_sha256": "27a78ace4c2f6e1b8a6675c704cfdbdb893de9570c845a9ea555b7708cefe556"
+    },
+    {
+      "path": "app/logitrack-almacen/kanban.module.js",
+      "source": "apps/logitrack-almacen/kanban.mjs",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/logitrack-almacen/kanban.mjs",
+      "bytes": 1169,
+      "sha256": "285f150e09b45326edcf12b9dbb042ab34b689caf74d06d4130f4ac9592bf43b",
+      "live_match": true,
+      "source_sha256": "285f150e09b45326edcf12b9dbb042ab34b689caf74d06d4130f4ac9592bf43b"
+    },
+    {
+      "path": "app/logitrack-almacen/style.css",
+      "source": "apps/logitrack-almacen/style.css",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSB/8ed0405958b9fe09f2e3164528e91e2f04d13bdb/apps/logitrack-almacen/style.css",
+      "bytes": 2502,
+      "sha256": "e229bfa500402c84f40b17e97efd947b866606c25007d5a7f4675aafee46b39e",
+      "live_match": true,
+      "source_sha256": "e229bfa500402c84f40b17e97efd947b866606c25007d5a7f4675aafee46b39e"
+    },
+    {
+      "path": "cuadrante-de-horarios/index.html",
+      "bytes": 14290,
+      "sha256": "ebee8a5957bdc9528a4d9e81d690a5cc149ee459fb8c3c4adee7db292db8b5c8",
+      "baseline_sha256": "bd7018e42ce2fe6a1ea8b169d369a500018e67f727b437f01fc28da365a864c3",
+      "metadata": true
+    },
+    {
+      "path": "logitrack-almacen/index.html",
+      "bytes": 16274,
+      "sha256": "ab1834035a1ac613b8ca1627f7b6e6e227e610729acadbf473d7a705d648e4db",
+      "baseline_sha256": "2956754e9576673287ec6b743b60c2b8f799652da0cdf2ac9610265adc16b534",
+      "metadata": true
+    },
+    {
+      "path": "catalogo.json",
+      "bytes": 71961,
+      "sha256": "1b036eac869dbe85060596c74603215ee09cad1f4228fce892beec0b1c61b798",
+      "baseline_sha256": "d7d979e90a4dc38d9083ca519ea73e277b5ee70b876568ed7815533b7f424d00",
+      "metadata": true
+    }
+  ],
+  "zip_sha256": "14c6405f49f87c73b8cb35c76477909c51347bcd25492bebda279ced15fc879e",
+  "deployment_blocker": "file-manager session expired, HTTP 404"
+}

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.20e",
+  "version": "2026.12.30.20f",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -1398,8 +1398,8 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/cuadrante-horarios/",
-      "alternative": null,
+      "target": "https://msbross.me/app/cuadrante-horarios/",
+      "alternative": "https://manuelalvarez.dev/cuadrante-horarios/",
       "features": [
         "Turnos",
         "Planificación",
@@ -1408,7 +1408,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Semilla vacía por defecto, ejemplos ficticios opcionales, extras dentro de jornada y parámetros ajustables. Almacenamiento local, sin sincronización prometida.",
+      "verification": "Semilla vacía por defecto, ejemplos ficticios opcionales, extras dentro de jornada y parámetros ajustables. Almacenamiento local, sin sincronización prometida. Los datos del navegador permanecen en su sitio original; la copia local en MSBross no los sincroniza automáticamente.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -1745,8 +1745,8 @@
         "paletteVerified": false,
         "stage": "public"
       },
-      "target": "https://manuelalvarez.dev/MSB/apps/logitrack-almacen/",
-      "alternative": "https://trello.com/b/IRVpzuUt/logitrack-operaciones-de-almacen",
+      "target": "https://msbross.me/app/logitrack-almacen/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/logitrack-almacen/",
       "features": [
         "Gestión de pedidos",
         "Picking y packing",
@@ -1756,8 +1756,9 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Tablero local de práctica con estados editables y métricas calculadas, sin depender de un tablero privado. Trello histórico como referencia.",
-      "launch_label": "ABRIR CASO DE ESTUDIO"
+      "verification": "Tablero local de práctica con estados editables y métricas calculadas, sin depender de un tablero privado. Trello histórico como referencia. Los datos del navegador permanecen en su sitio original; la copia local en MSBross no los sincroniza automáticamente.",
+      "launch_label": "ABRIR CASO DE ESTUDIO",
+      "reference": "https://trello.com/b/IRVpzuUt/logitrack-operaciones-de-almacen"
     },
     {
       "id": 56,
