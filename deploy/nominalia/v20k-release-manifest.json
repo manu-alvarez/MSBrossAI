@@ -1,0 +1,233 @@
+{
+  "release": "2026.12.30.20k",
+  "source": "600535b6e7a7488627214f92f33f3a0ff47ffee5",
+  "verified": 46,
+  "root_sha256": "ecffdb87b364901b343c04f51c194182575b7fadc1bf91dc429ed7596df6d86a",
+  "files": [
+    {
+      "path": "app/jartosdto/404.html",
+      "sha256": "e0255cac6b43c59191f0e3a217bff1320bfdfd458d13c7c1837c46af63354022",
+      "bytes": 6466
+    },
+    {
+      "path": "app/jartosdto/404/index.html",
+      "sha256": "e0255cac6b43c59191f0e3a217bff1320bfdfd458d13c7c1837c46af63354022",
+      "bytes": 6466
+    },
+    {
+      "path": "app/jartosdto/__next.__PAGE__.txt",
+      "sha256": "e3e3a19b6148a10e3c44b320a3a6bedf9ff0ddd57f7baabe72a097278b114064",
+      "bytes": 442
+    },
+    {
+      "path": "app/jartosdto/__next._full.txt",
+      "sha256": "bb1e2881aa70dec6739396980ae34eb5da5382dd1aa773a7b2d4316852ef5f20",
+      "bytes": 3195
+    },
+    {
+      "path": "app/jartosdto/__next._head.txt",
+      "sha256": "3e68d2571900f08a3ffe0fa9dab9b90da287f66b0a3d6cea0d3abc7e903417d0",
+      "bytes": 873
+    },
+    {
+      "path": "app/jartosdto/__next._index.txt",
+      "sha256": "0a7354cb8b5c975d11776f489d9ddacdc2e0553de81d96f3d48e7dbdd793ebd8",
+      "bytes": 1636
+    },
+    {
+      "path": "app/jartosdto/__next._tree.txt",
+      "sha256": "27211b5e8aa78c0f7e62bb97ce83e60ce008a498e62e14c637b92dd55c4f622a",
+      "bytes": 258
+    },
+    {
+      "path": "app/jartosdto/_next/static/E2jBhNm_eR0N-Is-Kwb2E/_buildManifest.js",
+      "sha256": "d1cf8a9bf499f4bb09b174eb48bcfba9e5fbf627a5ebd2b999a49111276ce3c3",
+      "bytes": 478
+    },
+    {
+      "path": "app/jartosdto/_next/static/E2jBhNm_eR0N-Is-Kwb2E/_ssgManifest.js",
+      "sha256": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+      "bytes": 80
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/347.034ef5e1303bd7c2.js",
+      "sha256": "1736d23449ae144d199b1d82c3ff70195e24c9c4ae8fa730a3207346fe274646",
+      "bytes": 5746
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/3dbaed41-8df58ad6b337ec74.js",
+      "sha256": "a046fe45b4437b7021188442d42b07e6a155e2296feaad5ca68817a094fcc5f1",
+      "bytes": 199863
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/420-c133bec36e3f066c.js",
+      "sha256": "77dd1207a7baf151de360f2574a00c3dfed9cd6a02d898a801cb3d34fbb43e41",
+      "bytes": 222024
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/670-bc83caeb19de726d.js",
+      "sha256": "4448ec9c25d7f8bb974c568877cb8ceb2b16b25052af2c9ee216d1a5d2998890",
+      "bytes": 144173
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/976.003a7c610d5dbe10.js",
+      "sha256": "d11b649cee45f6ce6d14bb24575dd7b96d621b7551d2e81c38b929f87198e444",
+      "bytes": 22570
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/app/_global-error/page-bd249f1f5a5e0a8a.js",
+      "sha256": "09e61448c31695a9397f1b233ef1e2f1c3a8fdc2086b48bae193a01f3246ac9d",
+      "bytes": 147
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/app/_not-found/page-5b789c6e5c309b9f.js",
+      "sha256": "c60de196b39fe5389af7212cfdb4536432b856cab349d9b7bb191f890e1253d7",
+      "bytes": 2661
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/app/layout-650d3bd1a276098e.js",
+      "sha256": "5f9928b29dd9168824ec2286b1741022cac796448e27e94f5cfb79a140c9ab0d",
+      "bytes": 193
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/app/page-590b3eac93f2e1ab.js",
+      "sha256": "8f6fda597c1e4995d9c97da1533c66cb5fc4ceda762f1372d52ec3d62199bd68",
+      "bytes": 37236
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/d9a41426.d8aec5ea3cdcdb53.js",
+      "sha256": "727c1a6d1c786c4177fcdddc188f1cc45633a0799bc29e871b5f41cb0d15e3d2",
+      "bytes": 503229
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/framework-92f5152dbf0902b9.js",
+      "sha256": "3b627e0b3dfbef4f0fe1d7aecdcabe05690ba84c2db616e3a9a97060efb296bc",
+      "bytes": 189676
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/main-8bac56010f1486f3.js",
+      "sha256": "63b34f60e17e626161344a4ddf49f4590e3cb5aea2bd441b03cd8105a6df6b90",
+      "bytes": 136854
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/main-app-80c4a74f381114b9.js",
+      "sha256": "1a521442f34fcf5426a04ff32ac67d671eaa47ac78228b6f22795f0fd7713430",
+      "bytes": 510
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/next/dist/client/components/builtin/app-error-bd249f1f5a5e0a8a.js",
+      "sha256": "09e61448c31695a9397f1b233ef1e2f1c3a8fdc2086b48bae193a01f3246ac9d",
+      "bytes": 147
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/next/dist/client/components/builtin/forbidden-bd249f1f5a5e0a8a.js",
+      "sha256": "09e61448c31695a9397f1b233ef1e2f1c3a8fdc2086b48bae193a01f3246ac9d",
+      "bytes": 147
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/next/dist/client/components/builtin/global-error-4feb4253df3d1407.js",
+      "sha256": "b532df514bae5e37bb4198362946dcedb49e13cfd41f0c23ac1e0f56dbfc92be",
+      "bytes": 179
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/next/dist/client/components/builtin/not-found-bd249f1f5a5e0a8a.js",
+      "sha256": "09e61448c31695a9397f1b233ef1e2f1c3a8fdc2086b48bae193a01f3246ac9d",
+      "bytes": 147
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/next/dist/client/components/builtin/unauthorized-bd249f1f5a5e0a8a.js",
+      "sha256": "09e61448c31695a9397f1b233ef1e2f1c3a8fdc2086b48bae193a01f3246ac9d",
+      "bytes": 147
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "bytes": 112594
+    },
+    {
+      "path": "app/jartosdto/_next/static/chunks/webpack-562259fa2e01adfe.js",
+      "sha256": "7ae097ad81c8bb3a906c27920d0ffe503a5b6ac7b02a9edb550fcea6b0f51e91",
+      "bytes": 3403
+    },
+    {
+      "path": "app/jartosdto/_next/static/css/e971cd5d27a7fee7.css",
+      "sha256": "7bdc7320c291a2fff286f5648109d721cbbb15775752b827bd260c8f0f3c7941",
+      "bytes": 14197
+    },
+    {
+      "path": "app/jartosdto/_not-found/__next._full.txt",
+      "sha256": "f73e5893abeaaa734c987d1884ca197af39f40109c832201cbfa11d9873ab8c9",
+      "bytes": 3532
+    },
+    {
+      "path": "app/jartosdto/_not-found/__next._head.txt",
+      "sha256": "2b7dcb34f7cc2f8a9313dde88a5f3774b70f8a9369d9af0f60581e10fbe9d039",
+      "bytes": 924
+    },
+    {
+      "path": "app/jartosdto/_not-found/__next._index.txt",
+      "sha256": "7b35bf89f09d91134015f5e3caec19dfdcba05c1ca9ecfaf8b7c71a928026277",
+      "bytes": 542
+    },
+    {
+      "path": "app/jartosdto/_not-found/__next._not-found.__PAGE__.txt",
+      "sha256": "2622f1c5cf7a5e15c74044787a6472c5e250f0a2ca98bb8552840d4873ad73a7",
+      "bytes": 1382
+    },
+    {
+      "path": "app/jartosdto/_not-found/__next._not-found.txt",
+      "sha256": "bd6ef5033501852958fa64b9bcc451f86e4bdc28d1547babe0d2fad2bc5e87cf",
+      "bytes": 270
+    },
+    {
+      "path": "app/jartosdto/_not-found/__next._tree.txt",
+      "sha256": "e26f37d16825f3240242b9513f02724ee432537f8b0f85a9ae2c9e8dfe3b6d79",
+      "bytes": 332
+    },
+    {
+      "path": "app/jartosdto/_not-found/index.html",
+      "sha256": "e0255cac6b43c59191f0e3a217bff1320bfdfd458d13c7c1837c46af63354022",
+      "bytes": 6466
+    },
+    {
+      "path": "app/jartosdto/_not-found/index.txt",
+      "sha256": "f73e5893abeaaa734c987d1884ca197af39f40109c832201cbfa11d9873ab8c9",
+      "bytes": 3532
+    },
+    {
+      "path": "app/jartosdto/favicon.ico",
+      "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+      "bytes": 25931
+    },
+    {
+      "path": "app/jartosdto/index.txt",
+      "sha256": "bb1e2881aa70dec6739396980ae34eb5da5382dd1aa773a7b2d4316852ef5f20",
+      "bytes": 3195
+    },
+    {
+      "path": "app/jartosdto/pdf.worker.min.js",
+      "sha256": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31",
+      "bytes": 1327591
+    },
+    {
+      "path": "app/jartosdto/pdfjs-LICENSE.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    },
+    {
+      "path": "app/jartosdto/index.html",
+      "sha256": "cde22fc24252b76dd4951b2c91c30bf5f0694123d655aa2a7bab871755e99a54",
+      "bytes": 10035
+    },
+    {
+      "path": "jartosdto/index.html",
+      "sha256": "c2cf7311ecb3c1e408dc60f151ad1b40e60b347b422a3a46d08d451e5f1e3ee6",
+      "bytes": 14528
+    },
+    {
+      "path": "catalogo.json",
+      "sha256": "bfb98ca012a7554b4e0f9a16aec8345f2865e7294c48554a5b398ce4abf1ed20",
+      "bytes": 72310
+    }
+  ]
+}
