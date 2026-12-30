@@ -3,6 +3,8 @@ import hashlib,json,os,sys
 from pathlib import Path
 
 MODEL_FILE='onnx/model_quint8_avx2.onnx'
+MODEL_SHA256='b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21'
+TOKENIZER_SHA256='be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037'
 DIM=384
 BATCH=8
 MAX_CHUNKS=4000
@@ -15,6 +17,10 @@ def load_model(model_dir):
     from tokenizers import Tokenizer
     root=Path(model_dir); model=root/MODEL_FILE; tokenizer=root/'tokenizer.json'
     if not root.is_absolute() or not model.is_file() or not tokenizer.is_file():raise RuntimeError('Cached local model unavailable')
+    for path,expected in ((model,MODEL_SHA256),(tokenizer,TOKENIZER_SHA256)):
+        with path.open('rb') as stream:
+            if hashlib.file_digest(stream,'sha256').hexdigest()!=expected:raise RuntimeError('Cached artifact checksum mismatch')
+    ort.disable_telemetry_events()
     tok=Tokenizer.from_file(str(tokenizer)); tok.enable_truncation(max_length=256); tok.enable_padding(pad_id=0,pad_token='[PAD]')
     opts=ort.SessionOptions();opts.intra_op_num_threads=2;opts.inter_op_num_threads=1;opts.execution_mode=ort.ExecutionMode.ORT_SEQUENTIAL;opts.graph_optimization_level=ort.GraphOptimizationLevel.ORT_ENABLE_EXTENDED
     session=ort.InferenceSession(str(model),sess_options=opts,providers=['CPUExecutionProvider'])

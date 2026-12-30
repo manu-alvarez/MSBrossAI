@@ -20,7 +20,7 @@ def worker(payload):
     if not ready():raise RuntimeError('Owner semantic index not configured')
     executable=os.environ['JARTOS_EMBED_PYTHON']; script=Path(__file__).with_name('embedding_worker.py')
     # Pass only local runtime configuration; no provider credentials, auth tokens or inherited env secrets.
-    env={'PATH':os.defpath,'HOME':str(Path.home()),'JARTOS_EMBED_MODEL_DIR':os.environ['JARTOS_EMBED_MODEL_DIR'],'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','VECLIB_MAXIMUM_THREADS':'1','TOKENIZERS_PARALLELISM':'false','PYTHONNOUSERSITE':'1'}
+    env={'PATH':os.defpath,'HOME':str(Path.home()),'JARTOS_EMBED_MODEL_DIR':os.environ['JARTOS_EMBED_MODEL_DIR'],'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','HF_HUB_DISABLE_TELEMETRY':'1','DISABLE_TELEMETRY':'1','DO_NOT_TRACK':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','VECLIB_MAXIMUM_THREADS':'1','TOKENIZERS_PARALLELISM':'false','PYTHONNOUSERSITE':'1'}
     result=subprocess.run([executable,str(script)],input=json.dumps(payload).encode(),capture_output=True,timeout=240,env=env,check=True)
     return json.loads(result.stdout)
 
