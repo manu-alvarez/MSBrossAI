@@ -5,7 +5,6 @@ import {useRouter} from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { SearchBar } from "@/components/search/SearchBar";
 import { TravelSearchForm } from "@/components/search/TravelSearchForm";
-import { ManualComparison } from "@/components/search/ManualComparison";
 
 const CATEGORIES = [
   { label: "Viajes", icon: "🌍", query: "ofertas viaje pack completo", color: "gold", description: "Vuelos + Hotel + Transporte" },
@@ -54,7 +53,7 @@ export default function HomePage() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
           </span>
-          Búsqueda y comparación de ofertas
+          Búsqueda profunda de ofertas
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6">
@@ -63,7 +62,7 @@ export default function HomePage() {
         </h1>
         
         <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-          Busca productos en comercios, compara precios observados y consulta su fuente original. El precio final se confirma siempre en la tienda.
+          Busca productos en comercios y descubre sus mejores precios observados, ordenados y con enlace a la oferta. Confirma el precio final siempre en la tienda.
         </p>
       </motion.div>
 
@@ -127,7 +126,6 @@ export default function HomePage() {
         </AnimatePresence>
       </div>
 
-      <ManualComparison />
       {/* ═══ FAMILY MODE — Dedicated Premium Banner ═══ */}
       <motion.div
         className="w-full max-w-6xl z-10 mb-14"

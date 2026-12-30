@@ -13,7 +13,7 @@ export async function GET(req:NextRequest){
 }
 export async function POST(req:NextRequest){
   const cfg=searchConfig();
-  if(!cfg.enabled)return response(503,"Búsqueda automática no disponible: no hay proveedor Free verificado. Puedes usar los enlaces externos y el comparador.");
+  if(!cfg.enabled)return response(503,"Búsqueda automática no disponible: no hay proveedor Free verificado. Puedes consultar los enlaces externos mientras se restablece el proveedor.");
   if(cfg.ownerMode?!ownerAuthorized(req.headers,process.env,true):req.headers.get("origin")!=="https://api.msbross.me")return response(403,"Origen o identidad no permitidos.");
   try {
     if(!req.headers.get("content-type")?.startsWith("application/json")||Number(req.headers.get("content-length")||0)>6000)return response(400,"Formato no válido.");

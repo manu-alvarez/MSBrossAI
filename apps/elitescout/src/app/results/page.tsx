@@ -109,11 +109,11 @@ function ResultsContent() {
           {consent&&!config.owner&&<SearchVerification siteKey={config.siteKey} onToken={setToken} attempt={attempt}/>}
           <button type="button" disabled={(!config.owner&&!token)||!consent||isLoading||!query.trim()} onClick={handleSearch} className="rounded-xl bg-gold/20 px-4 py-2 text-gold disabled:opacity-40">{isLoading?"Buscando…":"Buscar ofertas"}</button>
           <p className="text-xs text-text-secondary">Solo precios EUR identificados en el texto de comercios; no confirmamos stock, envío ni precio de caja.</p>
-        </>:<p role="status">Búsqueda automática no disponible para esta consulta. No se han inventado ofertas.</p>}
+        </>:<p role="status">El buscador automático no está disponible para esta consulta. No se han inventado ofertas.</p>}
         <div className="flex flex-wrap gap-3 text-cyan text-sm">
           <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query,tbm:"shop"})}>Google Shopping ↗</a>
           <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/search?"+new URLSearchParams({q:query+" precio oferta"})}>Buscar en la web ↗</a>
-          <a href="/app/elitescout/">Comparar manualmente</a>
+          <a href="/app/elitescout/">Nueva búsqueda</a>
         </div>
       </section>
       {results&&<p className="text-sm mb-5 text-text-secondary">{results.products.length===0?"No se encontraron precios con evidencia suficiente. Consulta las fuentes externas.":"Precios observados en la fuente; el total se muestra solo si consta explícitamente. Los importes sin total no ganan una comparación de costes completos."}</p>}

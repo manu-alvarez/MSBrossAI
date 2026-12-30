@@ -5,7 +5,7 @@ export function searchConfig(env=process.env,now=Date.now()){
   const mode:"keyless-light"|"keyed-free"|"disabled"=env.ELITESCOUT_PROVIDER==="keyless-light"?"keyless-light":env.ELITESCOUT_PROVIDER==="keyed-free"?"keyed-free":"disabled";
   const providerReady=mode==="keyless-light"?env.ELITESCOUT_KEYLESS_LIGHT_APPROVED==="true":mode==="keyed-free"&&env.ELITESCOUT_TAVILY_PLAN==="free-no-payg"&&Boolean(env.ELITESCOUT_TAVILY_KEY);
   const ownerMode=env.ELITESCOUT_AUTH==="tailscale-owner";
-  const ownerReady=ownerMode&&mode==="keyless-light"&&Boolean(env.ELITESCOUT_OWNER_LOGIN&&env.ELITESCOUT_OWNER_ORIGIN)&&/^https:\/\/[a-z0-9.-]+\.ts\.net:\d{2,5}$/.test(env.ELITESCOUT_OWNER_ORIGIN||"");
+  const ownerReady=ownerMode&&(mode==="keyless-light"||mode==="keyed-free")&&Boolean(env.ELITESCOUT_OWNER_LOGIN&&env.ELITESCOUT_OWNER_ORIGIN)&&/^https:\/\/[a-z0-9.-]+\.ts\.net:\d{2,5}$/.test(env.ELITESCOUT_OWNER_ORIGIN||"");
   const authReady=ownerMode?ownerReady:mode==="keyed-free"&&Boolean(env.ELITESCOUT_TURNSTILE_SECRET&&env.ELITESCOUT_TURNSTILE_SITEKEY);
   const enabled=env.ELITESCOUT_SEARCH_ENABLED==="true"&&providerReady&&expires>now&&expires-now<=MAX_ATTESTATION&&authReady&&Boolean(env.ELITESCOUT_BUDGET_DIR&&domains.length);
   return {enabled,mode,ownerMode,domains,siteKey:enabled&&!ownerMode?env.ELITESCOUT_TURNSTILE_SITEKEY||"":""} as const;

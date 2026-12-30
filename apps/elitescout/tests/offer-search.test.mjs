@@ -56,3 +56,10 @@ test("owner mode requires exact private host+origin+identity and disallows publi
   assert.equal(ownerAuthorized(headers,env,true),true);headers.set("origin","https://api.msbross.me");assert.equal(ownerAuthorized(headers,env,true),false);
   headers.delete("tailscale-user-login");assert.equal(ownerAuthorized(headers,env),false);
 });
+
+test("owner keyed Free requires attested plan and credential; no public keyless",()=>{
+  const env={ELITESCOUT_AUTH:"tailscale-owner",ELITESCOUT_OWNER_LOGIN:"owner@example.test",ELITESCOUT_OWNER_ORIGIN:"https://node.tailnet.ts.net:18493",ELITESCOUT_PROVIDER:"keyed-free",ELITESCOUT_TAVILY_PLAN:"free-no-payg",ELITESCOUT_TAVILY_KEY:"fixture",ELITESCOUT_SEARCH_ENABLED:"true",ELITESCOUT_FREE_ATTESTED_UNTIL:"2027-01-03T00:00:00Z",ELITESCOUT_BUDGET_DIR:"/tmp/fixture",ELITESCOUT_MERCHANT_HOSTS:"store-a.example"};
+  const cfg=searchConfig(env,Date.parse(date));assert.equal(cfg.enabled,true);assert.equal(cfg.siteKey,"");
+  assert.equal(searchConfig({...env,ELITESCOUT_TAVILY_PLAN:"paid"},Date.parse(date)).enabled,false);
+  assert.equal(searchConfig({...env,ELITESCOUT_TAVILY_KEY:""},Date.parse(date)).enabled,false);
+});
