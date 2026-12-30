@@ -58,6 +58,7 @@ interface ChatState {
   isStreaming: boolean;
   selectedModel: string;
   webSearchEnabled: boolean;
+  ragEnabled: boolean;
   temperature: number;
   maxTokens: number;
   autoSpeak: boolean;
@@ -69,6 +70,7 @@ interface ChatState {
   setIsStreaming: (v: boolean) => void;
   setSelectedModel: (m: string) => void;
   setWebSearchEnabled: (v: boolean) => void;
+  setRagEnabled: (v: boolean) => void;
   setTemperature: (t: number) => void;
   setMaxTokens: (t: number) => void;
   setAutoSpeak: (v: boolean) => void;
@@ -81,6 +83,7 @@ export const useChatStore = create<ChatState>((set) => ({
   isStreaming: false,
   selectedModel: "gpt-4o",
   webSearchEnabled: false,
+  ragEnabled: false,
   temperature: 0.7,
   maxTokens: 4096,
   autoSpeak: false,
@@ -101,6 +104,7 @@ export const useChatStore = create<ChatState>((set) => ({
   setIsStreaming: (isStreaming) => set({ isStreaming }),
   setSelectedModel: (selectedModel) => set({ selectedModel }),
   setWebSearchEnabled: (webSearchEnabled) => set({ webSearchEnabled }),
+  setRagEnabled: (ragEnabled) => set({ ragEnabled }),
   setTemperature: (temperature) => set({ temperature }),
   setMaxTokens: (maxTokens) => set({ maxTokens }),
   setAutoSpeak: (autoSpeak) => set({ autoSpeak }),
