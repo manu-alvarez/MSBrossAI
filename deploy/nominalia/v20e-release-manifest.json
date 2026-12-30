@@ -1,0 +1,734 @@
+{
+  "release": "2026.12.30.20e",
+  "status": "deployed_verified",
+  "live_host": "https://msbross.me/",
+  "count": 48,
+  "files": [
+    {
+      "path": "app/tarot-rws/img/Tarot RWS.jpeg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/Tarot%20RWS.jpeg",
+      "bytes": 2570040,
+      "sha256": "672c08074cc01b9153db0e80b0ea3886d1e6417d0a3830cb96562955ed63d853",
+      "source_sha256": "672c08074cc01b9153db0e80b0ea3886d1e6417d0a3830cb96562955ed63d853"
+    },
+    {
+      "path": "app/tarot-rws/img/app_icon.jpeg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/app_icon.jpeg",
+      "bytes": 2570040,
+      "sha256": "672c08074cc01b9153db0e80b0ea3886d1e6417d0a3830cb96562955ed63d853",
+      "source_sha256": "672c08074cc01b9153db0e80b0ea3886d1e6417d0a3830cb96562955ed63d853"
+    },
+    {
+      "path": "app/tarot-rws/img/card_back.jpg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/card_back.jpg",
+      "bytes": 1087496,
+      "sha256": "756a442f2dabdec0565bbd292b42917d144f76e28b0d980449d9ff2ecd88a1e3",
+      "source_sha256": "756a442f2dabdec0565bbd292b42917d144f76e28b0d980449d9ff2ecd88a1e3"
+    },
+    {
+      "path": "app/tarot-rws/img/hero_banner.jpg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/hero_banner.jpg",
+      "bytes": 850847,
+      "sha256": "ab45c27faaeb583a72ed99cf0b67e5b3b0dc7547a0008eba6974bb77ad998c86",
+      "source_sha256": "ab45c27faaeb583a72ed99cf0b67e5b3b0dc7547a0008eba6974bb77ad998c86"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_bastos.jpg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/icon_bastos.jpg",
+      "bytes": 452836,
+      "sha256": "d4cdeeee7ee31f668bab6b780a77cb1c9e479d9b88640e5a81247726a5559a8c",
+      "source_sha256": "d4cdeeee7ee31f668bab6b780a77cb1c9e479d9b88640e5a81247726a5559a8c"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_copas.jpg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/icon_copas.jpg",
+      "bytes": 551832,
+      "sha256": "d5820063c88e44cca01a764ceeef71a7d7e8157abc78972bc8363a2b923db374",
+      "source_sha256": "d5820063c88e44cca01a764ceeef71a7d7e8157abc78972bc8363a2b923db374"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_espadas.jpg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/icon_espadas.jpg",
+      "bytes": 524533,
+      "sha256": "9a3a2042e5bbab83ee96ca4872ee406decb229d2e0d6e24bde350cb911a38bc7",
+      "source_sha256": "9a3a2042e5bbab83ee96ca4872ee406decb229d2e0d6e24bde350cb911a38bc7"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_oros.jpg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/icon_oros.jpg",
+      "bytes": 723982,
+      "sha256": "1d74863a57ef3683e91c391e1e9f4e0992d9ef22dc3100231911cbe8bd259a50",
+      "source_sha256": "1d74863a57ef3683e91c391e1e9f4e0992d9ef22dc3100231911cbe8bd259a50"
+    },
+    {
+      "path": "app/tarot-rws/img/mystic_background.jpg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/img/mystic_background.jpg",
+      "bytes": 509133,
+      "sha256": "2a5429dcbfaf515bf7581a3267496286684cb9d5c729a3d40ee1b7fcb55e8e66",
+      "source_sha256": "2a5429dcbfaf515bf7581a3267496286684cb9d5c729a3d40ee1b7fcb55e8e66"
+    },
+    {
+      "path": "app/tarot-rws/index.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/tarot-rws/37f85e0b7a55b1c84d3e82cb555032cacfb214d9/index.html",
+      "bytes": 156694,
+      "sha256": "2a56130d2526ec05c2be4493e3b5c4a1342002a0656381c4475a1753370a0dd3",
+      "source_sha256": "2a56130d2526ec05c2be4493e3b5c4a1342002a0656381c4475a1753370a0dd3"
+    },
+    {
+      "path": "app/tarot-maya/Tarot-Maya.jpeg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/Tarot-Maya.jpeg",
+      "bytes": 1132079,
+      "sha256": "e1375aee882f4d428d342d313fda36465a23f7768765ebf30a2572955e972247",
+      "source_sha256": "e1375aee882f4d428d342d313fda36465a23f7768765ebf30a2572955e972247"
+    },
+    {
+      "path": "app/tarot-maya/apple-touch-icon.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/apple-touch-icon.png",
+      "bytes": 84842,
+      "sha256": "7bdb9ceb966d85226c25d058622b5222ad077421064c23e2ca30c143503ae48f",
+      "source_sha256": "7bdb9ceb966d85226c25d058622b5222ad077421064c23e2ca30c143503ae48f"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/dog.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/dog.png",
+      "bytes": 981359,
+      "sha256": "c20ef7c63e23634eb778d67e3d07c20ef32def97313f91b754ec14279b69a193",
+      "source_sha256": "c20ef7c63e23634eb778d67e3d07c20ef32def97313f91b754ec14279b69a193"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/dragon.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/dragon.png",
+      "bytes": 1073991,
+      "sha256": "81335f87f7c32f855193a45bf5270693e54d7f49cc35b1f9b30f92304bf6b8ad",
+      "source_sha256": "81335f87f7c32f855193a45bf5270693e54d7f49cc35b1f9b30f92304bf6b8ad"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/eagle.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/eagle.png",
+      "bytes": 1067206,
+      "sha256": "2ddba90784c4229c6673f1b3ee274323250f082faf2344d548f5d6c7d5d97253",
+      "source_sha256": "2ddba90784c4229c6673f1b3ee274323250f082faf2344d548f5d6c7d5d97253"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/earth.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/earth.png",
+      "bytes": 950490,
+      "sha256": "d291a77b9c55944354afbde9af7250e0cc23be12665bc82d69094dc073292c3b",
+      "source_sha256": "d291a77b9c55944354afbde9af7250e0cc23be12665bc82d69094dc073292c3b"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/hand.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/hand.png",
+      "bytes": 1031713,
+      "sha256": "2d5e460fdbf191a7765ca2762acba1e8194ec259a89d91c818c9d83f7480340e",
+      "source_sha256": "2d5e460fdbf191a7765ca2762acba1e8194ec259a89d91c818c9d83f7480340e"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/human.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/human.png",
+      "bytes": 923117,
+      "sha256": "2fa7a51607dd30cc08827eb4568acd710f0efb88d18b404b1d6efc27bc894899",
+      "source_sha256": "2fa7a51607dd30cc08827eb4568acd710f0efb88d18b404b1d6efc27bc894899"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/mirror.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/mirror.png",
+      "bytes": 994787,
+      "sha256": "1dc186c4905809b303caf7ddc267ab92210f075c913160e549e328439f9b62d1",
+      "source_sha256": "1dc186c4905809b303caf7ddc267ab92210f075c913160e549e328439f9b62d1"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/monkey.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/monkey.png",
+      "bytes": 1064158,
+      "sha256": "7b5179f88d70cc07df85a6153ce37bbcb2ba2225d93fa72757f23146d582fd3d",
+      "source_sha256": "7b5179f88d70cc07df85a6153ce37bbcb2ba2225d93fa72757f23146d582fd3d"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/moon.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/moon.png",
+      "bytes": 934207,
+      "sha256": "c967cdfa32df26a5522acd91c74a4453bd2fa313ad09a66cfe640f1e9289e3bf",
+      "source_sha256": "c967cdfa32df26a5522acd91c74a4453bd2fa313ad09a66cfe640f1e9289e3bf"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/night.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/night.png",
+      "bytes": 990042,
+      "sha256": "c9b08793d130db3bf910b83f6d4343bf527611fc8529eaa45c5d8e92b059c709",
+      "source_sha256": "c9b08793d130db3bf910b83f6d4343bf527611fc8529eaa45c5d8e92b059c709"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/seed.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/seed.png",
+      "bytes": 950648,
+      "sha256": "989b9f7cb148a46c8658eb6b86ea2fa35963b0e79e4e9cbcdf25b87c4cf14f61",
+      "source_sha256": "989b9f7cb148a46c8658eb6b86ea2fa35963b0e79e4e9cbcdf25b87c4cf14f61"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/serpent.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/serpent.png",
+      "bytes": 916256,
+      "sha256": "5f8baaffbebe5e76cd0c73481add11f821ae02637897178b3249f595ac85adb3",
+      "source_sha256": "5f8baaffbebe5e76cd0c73481add11f821ae02637897178b3249f595ac85adb3"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/skywalker.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/skywalker.png",
+      "bytes": 927377,
+      "sha256": "2e016958e29b583d2e2aea0f77eae1c4c02d45949965a9ed36295e8738c082b0",
+      "source_sha256": "2e016958e29b583d2e2aea0f77eae1c4c02d45949965a9ed36295e8738c082b0"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/star.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/star.png",
+      "bytes": 919984,
+      "sha256": "251e41719c2ce1efc793235b6e06386c0c077e03702e9138e92c7d4c85d6d130",
+      "source_sha256": "251e41719c2ce1efc793235b6e06386c0c077e03702e9138e92c7d4c85d6d130"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/storm.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/storm.png",
+      "bytes": 1083289,
+      "sha256": "2fda7586f166cc139acc0c29f2ffd68abfccabc653b115d44e27fb1776202f0a",
+      "source_sha256": "2fda7586f166cc139acc0c29f2ffd68abfccabc653b115d44e27fb1776202f0a"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/sun.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/sun.png",
+      "bytes": 871532,
+      "sha256": "3ccf4447e824e3e73acae0335e94d5d914c6a243c1c7d537a762f7e9f3678e66",
+      "source_sha256": "3ccf4447e824e3e73acae0335e94d5d914c6a243c1c7d537a762f7e9f3678e66"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/warrior.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/warrior.png",
+      "bytes": 903757,
+      "sha256": "e269d72c7fc34bb5b86a93052af39a72b05b4433573a05b069543c058ce547e1",
+      "source_sha256": "e269d72c7fc34bb5b86a93052af39a72b05b4433573a05b069543c058ce547e1"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/wind.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/wind.png",
+      "bytes": 942673,
+      "sha256": "3ce9d0a727f1827dd66e5750c4fdadfd9b57187a8b1e100e04e45e841b386543",
+      "source_sha256": "3ce9d0a727f1827dd66e5750c4fdadfd9b57187a8b1e100e04e45e841b386543"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/wizard.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/wizard.png",
+      "bytes": 932038,
+      "sha256": "7df853cdf4beee32384ffb925b1f0b8eb8abb33d381b8164df6519df4687091e",
+      "source_sha256": "7df853cdf4beee32384ffb925b1f0b8eb8abb33d381b8164df6519df4687091e"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/worldbridger.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/art_seals/worldbridger.png",
+      "bytes": 1110666,
+      "sha256": "224bfeb76cff4cceb46af4650161603511f7d8106eba4dedddbe6a75684b7627",
+      "source_sha256": "224bfeb76cff4cceb46af4650161603511f7d8106eba4dedddbe6a75684b7627"
+    },
+    {
+      "path": "app/tarot-maya/assets/emblem-wheel.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/assets/emblem-wheel.png",
+      "bytes": 788908,
+      "sha256": "a7a92c71731db6110666fdc29d46b9a6f3ed876ba7273c20897763895a5b2366",
+      "source_sha256": "a7a92c71731db6110666fdc29d46b9a6f3ed876ba7273c20897763895a5b2366"
+    },
+    {
+      "path": "app/tarot-maya/favicon-16x16.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/favicon-16x16.png",
+      "bytes": 774,
+      "sha256": "d2ae32e576f02abdab8dd54bf9c92bf514ef8be858cfbc3040c551d6db118938",
+      "source_sha256": "d2ae32e576f02abdab8dd54bf9c92bf514ef8be858cfbc3040c551d6db118938"
+    },
+    {
+      "path": "app/tarot-maya/favicon-32x32.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/favicon-32x32.png",
+      "bytes": 2869,
+      "sha256": "c3177a0e7b9c766f9fd8168ae313ef041151e15113ab7a70c5b3ebef170538b3",
+      "source_sha256": "c3177a0e7b9c766f9fd8168ae313ef041151e15113ab7a70c5b3ebef170538b3"
+    },
+    {
+      "path": "app/tarot-maya/favicon.ico",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/favicon.ico",
+      "bytes": 10055,
+      "sha256": "7ec19abcba5aaa9651e60462cfefc82cf0a0698ea8bedbedcb0edfff07dd0ad8",
+      "source_sha256": "7ec19abcba5aaa9651e60462cfefc82cf0a0698ea8bedbedcb0edfff07dd0ad8"
+    },
+    {
+      "path": "app/tarot-maya/favicon.svg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/favicon.svg",
+      "bytes": 2028,
+      "sha256": "b23ac32bcca1af8112d4ceb7e0f0a91a36854784f991ad88332886cbfb55b772",
+      "source_sha256": "b23ac32bcca1af8112d4ceb7e0f0a91a36854784f991ad88332886cbfb55b772"
+    },
+    {
+      "path": "app/tarot-maya/icon-192.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/icon-192.png",
+      "bytes": 95739,
+      "sha256": "6d6fb8814f7f3c059f68489d5cc9d5363b3bc147fb59213d4a970c16bc43326e",
+      "source_sha256": "6d6fb8814f7f3c059f68489d5cc9d5363b3bc147fb59213d4a970c16bc43326e"
+    },
+    {
+      "path": "app/tarot-maya/icon-512.png",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/icon-512.png",
+      "bytes": 584980,
+      "sha256": "d9e3515290db00320fece30c0f92da3117731359cea0b0ea69c677ecb40e31c3",
+      "source_sha256": "d9e3515290db00320fece30c0f92da3117731359cea0b0ea69c677ecb40e31c3"
+    },
+    {
+      "path": "app/tarot-maya/index.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/index.html",
+      "bytes": 122477,
+      "sha256": "da94122e09487a7c8fcc48983a924de71aec1bfb135d7d9d55793094f2b0b561",
+      "source_sha256": "da94122e09487a7c8fcc48983a924de71aec1bfb135d7d9d55793094f2b0b561"
+    },
+    {
+      "path": "app/tarot-maya/manifest.webmanifest",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/manifest.webmanifest",
+      "bytes": 710,
+      "sha256": "f41d8da4d3e8cb6d1897bb62a584b3e4918e0027d490bd769bcb46acea8af4e9",
+      "source_sha256": "f41d8da4d3e8cb6d1897bb62a584b3e4918e0027d490bd769bcb46acea8af4e9"
+    },
+    {
+      "path": "app/tarot-maya/og-image.jpeg",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/og-image.jpeg",
+      "bytes": 1132079,
+      "sha256": "e1375aee882f4d428d342d313fda36465a23f7768765ebf30a2572955e972247",
+      "source_sha256": "e1375aee882f4d428d342d313fda36465a23f7768765ebf30a2572955e972247"
+    },
+    {
+      "path": "app/tarot-maya/site.webmanifest",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/site.webmanifest",
+      "bytes": 710,
+      "sha256": "f41d8da4d3e8cb6d1897bb62a584b3e4918e0027d490bd769bcb46acea8af4e9",
+      "source_sha256": "f41d8da4d3e8cb6d1897bb62a584b3e4918e0027d490bd769bcb46acea8af4e9"
+    },
+    {
+      "path": "app/tarot-maya/tarot-maya.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/Tarot-Maya/e31e95e2aa93f110af7156cc9495303ea16b289f/tarot-maya.html",
+      "bytes": 428,
+      "sha256": "48d7b0df430c170356acc54ccac2ecc4c8586b6654e87cc7a91372ed139e84e7",
+      "source_sha256": "48d7b0df430c170356acc54ccac2ecc4c8586b6654e87cc7a91372ed139e84e7"
+    },
+    {
+      "path": "catalogo.json",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSBrossAI/b7d3ef8749815088ee417ded2e300574ca868acb/www/catalogo.json",
+      "bytes": 71619,
+      "sha256": "d7d979e90a4dc38d9083ca519ea73e277b5ee70b876568ed7815533b7f424d00",
+      "source_sha256": "c4cc8a7e411320772ec6812db8063896189ca4b38e1227963546dc648d8126b6",
+      "embedded_metadata": true
+    },
+    {
+      "path": "index.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSBrossAI/b7d3ef8749815088ee417ded2e300574ca868acb/www/index.html",
+      "bytes": 75633,
+      "sha256": "ecffdb87b364901b343c04f51c194182575b7fadc1bf91dc429ed7596df6d86a",
+      "source_sha256": "ecffdb87b364901b343c04f51c194182575b7fadc1bf91dc429ed7596df6d86a"
+    },
+    {
+      "path": "tarot-maya/index.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSBrossAI/b7d3ef8749815088ee417ded2e300574ca868acb/www/tarot-maya/index.html",
+      "bytes": 13993,
+      "sha256": "5a80f20476adc30ce5b4630513194c55ada9f064998b281e47255bcb0bd9253b",
+      "source_sha256": "69f2d1e6b3cf95f3ff80555b97656da43f85f11844e6202b0425a2b797cda703",
+      "embedded_metadata": true
+    },
+    {
+      "path": "tarot-rws/index.html",
+      "url": "https://raw.githubusercontent.com/manu-alvarez/MSBrossAI/b7d3ef8749815088ee417ded2e300574ca868acb/www/tarot-rws/index.html",
+      "bytes": 14030,
+      "sha256": "ba9fd91eb0984ff6350de0c7eab9d30af327308e1dc780114a37531de745f74a",
+      "source_sha256": "dcbb66f916b3b90ad80274ef24372a9c36153a2b5e6b5eb3e2a0e3a08bed11f3",
+      "embedded_metadata": true
+    }
+  ],
+  "verification": [
+    {
+      "path": "app/tarot-rws/img/Tarot RWS.jpeg",
+      "status": 200,
+      "bytes": 2570040,
+      "sha256": "672c08074cc01b9153db0e80b0ea3886d1e6417d0a3830cb96562955ed63d853",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/app_icon.jpeg",
+      "status": 200,
+      "bytes": 2570040,
+      "sha256": "672c08074cc01b9153db0e80b0ea3886d1e6417d0a3830cb96562955ed63d853",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/card_back.jpg",
+      "status": 200,
+      "bytes": 1087496,
+      "sha256": "756a442f2dabdec0565bbd292b42917d144f76e28b0d980449d9ff2ecd88a1e3",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/hero_banner.jpg",
+      "status": 200,
+      "bytes": 850847,
+      "sha256": "ab45c27faaeb583a72ed99cf0b67e5b3b0dc7547a0008eba6974bb77ad998c86",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_bastos.jpg",
+      "status": 200,
+      "bytes": 452836,
+      "sha256": "d4cdeeee7ee31f668bab6b780a77cb1c9e479d9b88640e5a81247726a5559a8c",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_copas.jpg",
+      "status": 200,
+      "bytes": 551832,
+      "sha256": "d5820063c88e44cca01a764ceeef71a7d7e8157abc78972bc8363a2b923db374",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_espadas.jpg",
+      "status": 200,
+      "bytes": 524533,
+      "sha256": "9a3a2042e5bbab83ee96ca4872ee406decb229d2e0d6e24bde350cb911a38bc7",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/icon_oros.jpg",
+      "status": 200,
+      "bytes": 723982,
+      "sha256": "1d74863a57ef3683e91c391e1e9f4e0992d9ef22dc3100231911cbe8bd259a50",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/img/mystic_background.jpg",
+      "status": 200,
+      "bytes": 509133,
+      "sha256": "2a5429dcbfaf515bf7581a3267496286684cb9d5c729a3d40ee1b7fcb55e8e66",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-rws/index.html",
+      "status": 200,
+      "bytes": 156694,
+      "sha256": "2a56130d2526ec05c2be4493e3b5c4a1342002a0656381c4475a1753370a0dd3",
+      "ok": true,
+      "mime": "text/html"
+    },
+    {
+      "path": "app/tarot-maya/Tarot-Maya.jpeg",
+      "status": 200,
+      "bytes": 1132079,
+      "sha256": "e1375aee882f4d428d342d313fda36465a23f7768765ebf30a2572955e972247",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-maya/apple-touch-icon.png",
+      "status": 200,
+      "bytes": 84842,
+      "sha256": "7bdb9ceb966d85226c25d058622b5222ad077421064c23e2ca30c143503ae48f",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/dog.png",
+      "status": 200,
+      "bytes": 981359,
+      "sha256": "c20ef7c63e23634eb778d67e3d07c20ef32def97313f91b754ec14279b69a193",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/dragon.png",
+      "status": 200,
+      "bytes": 1073991,
+      "sha256": "81335f87f7c32f855193a45bf5270693e54d7f49cc35b1f9b30f92304bf6b8ad",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/eagle.png",
+      "status": 200,
+      "bytes": 1067206,
+      "sha256": "2ddba90784c4229c6673f1b3ee274323250f082faf2344d548f5d6c7d5d97253",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/earth.png",
+      "status": 200,
+      "bytes": 950490,
+      "sha256": "d291a77b9c55944354afbde9af7250e0cc23be12665bc82d69094dc073292c3b",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/hand.png",
+      "status": 200,
+      "bytes": 1031713,
+      "sha256": "2d5e460fdbf191a7765ca2762acba1e8194ec259a89d91c818c9d83f7480340e",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/human.png",
+      "status": 200,
+      "bytes": 923117,
+      "sha256": "2fa7a51607dd30cc08827eb4568acd710f0efb88d18b404b1d6efc27bc894899",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/mirror.png",
+      "status": 200,
+      "bytes": 994787,
+      "sha256": "1dc186c4905809b303caf7ddc267ab92210f075c913160e549e328439f9b62d1",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/monkey.png",
+      "status": 200,
+      "bytes": 1064158,
+      "sha256": "7b5179f88d70cc07df85a6153ce37bbcb2ba2225d93fa72757f23146d582fd3d",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/moon.png",
+      "status": 200,
+      "bytes": 934207,
+      "sha256": "c967cdfa32df26a5522acd91c74a4453bd2fa313ad09a66cfe640f1e9289e3bf",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/night.png",
+      "status": 200,
+      "bytes": 990042,
+      "sha256": "c9b08793d130db3bf910b83f6d4343bf527611fc8529eaa45c5d8e92b059c709",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/seed.png",
+      "status": 200,
+      "bytes": 950648,
+      "sha256": "989b9f7cb148a46c8658eb6b86ea2fa35963b0e79e4e9cbcdf25b87c4cf14f61",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/serpent.png",
+      "status": 200,
+      "bytes": 916256,
+      "sha256": "5f8baaffbebe5e76cd0c73481add11f821ae02637897178b3249f595ac85adb3",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/skywalker.png",
+      "status": 200,
+      "bytes": 927377,
+      "sha256": "2e016958e29b583d2e2aea0f77eae1c4c02d45949965a9ed36295e8738c082b0",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/star.png",
+      "status": 200,
+      "bytes": 919984,
+      "sha256": "251e41719c2ce1efc793235b6e06386c0c077e03702e9138e92c7d4c85d6d130",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/storm.png",
+      "status": 200,
+      "bytes": 1083289,
+      "sha256": "2fda7586f166cc139acc0c29f2ffd68abfccabc653b115d44e27fb1776202f0a",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/sun.png",
+      "status": 200,
+      "bytes": 871532,
+      "sha256": "3ccf4447e824e3e73acae0335e94d5d914c6a243c1c7d537a762f7e9f3678e66",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/warrior.png",
+      "status": 200,
+      "bytes": 903757,
+      "sha256": "e269d72c7fc34bb5b86a93052af39a72b05b4433573a05b069543c058ce547e1",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/wind.png",
+      "status": 200,
+      "bytes": 942673,
+      "sha256": "3ce9d0a727f1827dd66e5750c4fdadfd9b57187a8b1e100e04e45e841b386543",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/wizard.png",
+      "status": 200,
+      "bytes": 932038,
+      "sha256": "7df853cdf4beee32384ffb925b1f0b8eb8abb33d381b8164df6519df4687091e",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/art_seals/worldbridger.png",
+      "status": 200,
+      "bytes": 1110666,
+      "sha256": "224bfeb76cff4cceb46af4650161603511f7d8106eba4dedddbe6a75684b7627",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/assets/emblem-wheel.png",
+      "status": 200,
+      "bytes": 788908,
+      "sha256": "a7a92c71731db6110666fdc29d46b9a6f3ed876ba7273c20897763895a5b2366",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/favicon-16x16.png",
+      "status": 200,
+      "bytes": 774,
+      "sha256": "d2ae32e576f02abdab8dd54bf9c92bf514ef8be858cfbc3040c551d6db118938",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/favicon-32x32.png",
+      "status": 200,
+      "bytes": 2869,
+      "sha256": "c3177a0e7b9c766f9fd8168ae313ef041151e15113ab7a70c5b3ebef170538b3",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/favicon.ico",
+      "status": 200,
+      "bytes": 10055,
+      "sha256": "7ec19abcba5aaa9651e60462cfefc82cf0a0698ea8bedbedcb0edfff07dd0ad8",
+      "ok": true,
+      "mime": "image/x-icon"
+    },
+    {
+      "path": "app/tarot-maya/favicon.svg",
+      "status": 200,
+      "bytes": 2028,
+      "sha256": "b23ac32bcca1af8112d4ceb7e0f0a91a36854784f991ad88332886cbfb55b772",
+      "ok": true,
+      "mime": "image/svg+xml"
+    },
+    {
+      "path": "app/tarot-maya/icon-192.png",
+      "status": 200,
+      "bytes": 95739,
+      "sha256": "6d6fb8814f7f3c059f68489d5cc9d5363b3bc147fb59213d4a970c16bc43326e",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/icon-512.png",
+      "status": 200,
+      "bytes": 584980,
+      "sha256": "d9e3515290db00320fece30c0f92da3117731359cea0b0ea69c677ecb40e31c3",
+      "ok": true,
+      "mime": "image/png"
+    },
+    {
+      "path": "app/tarot-maya/index.html",
+      "status": 200,
+      "bytes": 122477,
+      "sha256": "da94122e09487a7c8fcc48983a924de71aec1bfb135d7d9d55793094f2b0b561",
+      "ok": true,
+      "mime": "text/html"
+    },
+    {
+      "path": "app/tarot-maya/manifest.webmanifest",
+      "status": 200,
+      "bytes": 710,
+      "sha256": "f41d8da4d3e8cb6d1897bb62a584b3e4918e0027d490bd769bcb46acea8af4e9",
+      "ok": true,
+      "mime": "application/octet-stream"
+    },
+    {
+      "path": "app/tarot-maya/og-image.jpeg",
+      "status": 200,
+      "bytes": 1132079,
+      "sha256": "e1375aee882f4d428d342d313fda36465a23f7768765ebf30a2572955e972247",
+      "ok": true,
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "app/tarot-maya/site.webmanifest",
+      "status": 200,
+      "bytes": 710,
+      "sha256": "f41d8da4d3e8cb6d1897bb62a584b3e4918e0027d490bd769bcb46acea8af4e9",
+      "ok": true,
+      "mime": "application/octet-stream"
+    },
+    {
+      "path": "app/tarot-maya/tarot-maya.html",
+      "status": 200,
+      "bytes": 428,
+      "sha256": "48d7b0df430c170356acc54ccac2ecc4c8586b6654e87cc7a91372ed139e84e7",
+      "ok": true,
+      "mime": "text/html"
+    },
+    {
+      "path": "catalogo.json",
+      "status": 200,
+      "bytes": 71619,
+      "sha256": "d7d979e90a4dc38d9083ca519ea73e277b5ee70b876568ed7815533b7f424d00",
+      "ok": true,
+      "mime": "application/json"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 75633,
+      "sha256": "ecffdb87b364901b343c04f51c194182575b7fadc1bf91dc429ed7596df6d86a",
+      "ok": true,
+      "mime": "text/html"
+    },
+    {
+      "path": "tarot-maya/index.html",
+      "status": 200,
+      "bytes": 13993,
+      "sha256": "5a80f20476adc30ce5b4630513194c55ada9f064998b281e47255bcb0bd9253b",
+      "ok": true,
+      "mime": "text/html"
+    },
+    {
+      "path": "tarot-rws/index.html",
+      "status": 200,
+      "bytes": 14030,
+      "sha256": "ba9fd91eb0984ff6350de0c7eab9d30af327308e1dc780114a37531de745f74a",
+      "ok": true,
+      "mime": "text/html"
+    }
+  ],
+  "temporary_importer_http_after_cleanup": 404
+}

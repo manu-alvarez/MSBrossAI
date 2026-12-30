@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.20d",
+  "version": "2026.12.30.20e",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -1073,8 +1073,8 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/Tarot-Maya/",
-      "alternative": null,
+      "target": "/app/tarot-maya/",
+      "alternative": "https://manuelalvarez.dev/Tarot-Maya/",
       "features": [
         "Tzolkin",
         "Oráculo",
@@ -1107,8 +1107,8 @@
         "paletteVerified": true,
         "stage": "local"
       },
-      "target": "https://manuelalvarez.dev/tarot-rws/",
-      "alternative": null,
+      "target": "/app/tarot-rws/",
+      "alternative": "https://manuelalvarez.dev/tarot-rws/",
       "features": [
         "Arcanos",
         "Manual",
