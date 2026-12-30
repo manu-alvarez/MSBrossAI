@@ -74,7 +74,7 @@ function ResultsContent() {
   );
 
   const handleSearch = async () => {
-    if(!token||!consent||!config.enabled||isLoading||type!=="product")return;
+    if((!config.owner&&!token)||!consent||!config.enabled||isLoading||type!=="product")return;
     clearSelection();setShowComparison(false);
     const t=token;setToken("");
     router.replace(`/results?q=${encodeURIComponent(query)}`);
@@ -100,14 +100,14 @@ function ResultsContent() {
 
       <section className="glass rounded-2xl p-4 mb-8 space-y-3">
         {config.enabled&&type==="product" ? <>
-          {config.mode==="keyless-light"&&<p className="text-sm text-gold">Piloto gratuito de uso ligero · hasta 2 créditos/día, 10/mes; disponibilidad limitada.</p>}
+          {config.mode==="keyless-light"&&<p className="text-sm text-gold">Piloto personal gratuito de uso ligero · hasta 2 créditos/día, 10/mes; disponibilidad limitada.</p>}
           <div className="flex flex-wrap gap-3">
             <label><input type="radio" checked={depth==="basic"} onChange={()=>setDepth("basic")}/> Básica · 1 crédito</label>
             <label><input type="radio" checked={depth==="advanced"} onChange={()=>setDepth("advanced")}/> Profunda · 2 créditos</label>
           </div>
           <label className="block text-sm"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> Acepto enviar esta consulta de producto a Tavily. No incluyas datos personales.</label>
-          {consent&&<SearchVerification siteKey={config.siteKey} onToken={setToken} attempt={attempt}/>}
-          <button type="button" disabled={!token||!consent||isLoading||!query.trim()} onClick={handleSearch} className="rounded-xl bg-gold/20 px-4 py-2 text-gold disabled:opacity-40">{isLoading?"Buscando…":"Buscar ofertas"}</button>
+          {consent&&!config.owner&&<SearchVerification siteKey={config.siteKey} onToken={setToken} attempt={attempt}/>}
+          <button type="button" disabled={(!config.owner&&!token)||!consent||isLoading||!query.trim()} onClick={handleSearch} className="rounded-xl bg-gold/20 px-4 py-2 text-gold disabled:opacity-40">{isLoading?"Buscando…":"Buscar ofertas"}</button>
           <p className="text-xs text-text-secondary">Solo precios EUR identificados en el texto de comercios; no confirmamos stock, envío ni precio de caja.</p>
         </>:<p role="status">Búsqueda automática no disponible para esta consulta. No se han inventado ofertas.</p>}
         <div className="flex flex-wrap gap-3 text-cyan text-sm">

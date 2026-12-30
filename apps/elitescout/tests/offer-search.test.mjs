@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {extractOffers,merchantUrl,displayedTotal} from "../src/lib/offer-evidence.ts";
 import {reserveCredits} from "../src/lib/search-budget.ts";
-import {searchConfig,tavilyBody,tavilyHeaders} from "../src/lib/search-config.ts";
+import {searchConfig,tavilyBody,tavilyHeaders,ownerAuthorized} from "../src/lib/search-config.ts";
 const hosts=["store-a.example","store-b.example"];
 const date="2026-12-30T00:00:00Z";
 const hit=(price,store=0,raw)=>({title:"Aurora X100 auriculares",url:`https://${hosts[store]}/p/x100?utm_source=fixture`,raw_content:raw||`# Aurora X100 auriculares\nPrecio actual: ${price} €\n`});
@@ -46,4 +46,13 @@ test("explicit keyless light: never sends existing key, never falls back, separa
     assert.equal(reserveCredits(dir,1,new Date(date),"keyless-light"),false);
     assert.equal(reserveCredits(dir,1,new Date("2026-12-31"),"keyless-light"),false);
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test("owner mode requires exact private host+origin+identity and disallows public keyless",()=>{
+  const env={ELITESCOUT_AUTH:"tailscale-owner",ELITESCOUT_OWNER_LOGIN:"owner@example.test",ELITESCOUT_OWNER_ORIGIN:"https://node.tailnet.ts.net:18493",ELITESCOUT_PROVIDER:"keyless-light",ELITESCOUT_KEYLESS_LIGHT_APPROVED:"true",ELITESCOUT_SEARCH_ENABLED:"true",ELITESCOUT_FREE_ATTESTED_UNTIL:"2027-01-03T00:00:00Z",ELITESCOUT_BUDGET_DIR:"/tmp/fixture",ELITESCOUT_MERCHANT_HOSTS:"store-a.example"};
+  const cfg=searchConfig(env,Date.parse(date));assert.equal(cfg.enabled,true);assert.equal(cfg.siteKey,"");
+  assert.equal(searchConfig({...env,ELITESCOUT_AUTH:"public"},Date.parse(date)).enabled,false);
+  const headers=new Headers({host:"node.tailnet.ts.net:18493",origin:env.ELITESCOUT_OWNER_ORIGIN,"tailscale-user-login":env.ELITESCOUT_OWNER_LOGIN});
+  assert.equal(ownerAuthorized(headers,env,true),true);headers.set("origin","https://api.msbross.me");assert.equal(ownerAuthorized(headers,env,true),false);
+  headers.delete("tailscale-user-login");assert.equal(ownerAuthorized(headers,env),false);
 });

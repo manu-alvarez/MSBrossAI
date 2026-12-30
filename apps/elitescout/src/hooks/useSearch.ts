@@ -11,14 +11,14 @@ export function useSearch(options:SearchOptions={}){
   const [isLoading,setLoading]=useState(false);
   const [error,setError]=useState<Error|null>(null);
   const active=useRef(false);
-  const [config,setConfig]=useState<{enabled:boolean;siteKey:string;action:string;mode?:string}>({enabled:false,siteKey:"",action:"elite_search"});
+  const [config,setConfig]=useState<{enabled:boolean;siteKey:string;action:string;mode?:string;owner?:boolean}>({enabled:false,siteKey:"",action:"elite_search"});
   useEffect(()=>{
     const c=new AbortController();
-    fetch(apiUrl("/app/elitescout/api/search/"),{cache:"no-store",signal:c.signal}).then(r=>r.ok?r.json():null).then(v=>{if(v?.enabled&&v.siteKey&&v.action==="elite_search")setConfig(v);}).catch(()=>{});
+    fetch(apiUrl("/app/elitescout/api/search/"),{cache:"no-store",signal:c.signal}).then(r=>r.ok?r.json():null).then(v=>{if(v?.enabled&&(v.owner===true||v.siteKey)&&v.action==="elite_search")setConfig(v);}).catch(()=>{});
     return()=>c.abort();
   },[]);
   const executeSearch=useCallback(async (depth:"basic"|"advanced",token:string,consent:boolean)=>{
-    if(active.current||!config.enabled||!token||!consent||!query.trim())return;
+    if(active.current||!config.enabled||(!config.owner&&!token)||!consent||!query.trim())return;
     active.current=true;setLoading(true);setError(null);setResults(null);
     try{
       const res=await fetch(apiUrl("/app/elitescout/api/search/"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:query.trim(),type:options.type||"product",depth,consent,turnstileToken:token}),signal:AbortSignal.timeout(60000)});
@@ -26,6 +26,6 @@ export function useSearch(options:SearchOptions={}){
       setResults(json.data);
     }catch(e){setError(e instanceof Error?e:new Error("Búsqueda no disponible"));}
     finally{active.current=false;setLoading(false);}
-  },[query,config.enabled,options.type]);
+  },[query,config.enabled,config.owner,options.type]);
   return {query,setQuery,filters,setFilters,selectedLayers,setSelectedLayers,results,isLoading,error,executeSearch,config};
 }

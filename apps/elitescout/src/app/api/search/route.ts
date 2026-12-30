@@ -1,28 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { extractOffers } from "@/lib/offer-evidence";
 import { reserveCredits,blockBudget } from "@/lib/search-budget";
-import { searchConfig,tavilyBody,tavilyHeaders } from "@/lib/search-config";
+import { searchConfig,tavilyBody,tavilyHeaders,ownerAuthorized } from "@/lib/search-config";
 import type {SearchResponse} from "@/types/schema";
 
 export const runtime="nodejs";
 const response=(status:number,error:string)=>NextResponse.json({success:false,error},{status,headers:{"Cache-Control":"no-store"}});
-export async function GET(){
+export async function GET(req:NextRequest){
   const cfg=searchConfig();
-  return NextResponse.json({enabled:cfg.enabled,siteKey:cfg.siteKey,mode:cfg.enabled?cfg.mode:"disabled",action:"elite_search",modes:["basic","advanced"]},{headers:{"Cache-Control":"no-store"}});
+  const enabled=cfg.enabled&&(!cfg.ownerMode||ownerAuthorized(req.headers));
+  return NextResponse.json({enabled,siteKey:enabled?cfg.siteKey:"",owner:enabled&&cfg.ownerMode,mode:enabled?cfg.mode:"disabled",action:"elite_search",modes:["basic","advanced"]},{headers:{"Cache-Control":"no-store"}});
 }
 export async function POST(req:NextRequest){
   const cfg=searchConfig();
   if(!cfg.enabled)return response(503,"Búsqueda automática no disponible: no hay proveedor Free verificado. Puedes usar los enlaces externos y el comparador.");
-  if(req.headers.get("origin")!=="https://api.msbross.me")return response(403,"Origen no permitido.");
+  if(cfg.ownerMode?!ownerAuthorized(req.headers,process.env,true):req.headers.get("origin")!=="https://api.msbross.me")return response(403,"Origen o identidad no permitidos.");
   try {
     if(!req.headers.get("content-type")?.startsWith("application/json")||Number(req.headers.get("content-length")||0)>6000)return response(400,"Formato no válido.");
     const input=await req.text();
     if(input.length>6000)return response(413,"Consulta demasiado larga.");
     const body=JSON.parse(input),query=typeof body.query==="string"?body.query.trim():"";
-    if(query.length<2||query.length>160||body.type!=="product"||body.consent!==true||!["basic","advanced"].includes(body.depth)||typeof body.turnstileToken!=="string"||body.turnstileToken.length>2048)return response(400,"Consulta, consentimiento y verificación requeridos.");
+    if(query.length<2||query.length>160||body.type!=="product"||body.consent!==true||!["basic","advanced"].includes(body.depth)||(!cfg.ownerMode&&(typeof body.turnstileToken!=="string"||body.turnstileToken.length>2048)))return response(400,"Consulta, consentimiento y verificación requeridos.");
+    if(!cfg.ownerMode){
     const verification=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:process.env.ELITESCOUT_TURNSTILE_SECRET!,response:body.turnstileToken}),signal:AbortSignal.timeout(6000),cache:"no-store"});
     const verified=await verification.json();
     if(!verification.ok||verified.success!==true||verified.action!=="elite_search"||verified.hostname!=="api.msbross.me")return response(403,"Verificación no válida.");
+    }
     const credits=body.depth==="advanced"?2:1;
     if(!reserveCredits(process.env.ELITESCOUT_BUDGET_DIR!,credits,new Date(),cfg.mode))return response(429,"Límite Free de EliteScout agotado o contador no disponible. Sin cobros ni reintentos.");
     const start=Date.now();
