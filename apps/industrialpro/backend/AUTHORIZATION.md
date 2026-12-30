@@ -15,3 +15,7 @@ The public simulator stays unchanged; **do not expose the real operations API to
 4. Verify with a synthetic database and no real operations; only then perform an authorized deployment and check read-only health. No live hardware, data, or session test is part of this branch.
 
 `python -m unittest -v test_authz` executes ASGI tests without network on temporary SQLite databases, using only fixture keys/identities/records.
+
+## Owner staging follow-up
+Real frontend login only; old public demo/unauthenticated registration UI removed from this original build. Existing public simulator remains separate. Current admin can create operator accounts from Administration; registration returns only the account record (no session token), preserves current admin session. Export is an explicit action in the admin UI; no restore/import button until backup semantics are complete. Login rate guard reserves before password verification: five attempts per account, 30 per peer/10 minutes; single worker, bounded in-memory state, does not trust incoming forwarded-IP headers. Valid login clears its account counter but retains peer aggregate. Login failures show errors without page reload when unauthenticated. Existing legacy password upgrade is unchanged.
+Shared private staging ingress is documented in Gas Station deployment/OWNER-ACCESS.md; no real DB or credentials in static build, no public proxy target. Verify with synthetic tests only before owner-approved cutover. No need for persistent extra Python workers.

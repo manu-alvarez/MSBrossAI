@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Card, TextField, Button, Typography, Alert, InputAdornment, IconButton, ToggleButtonGroup, ToggleButton } from '@mui/material';
+import { Box, Card, TextField, Button, Typography, Alert, InputAdornment, IconButton } from '@mui/material';
 import { motion } from 'framer-motion';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
@@ -11,7 +11,6 @@ interface Props {
 }
 
 export default function LoginScreen({ onLogin }: Props) {
-  const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -23,12 +22,11 @@ export default function LoginScreen({ onLogin }: Props) {
     setLoading(true);
     setError('');
     try {
-      const ep = mode === 'login' ? '/auth/login' : '/auth/register';
-      const res = await api.post(ep, { name, password });
+      const res = await api.post('/auth/login', { name, password });
       setToken(res.data.token);
       onLogin(res.data.user);
     } catch (e: any) {
-      setError(e.response?.data?.error || e.message || 'Error');
+      setError(e.response?.data?.detail || e.response?.data?.error || e.message || 'Error');
     } finally {
       setLoading(false);
     }
@@ -48,11 +46,6 @@ export default function LoginScreen({ onLogin }: Props) {
 
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
-          <ToggleButtonGroup value={mode} exclusive onChange={(_, v) => v && setMode(v)} sx={{ mb: 2, display: 'flex' }}>
-            <ToggleButton value="login" sx={{ flex: 1 }}>Entrar</ToggleButton>
-            <ToggleButton value="register" sx={{ flex: 1 }}>Registrarse</ToggleButton>
-          </ToggleButtonGroup>
-
           <TextField fullWidth label="Usuario" value={name} onChange={e => setName(e.target.value)}
             sx={{ mb: 2 }} autoFocus onKeyDown={e => e.key === 'Enter' && !loading && handleSubmit()} />
           <TextField fullWidth label="Contraseña" type={showPw ? 'text' : 'password'} value={password}
@@ -63,14 +56,10 @@ export default function LoginScreen({ onLogin }: Props) {
 
           <Button fullWidth variant="contained" size="large" onClick={handleSubmit} disabled={loading}
             sx={{ background: 'linear-gradient(135deg, #3b82f6, #06b6d4)' }}>
-            {loading ? 'Procesando...' : mode === 'login' ? 'Entrar' : 'Crear Cuenta'}
+            {loading ? 'Procesando...' : 'Entrar'}
           </Button>
 
-          <Box sx={{ mt: 3, p: 2, bgcolor: 'rgba(255,255,255,0.05)', borderRadius: 1, fontSize: '0.8rem', color: 'text.secondary', textAlign: 'left' }}>
-            <Typography variant="caption" sx={{ display: 'block', mb: 1, fontWeight: 'bold', color: '#3b82f6' }}>Entorno de Pruebas Activo</Typography>
-            <Typography variant="body2">• Admin: <b>Demo</b> / Pass: <b>demo123</b></Typography>
-            <Typography variant="body2">• Operario: <b>Test</b> / Pass: <b>test123</b></Typography>
-          </Box>
+          <Typography variant="caption" display="block" sx={{mt:3,color:"text.secondary"}}>Acceso de operadores autorizados. Las nuevas cuentas las gestiona la administración.</Typography>
         </Card>
       </motion.div>
     </Box>

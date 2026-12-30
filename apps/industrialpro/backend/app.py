@@ -1,13 +1,15 @@
 import os, json, hashlib, hmac, time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
-from fastapi import FastAPI, HTTPException, Depends, Header
+from fastapi import FastAPI, HTTPException, Depends, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from typing import Optional
 import database as db
 from auth_passwords import hash_password, verify_password
+from login_guard import LoginGuard
+LOGIN_GUARD=LoginGuard()
 
 JWT_SECRET = os.environ.get('IndustrialPro_JWT_SECRET')
 if not JWT_SECRET or len(JWT_SECRET) < 32:
@@ -76,7 +78,11 @@ class RegisterReq(BaseModel):
     role: str = "operator"
 
 @app.post("/api/auth/login")
-def login(req: LoginReq):
+def login(req: LoginReq, request: Request):
+    if not LOGIN_GUARD.reserve(req.name, request.client.host if request.client else "local"):
+        raise HTTPException(429, "Demasiados intentos. Espera diez minutos.",headers={"Retry-After":"600"})
+    if not req.name.strip() or len(req.name)>100 or not 1<=len(req.password)<=1024:
+        raise HTTPException(401,"Credenciales incorrectas")
     user = db.get_user_by_name(req.name)
     if not user or user["role"] not in ("admin", "operator"):
         raise HTTPException(401, "Credenciales incorrectas")
@@ -85,6 +91,7 @@ def login(req: LoginReq):
         raise HTTPException(401, "Credenciales incorrectas")
     if legacy:
         db.upgrade_password_hash(user["id"], user["password_hash"], hash_password(req.password))
+    LOGIN_GUARD.success(req.name)
     token = make_token(user["id"], user["name"])
     return {"token": token, "user": {"id": user["id"], "name": user["name"], "role": user["role"]}}
 
@@ -98,8 +105,7 @@ def register(req: RegisterReq, admin: dict = Depends(require_admin)):
     user = db.create_user(req.name, pw_hash)
     if not user:
         raise HTTPException(409, "El usuario ya existe")
-    token = make_token(user["id"], user["name"])
-    return {"token": token, "user": {"id": user["id"], "name": user["name"], "role": user["role"]}}
+    return {"user": {"id": user["id"], "name": user["name"], "role": user["role"]}}
 
 @app.get("/api/auth/me")
 def me(user: dict = Depends(get_current_user)):

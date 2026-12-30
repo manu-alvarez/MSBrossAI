@@ -8,6 +8,7 @@ import Dashboard from './components/Dashboard';
 import OperationsView from './components/OperationsView';
 import ProductsView from './components/ProductsView';
 import HistoryView from './components/HistoryView';
+import AdminAccountsView from './components/AdminAccountsView';
 
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
@@ -84,6 +85,7 @@ export default function App() {
       case 'operations': return <OperationsView />;
       case 'products': return <ProductsView />;
       case 'history': return <HistoryView />;
+      case 'admin': return user?.role==='admin'?<AdminAccountsView />:<Dashboard user={user} onNavigate={v=>setView(v)}/>;
       default: return <Dashboard user={user} onNavigate={v => setView(v)} />;
     }
   };
@@ -97,7 +99,7 @@ export default function App() {
         <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
           <AppBar position="fixed" sx={{ bgcolor: '#111827', borderBottom: '1px solid rgba(59,130,246,0.15)', boxShadow: 'none' }}>
             <Toolbar>
-              <IconButton edge="start" onClick={() => setDrawerOpen(true)} sx={{ mr: 1, color: '#3b82f6' }}>
+              <IconButton aria-label="Abrir menú" edge="start" onClick={() => setDrawerOpen(true)} sx={{ mr: 1, color: '#3b82f6' }}>
                 <MenuIcon />
               </IconButton>
               <Typography variant="h6" sx={{ flex: 1, fontWeight: 800, background: 'linear-gradient(135deg, #3b82f6, #06b6d4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
@@ -118,7 +120,7 @@ export default function App() {
               </Typography>
             </Toolbar>
             <List>
-              {navItems.map(item => (
+              {(user.role==="admin"?[...navItems,{id:"admin",label:"Administración",icon:<SettingsIcon/>}]:navItems).map(item => (
                 <ListItemButton key={item.id} selected={view === item.id} onClick={() => { setView(item.id); setDrawerOpen(false); }}
                   sx={{ mx: 1, borderRadius: 2, mb: 0.5, '&.Mui-selected': { bgcolor: 'rgba(59,130,246,0.12)' } }}>
                   <ListItemIcon sx={{ color: view === item.id ? 'primary.main' : 'text.secondary', minWidth: 40 }}>{item.icon}</ListItemIcon>

@@ -13,7 +13,8 @@ from pathlib import Path
 os.environ["IndustrialPro_JWT_SECRET"] = "fixture-only-signing-key-not-production-123"
 import database as db
 from auth_passwords import hash_password, verify_password
-from app import app, make_token
+from app import app, make_token, LOGIN_GUARD
+from login_guard import LoginGuard
 
 def request(method, path, body=None, token=None):
     raw = b"" if body is None else json.dumps(body).encode()
@@ -35,6 +36,7 @@ def request(method, path, body=None, token=None):
 
 class AuthorizationTests(unittest.TestCase):
     def setUp(self):
+        LOGIN_GUARD.accounts.clear(); LOGIN_GUARD.peers.clear()
         self.temp = tempfile.TemporaryDirectory(prefix="industrialpro-fixture-")
         self.old_path = db.DB_PATH
         db.DB_PATH = str(Path(self.temp.name)/"fixture.db")
@@ -60,6 +62,7 @@ class AuthorizationTests(unittest.TestCase):
         status,result=request("POST","/api/auth/register",{"name":"fixture-new","password":"fixture-password-new"},self.at)
         self.assertEqual(status,200)
         self.assertEqual(result["user"]["role"],"operator")
+        self.assertNotIn("token",result)
         self.assertTrue(db.get_user_by_name("fixture-new")["password_hash"].startswith("pbkdf2_sha256$"))
     def test_export_import_admin_only(self):
         self.assertEqual(request("GET","/api/export",token=self.ot)[0],403)
@@ -107,6 +110,16 @@ class AuthorizationTests(unittest.TestCase):
         provision_first_admin(path,"fixture-new-admin","fixture-password-new")
         self.assertEqual(db.get_user_by_name("fixture-new-admin")["role"],"admin")
         self.assertEqual(db.get_user_by_id(self.operator["id"])["role"],"operator")
+    def test_login_guard_and_no_header_spoofing(self):
+        for _ in range(5):
+            self.assertEqual(request("POST","/api/auth/login",{"name":"fixture-operator","password":"wrong"})[0],401)
+        self.assertEqual(request("POST","/api/auth/login",{"name":"fixture-operator","password":"fixture-password-operator"})[0],429)
+        self.assertEqual(request("POST","/api/auth/login",{"name":"fixture-admin","password":"fixture-password-admin"})[0],200)
+    def test_guard_expiry_and_peer_limit(self):
+        g=LoginGuard(account_limit=2,peer_limit=3,seconds=10)
+        self.assertTrue(g.reserve("a","peer",0));self.assertTrue(g.reserve("a","peer",1));self.assertFalse(g.reserve("a","peer",2))
+        self.assertTrue(g.reserve("b","peer",3));self.assertFalse(g.reserve("c","peer",4))
+        self.assertTrue(g.reserve("a","peer",13))
     def test_invalid_and_nonexistent_user_token(self):
         self.assertEqual(request("GET","/api/products",token="bad-token")[0],401)
         self.assertEqual(request("GET","/api/products",token=make_token(999999,"fixture-missing"))[0],401)
