@@ -105,6 +105,18 @@ def get_user_by_id(uid):
     conn.close()
     return dict(row) if row else None
 
+def upgrade_password_hash(uid, previous_hash, new_hash):
+    conn = get_conn()
+    try:
+        conn.execute("UPDATE users SET password_hash = ? WHERE id = ? AND password_hash = ?", (new_hash, uid, previous_hash))
+        conn.commit()
+    finally:
+        conn.close()
+
+def validate_fields(data, allowed):
+    if not isinstance(data, dict) or not data or not set(data).issubset(allowed):
+        raise ValueError("Invalid fields")
+
 # --- Products ---
 def get_products():
     conn = get_conn()
@@ -121,6 +133,7 @@ def create_product(name, category, color):
     return row
 
 def update_product(pid, data):
+    validate_fields(data, ('name', 'category', 'color'))
     conn = get_conn()
     sets = ", ".join(f"{k} = ?" for k in data)
     conn.execute(f"UPDATE products SET {sets} WHERE id = ?", list(data.values()) + [pid])
@@ -175,6 +188,7 @@ def get_operation(oid):
     return op
 
 def update_operation(oid, data):
+    validate_fields(data, ('status', 'name', 'end_time'))
     conn = get_conn()
     sets = ", ".join(f"{k} = ?" for k in data)
     conn.execute(f"UPDATE operations SET {sets} WHERE id = ?", list(data.values()) + [oid])
@@ -192,6 +206,7 @@ def create_timer(oid, name, duration_seconds):
     return row
 
 def update_timer(tid, data):
+    validate_fields(data, ('name', 'duration_seconds', 'elapsed_seconds', 'is_running', 'last_tick'))
     conn = get_conn()
     sets = ", ".join(f"{k} = ?" for k in data)
     conn.execute(f"UPDATE timers SET {sets} WHERE id = ?", list(data.values()) + [tid])
@@ -216,6 +231,7 @@ def create_valve(oid, name):
     return row
 
 def update_valve(vid, data):
+    validate_fields(data, ('name', 'status'))
     conn = get_conn()
     sets = ", ".join(f"{k} = ?" for k in data)
     conn.execute(f"UPDATE valves SET {sets} WHERE id = ?", list(data.values()) + [vid])
@@ -234,6 +250,7 @@ def create_pump(oid, name):
     return row
 
 def update_pump(pid, data):
+    validate_fields(data, ('name', 'status', 'rpm'))
     conn = get_conn()
     sets = ", ".join(f"{k} = ?" for k in data)
     conn.execute(f"UPDATE pumps SET {sets} WHERE id = ?", list(data.values()) + [pid])
@@ -252,6 +269,7 @@ def create_checklist_item(oid, text, category):
     return row
 
 def update_checklist_item(cid, data):
+    validate_fields(data, ('text', 'category', 'checked'))
     conn = get_conn()
     sets = ", ".join(f"{k} = ?" for k in data)
     conn.execute(f"UPDATE checklist_items SET {sets} WHERE id = ?", list(data.values()) + [cid])
@@ -299,10 +317,29 @@ def export_all():
     conn.close()
     return data
 
+IMPORT_FIELDS = {
+    "products": {"id", "name", "category", "color", "created_at"},
+    "operations": {"id", "name", "product_id", "status", "start_time", "end_time", "created_by", "created_at"},
+    "timers": {"id", "operation_id", "name", "duration_seconds", "elapsed_seconds", "is_running", "last_tick", "created_at"},
+    "valves": {"id", "operation_id", "name", "status", "created_at"},
+    "pumps": {"id", "operation_id", "name", "status", "rpm", "created_at"},
+    "checklist_items": {"id", "operation_id", "text", "category", "checked", "created_at"},
+}
 def import_all(data):
+    if not isinstance(data, dict) or not set(data).issubset(set(IMPORT_FIELDS) | {"checklists"}):
+        return False
+    # Preserve the original import contract: legacy exported "checklists" is
+    # not restored by this routine. Do not silently introduce FK remapping.
+    for table, rows in data.items():
+        if table == "checklists":
+            continue
+        if not isinstance(rows, list) or not all(isinstance(row, dict) and set(row).issubset(IMPORT_FIELDS[table]) and set(row)-{"id"} for row in rows):
+            return False
+        if rows and any(set(row) != set(rows[0]) for row in rows):
+            return False
     conn = get_conn()
     try:
-        for table in ['products', 'operations', 'timers', 'valves', 'pumps', 'checklist_items']:
+        for table in IMPORT_FIELDS:
             if table in data and data[table]:
                 columns = [k for k in data[table][0].keys() if k != 'id']
                 placeholders = ", ".join("?" * len(columns))
@@ -312,7 +349,7 @@ def import_all(data):
                                [row.get(c) for c in columns])
         conn.commit()
         return True
-    except Exception as e:
+    except Exception:
         conn.rollback()
         return False
     finally:

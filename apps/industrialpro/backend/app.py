@@ -3,11 +3,15 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from typing import Optional
 import database as db
+from auth_passwords import hash_password, verify_password
 
-JWT_SECRET = os.environ.get("IndustrialPro_JWT_SECRET", "industrialpro-secret-change-in-prod")
+JWT_SECRET = os.environ.get('IndustrialPro_JWT_SECRET')
+if not JWT_SECRET or len(JWT_SECRET) < 32:
+    raise RuntimeError('IndustrialPro signing key must be configured securely (minimum 32 characters)')
 
 def make_token(user_id: int, name: str) -> str:
     payload = json.dumps({"uid": user_id, "name": name, "exp": time.time() + 86400 * 7})
@@ -16,6 +20,8 @@ def make_token(user_id: int, name: str) -> str:
     return f"{b64}.{sig}"
 
 def verify_token(token: str) -> dict:
+    if len(token) > 4096:
+        raise HTTPException(401, "Invalid token")
     parts = token.split(".")
     if len(parts) != 2:
         raise HTTPException(401, "Invalid token")
@@ -27,14 +33,25 @@ def verify_token(token: str) -> dict:
         payload = json.loads(bytes.fromhex(b64).decode())
     except:
         raise HTTPException(401, "Invalid payload")
-    if payload["exp"] < time.time():
+    if not isinstance(payload, dict) or type(payload.get("uid")) is not int or type(payload.get("exp")) not in (int, float):
+        raise HTTPException(401, "Invalid payload")
+    if not time.time() <= payload["exp"] <= time.time() + 86400 * 7:
         raise HTTPException(401, "Token expired")
     return payload
 
 def get_current_user(authorization: Optional[str] = Header(None)) -> dict:
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(401, "Not authenticated")
-    return verify_token(authorization[7:])
+    payload = verify_token(authorization[7:])
+    user = db.get_user_by_id(payload["uid"])
+    if not user or user["role"] not in ("admin", "operator"):
+        raise HTTPException(401, "Account no longer authorized")
+    return {"uid": user["id"], "name": user["name"], "role": user["role"]}
+
+def require_admin(user: dict = Depends(get_current_user)) -> dict:
+    if user["role"] != "admin":
+        raise HTTPException(403, "Administrator access required")
+    return user
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -42,6 +59,10 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(title="IndustrialPro Process Control", lifespan=lifespan)
+
+@app.exception_handler(ValueError)
+async def invalid_value(request, exc):
+    return JSONResponse(status_code=400, content={"detail": "Invalid data"})
 app.add_middleware(CORSMiddleware, allow_origins=["https://msbross.me", "https://www.msbross.me", "http://localhost:8080", "http://localhost:8002", "http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 # --- Auth ---
@@ -57,17 +78,23 @@ class RegisterReq(BaseModel):
 @app.post("/api/auth/login")
 def login(req: LoginReq):
     user = db.get_user_by_name(req.name)
-    if not user:
-        raise HTTPException(401, "Usuario no encontrado")
-    pw_hash = hashlib.sha256(req.password.encode()).hexdigest()
-    if user["password_hash"] != pw_hash:
-        raise HTTPException(401, "Contraseña incorrecta")
+    if not user or user["role"] not in ("admin", "operator"):
+        raise HTTPException(401, "Credenciales incorrectas")
+    valid, legacy = verify_password(req.password, user["password_hash"])
+    if not valid:
+        raise HTTPException(401, "Credenciales incorrectas")
+    if legacy:
+        db.upgrade_password_hash(user["id"], user["password_hash"], hash_password(req.password))
     token = make_token(user["id"], user["name"])
     return {"token": token, "user": {"id": user["id"], "name": user["name"], "role": user["role"]}}
 
 @app.post("/api/auth/register")
-def register(req: RegisterReq):
-    pw_hash = hashlib.sha256(req.password.encode()).hexdigest()
+def register(req: RegisterReq, admin: dict = Depends(require_admin)):
+    if req.role != "operator":
+        raise HTTPException(400, "Only operator accounts can be created through this endpoint")
+    if not req.name.strip() or len(req.name) > 100 or not 12 <= len(req.password) <= 1024:
+        raise HTTPException(400, "Invalid account details")
+    pw_hash = hash_password(req.password)
     user = db.create_user(req.name, pw_hash)
     if not user:
         raise HTTPException(409, "El usuario ya existe")
@@ -233,11 +260,11 @@ def get_stats(user: dict = Depends(get_current_user)):
 
 # --- Export/Import ---
 @app.get("/api/export")
-def export_data(user: dict = Depends(get_current_user)):
+def export_data(user: dict = Depends(require_admin)):
     return db.export_all()
 
 @app.post("/api/import")
-def import_data(data: dict, user: dict = Depends(get_current_user)):
+def import_data(data: dict, user: dict = Depends(require_admin)):
     ok = db.import_all(data)
     if not ok:
         raise HTTPException(400, "Error importing data")
