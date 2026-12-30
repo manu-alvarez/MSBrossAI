@@ -1,7 +1,6 @@
 {
   "release": "2026.12.30.20f",
-  "status": "prepared_not_deployed",
-  "live_baseline": "2026.12.30.20e",
+  "status": "deployed_verified",
   "count": 13,
   "files": [
     {
@@ -117,5 +116,16 @@
     }
   ],
   "zip_sha256": "14c6405f49f87c73b8cb35c76477909c51347bcd25492bebda279ced15fc879e",
-  "deployment_blocker": "file-manager session expired, HTTP 404"
+  "previous_release": "2026.12.30.20e",
+  "verified_at": "2026-12-30T18:35:13Z",
+  "production_checks": {
+    "files_exact_sha256_http_200": 13,
+    "root_unchanged": true,
+    "temporary_importer_http": 404,
+    "catalog_cards": 55,
+    "cuadrante": "empty initial state, 3 fictional example rows, calculated metrics, deletion; no errors",
+    "logitrack": "4 -> 5 -> move -> delete -> 4 local synthetic tasks; module MIME application/javascript; no errors",
+    "ai_requests": 0,
+    "personal_records_transferred": 0
+  }
 }
