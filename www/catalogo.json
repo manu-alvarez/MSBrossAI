@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.20f",
+  "version": "2026.12.30.20g",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -321,8 +321,8 @@
         "paletteVerified": true,
         "stage": "partial"
       },
-      "target": "https://manuelalvarez.dev/msbross-chat/",
-      "alternative": null,
+      "target": "https://msbross.me/app/msbross-chat/",
+      "alternative": "https://manuelalvarez.dev/msbross-chat/",
       "features": [
         "Llama 3.3 70B",
         "Historial local",
@@ -331,7 +331,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Worker propio msbross-public-chat con Llama 3.3 70B; estado de configuración disponible y verificado, no se ha ejecutado inferencia para certificar la respuesta. Diseño original e historial conservados.",
+      "verification": "Interfaz original, espejo Nominalia (historial local separado por dominio). Worker propio msbross-public-chat con Llama 3.3 70B, configuración Free y CORS comprobados en ambos dominios. Modo personal en la versión original; prueba sintética sin inferencia real.",
       "launch_label": "EJECUTAR CHAT"
     },
     {

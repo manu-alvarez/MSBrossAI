@@ -1,0 +1,176 @@
+{
+  "release": "2026.12.30.20g",
+  "status": "deployed_verified",
+  "previous_release": "2026.12.30.20f",
+  "count": 22,
+  "source_msb_commit": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+  "source_mirror_zip_sha256": "9d7fdefc39bceef134cefcffbe3b2b3924e3863972e3996e7c31686fa46e3a5a",
+  "zip_sha256": "4b6d226781e84c582b1d1b3efefcf57eae0856e9932d77143eafad06fdef1f44",
+  "verified_at": "2026-12-30T18:48:22.333532+00:00",
+  "files": [
+    {
+      "path": "app/msbross-chat/app.js",
+      "bytes": 20929,
+      "sha256": "0cae925a194ee54998f60a4afe1dcaad45a184f6386f75650aefbd380d79a236",
+      "source": "MSB original canonical Pages with minimal route/SW/MIME adaptations",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/apple-touch-icon.png",
+      "bytes": 57208,
+      "sha256": "0401d99bff3ca54b29bc8a3fc4f3a7e7b56636e1ae94b1d057cefbc4283f66cf",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/favicon.ico",
+      "bytes": 2333,
+      "sha256": "0350bc24eeea9f1f8b2629865b600dd0b390242727ef94c7e47c0c6206ef4cc2",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/favicon.svg",
+      "bytes": 2347,
+      "sha256": "e468ddf04642fa1fa8f15237c3c1813afb685fdb5dec692dc49fa44b5bd90cc7",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icon-192.png",
+      "bytes": 64529,
+      "sha256": "d641a2b1aacae0bacb36f8ed3179787a0050c4718bf1cd649b61c796f50153e5",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icon-512.png",
+      "bytes": 409395,
+      "sha256": "673887b2351cce401c7fefe58cf89eccd5069cacafb935cbfa7ef780fade707d",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-128.png",
+      "bytes": 1784,
+      "sha256": "e6dcf31d072cbb5ed3fca5dd3906b1f6b4f029ff405519b3d0fee2a0759edbfc",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-144.png",
+      "bytes": 2062,
+      "sha256": "e5862c1bacfc882edabdd1c8ff9aafdde79c284b2cc3a777d422e1a8a1d30149",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-152.png",
+      "bytes": 2207,
+      "sha256": "77e8b71eaeb5c82abcc95a0fb7f4b4cdf7f5fcd1c358507b2ce5ccc1355146dc",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-180.png",
+      "bytes": 2616,
+      "sha256": "7c74328eadc147d28b401bf10591cce75594a3fb43878db6947447d460a16d8d",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-192.png",
+      "bytes": 2830,
+      "sha256": "09ac0e5d1d0f151db68f5356a42c61bd221631ff32350a40872f2596009059ec",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-512.png",
+      "bytes": 8090,
+      "sha256": "64b92615e514d4572aa611a8fee1b1600c452c59ba3364cb009280492bba8159",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-72.png",
+      "bytes": 932,
+      "sha256": "7a65122edf715e78912a601310fffb782ed1f1cc5c6a02dd700f384074a22fe6",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon-96.png",
+      "bytes": 1279,
+      "sha256": "4a391267a3bf6087cca05b8d84c43a873d2056c8cbde39f72f1bc1430bfa5b01",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/icons/icon.svg",
+      "bytes": 943,
+      "sha256": "3530ef5aeaf75136ae0271ef65b32f92928fab97442642d024b606984541f3a2",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/manifest.json",
+      "bytes": 632,
+      "sha256": "39f019ad4b1cce52e0ea17f29b0a0f5f9fefc90d1781c5ecb91f3e1ced1793ff",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/public-chat-client.module.js",
+      "bytes": 3404,
+      "sha256": "78baff837fe63df3b43a3a589b2617a8711e6a8d33aff0e5f21443a4849af9e1",
+      "source": "MSB original canonical Pages with minimal route/SW/MIME adaptations",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/service-worker.js",
+      "bytes": 1015,
+      "sha256": "cdffc921ada5aa244d4b243477da10ed86aa4146e22b509e067acb91b1199d25",
+      "source": "MSB original canonical Pages with minimal route/SW/MIME adaptations",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/styles.css",
+      "bytes": 24022,
+      "sha256": "fa95d27855349dbb246ff52bdb42e9439ee7c9ae9295c52086a728713433e094",
+      "source": "MSB original pinned source MSB 8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "baseline_sha256": null
+    },
+    {
+      "path": "app/msbross-chat/index.html",
+      "bytes": 5656,
+      "sha256": "5152bf161c7498639b9d44dba36e68f5b4ca2765c5f0f177609b1a9a9f1b6892",
+      "source": "MSB original canonical Pages with minimal route/SW/MIME adaptations",
+      "baseline_sha256": null
+    },
+    {
+      "path": "msbross/index.html",
+      "bytes": 14408,
+      "sha256": "53cf7fc82ad4c53f70a73b4a11c9e21ff208f43a8d897c5c621e0f6dcfc8d787",
+      "source": null,
+      "baseline_sha256": "d0a7d1761dceb6d4cdd9cf0b1447157e944ee83c9b3fc940e624e0d715102777"
+    },
+    {
+      "path": "catalogo.json",
+      "bytes": 72055,
+      "sha256": "c5f679b6be33d98045450294736bf66b6c1c594eda57efbbd602d421e7e903ca",
+      "source": null,
+      "baseline_sha256": "1b036eac869dbe85060596c74603215ee09cad1f4228fce892beec0b1c61b798"
+    }
+  ],
+  "production_checks": {
+    "files_exact_sha256_http_200": 22,
+    "root_unchanged": true,
+    "temporary_importer_http": 404,
+    "catalog_cards": 55,
+    "original_pages_preserved": true,
+    "health": "Public model public/llama-3.3 configured available; no real inference performed",
+    "synthetic_browser": "5/5 initial assets, zero console errors, simulated Turnstile/consent/chat response via mock; personal CTA original and no private calls",
+    "ai_requests": 0
+  }
+}
