@@ -2,6 +2,15 @@ import os
 import uuid
 import json
 import logging
+import hmac
+import hashlib
+import re
+import threading
+import asyncio
+import time
+import sqlite3
+from datetime import timedelta, timezone
+from typing import Literal
 from datetime import datetime, date
 from typing import Optional
 from contextlib import asynccontextmanager
@@ -19,15 +28,22 @@ logger = logging.getLogger("gas-station")
 logging.basicConfig(level=logging.INFO)
 
 DB = {}
-JWT_SECRET = os.getenv("NEWTON_JWT_SECRET")
-if not JWT_SECRET:
-    logger.warning("NEWTON_JWT_SECRET not set — using insecure fallback! Set it in .env for production.")
-    JWT_SECRET = "newton-fallback-insecure-dev-only"
+JWT_SECRET = os.getenv("NEWTON_JWT_SECRET", "")
+ROLES = {"admin", "supervisor", "expendedor"}
+LOGIN_ATTEMPTS = {}
+LOGIN_LOCK = threading.Lock()
+LOGIN_WINDOW = 600
+LOGIN_MAX = 5
+
+def require_secret():
+    if len(JWT_SECRET.encode()) < 32:
+        raise RuntimeError("NEWTON_JWT_SECRET must be configured with at least 32 bytes")
+
 PORT = int(os.getenv("PORT", "3005"))
 
 def init_db():
     import sqlite3
-    conn = sqlite3.connect(os.path.join(os.path.dirname(__file__), "newton.db"), check_same_thread=False, timeout=20.0)
+    conn = sqlite3.connect(os.getenv("NEWTON_DB_PATH", os.path.join(os.path.dirname(__file__), "newton.db")), check_same_thread=False, timeout=20.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
@@ -99,50 +115,15 @@ def init_db():
     return conn
 
 def seed_db(conn):
-    cur = conn.execute("SELECT COUNT(*) as c FROM users")
-    if cur.fetchone()["c"] > 0:
-        return
-    manu_id = str(uuid.uuid4())
-    est_id = str(uuid.uuid4())
-    conn.execute("INSERT INTO users (id,name,pin,role) VALUES (?,?,?,?)",
-                 (manu_id, "Manu", bcrypt.hashpw(b"1987", bcrypt.gensalt()).decode(), "expendedor"))
-    conn.execute("INSERT INTO users (id,name,pin,role) VALUES (?,?,?,?)",
-                 (est_id, "Estefania", bcrypt.hashpw(b"2026", bcrypt.gensalt()).decode(), "expendedor"))
-    conn.execute("INSERT INTO timesheet_config (id,user_id,contract_hours_week,contract_hours_month,gross_annual_salary,morning_days_on,morning_days_off,afternoon_days_on,afternoon_days_off) VALUES (?,?,40,160,17878.95,7,3,7,4)", (str(uuid.uuid4()), manu_id))
-    conn.execute("INSERT INTO timesheet_config (id,user_id,contract_hours_week,contract_hours_month,gross_annual_salary,morning_days_on,morning_days_off,afternoon_days_on,afternoon_days_off) VALUES (?,?,40,160,17878.95,7,3,7,4)", (str(uuid.uuid4()), est_id))
-    templates = [
-        ('apertura','Verificar arqueo de caja inicial',1,1),
-        ('apertura','Encender iluminacion exterior y rotulos',2,0),
-        ('apertura','Comprobar surtidores operativos',3,1),
-        ('apertura','Verificar terminales de pago (TPV/Datafono)',4,1),
-        ('apertura','Revisar stock de tienda y reponer',5,0),
-        ('apertura','Comprobar limpieza de pista y marquesina',6,0),
-        ('apertura','Verificar niveles de producto en surtidores',7,0),
-        ('apertura','Revisar caducidades del dia',8,0),
-        ('cambio_turno','Cuadre de caja con companero',1,1),
-        ('cambio_turno','Informe de incidencias pendientes',2,1),
-        ('cambio_turno','Revision de caducidades del dia',3,0),
-        ('cambio_turno','Verificar estado de pista y surtidores',4,0),
-        ('cambio_turno','Comprobar papeleras y limpieza general',5,0),
-        ('cierre','Arqueo de caja final',1,1),
-        ('cierre','Cerrar surtidores y consola',2,1),
-        ('cierre','Apagar iluminacion no esencial',3,0),
-        ('cierre','Limpieza general de tienda y aseos',4,0),
-        ('cierre','Recoger elementos exteriores',5,0),
-        ('cierre','Verificar puertas y accesos cerrados',6,1),
-        ('cierre','Activar sistema de alarma',7,1),
-    ]
-    for uid in (manu_id, est_id):
-        for t in templates:
-            conn.execute("INSERT INTO checklist_templates (id,phase,task_name,order_index,is_critical,is_active,user_id) VALUES (?,?,?,?,?,1,?)",
-                         (str(uuid.uuid4()), t[0], t[1], t[2], t[3], uid))
-    defaults = [('station_name','Estacion Repsol Mequinenza'),('notification_hour','09:00'),('theme','dark')]
-    for k,v in defaults:
-        conn.execute("INSERT OR IGNORE INTO app_settings (key,value) VALUES (?,?)", (k,v))
+    # Never create accounts from hard-coded/default credentials.
+    for key, value in (("notification_hour", "09:00"), ("theme", "dark")):
+        conn.execute("INSERT OR IGNORE INTO app_settings(key,value) VALUES (?,?)", (key, value))
     conn.commit()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    require_secret()
+    DB["request_lock"] = asyncio.Lock()
     DB["conn"] = init_db()
     seed_db(DB["conn"])
     yield
@@ -150,6 +131,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Gas Station API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["https://msbross.me", "https://www.msbross.me", "http://localhost:8080", "http://localhost:3005", "http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
+
+# The original uses a shared SQLite connection. Serialize API operations inside
+# this single-worker process so a backup transaction cannot interleave with CRUD.
+@app.middleware("http")
+async def serialize_database_requests(request: Request, call_next):
+    async with DB["request_lock"]:
+        return await call_next(request)
 
 # --- Helpers ---
 def get_db():
@@ -161,17 +149,48 @@ def hash_pin(pin: str) -> str:
 def verify_pin(pin: str, hashed: str) -> bool:
     return bcrypt.checkpw(pin.encode(), hashed.encode())
 
+def session_version(pin_hash: str) -> str:
+    return hmac.new(JWT_SECRET.encode(), pin_hash.encode(), hashlib.sha256).hexdigest()
+
 def make_token(user: dict) -> str:
-    return jwt.encode({"id": user["id"], "name": user["name"], "role": user["role"]}, JWT_SECRET, algorithm="HS256")
+    require_secret()
+    now = datetime.now(timezone.utc)
+    return jwt.encode({"id": user["id"], "iat": now, "exp": now + timedelta(hours=8),
+                       "sv": session_version(user["pin"])}, JWT_SECRET, algorithm="HS256")
 
 async def get_token_user(req: Request):
     auth = req.headers.get("Authorization", "")
     if not auth.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Token requerido")
     try:
-        return jwt.decode(auth[7:], JWT_SECRET, algorithms=["HS256"])
-    except Exception:
+        claims = jwt.decode(auth[7:], JWT_SECRET, algorithms=["HS256"], options={"require": ["id", "iat", "exp", "sv"]})
+        user = get_db().execute("SELECT id,name,role,pin FROM users WHERE id=?", (claims["id"],)).fetchone()
+        if not user or user["role"] not in ROLES or not hmac.compare_digest(claims["sv"], session_version(user["pin"])):
+            raise ValueError("Invalid session")
+        return {key: user[key] for key in ("id", "name", "role")}
+    except (jwt.PyJWTError, ValueError, TypeError, KeyError):
         raise HTTPException(status_code=401, detail="Token invalido")
+
+def require_admin(user: dict = Depends(get_token_user)):
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Solo administrador")
+    return user
+
+def require_supervisor(user: dict = Depends(get_token_user)):
+    if user["role"] not in {"admin", "supervisor"}:
+        raise HTTPException(status_code=403, detail="Solo supervisor o administrador")
+    return user
+
+def valid_new_pin(pin: str):
+    if not re.fullmatch(r"[0-9]{6,12}", pin):
+        raise HTTPException(status_code=422, detail="El PIN debe tener entre 6 y 12 digitos")
+
+def owned(conn, table, rowid, user):
+    assert table in {"checklist_templates", "checklist_entries", "incidents", "timesheet"}
+    row = conn.execute(f"SELECT * FROM {table} WHERE id=? AND user_id=?", (rowid,user["id"])).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Registro no encontrado")
+    return row
 
 # --- Health Check ---
 @app.get("/health")
@@ -192,24 +211,47 @@ class LoginBody(BaseModel):
 class RegisterBody(BaseModel):
     name: str
     pin: str
-    role: str = "expendedor"
+    role: Literal["expendedor", "supervisor", "admin"] = "expendedor"
 
 class ChangePinBody(BaseModel):
     pin: str
     newPin: str
 
 @app.post("/api/auth/login")
-def login(body: LoginBody):
-    conn = get_db()
-    user = conn.execute("SELECT * FROM users WHERE name = ?", (body.name,)).fetchone()
-    if not user:
-        raise HTTPException(status_code=401, detail="Usuario no encontrado")
-    if not verify_pin(body.pin, user["pin"]):
-        raise HTTPException(status_code=401, detail="PIN incorrecto")
-    return {"token": make_token(dict(user)), "user": {"id": user["id"], "name": user["name"], "role": user["role"]}}
+def login(body: LoginBody, request: Request):
+    # Per-process account and client limits; keep service in one worker behind a trusted ingress.
+    name = body.name.strip()
+    if not name or len(name)>100 or not re.fullmatch(r"[0-9]{4,12}", body.pin):
+        raise HTTPException(status_code=401, detail="Usuario o PIN incorrecto")
+    now = time.monotonic()
+    ip = request.client.host if request.client else "unknown"
+    keys = [("user", name.casefold()), ("ip", ip)]
+    with LOGIN_LOCK:
+        for k in list(LOGIN_ATTEMPTS):
+            if now - LOGIN_ATTEMPTS[k][0] >= LOGIN_WINDOW:
+                del LOGIN_ATTEMPTS[k]
+        if any(LOGIN_ATTEMPTS.get(k,(now,0))[1] >= LOGIN_MAX for k in keys):
+            raise HTTPException(status_code=429, detail="Demasiados intentos; vuelve a intentarlo en 10 minutos")
+        for k in keys:
+            start, count = LOGIN_ATTEMPTS.get(k, (now, 0)); LOGIN_ATTEMPTS[k] = (start,count+1)
+    user = get_db().execute("SELECT * FROM users WHERE name=?", (name,)).fetchone()
+    if not user or user["role"] not in ROLES or not verify_pin(body.pin,user["pin"]):
+        raise HTTPException(status_code=401, detail="Usuario o PIN incorrecto")
+    with LOGIN_LOCK:
+        LOGIN_ATTEMPTS.pop(keys[0],None)
+        # Successful authentication must not consume the failed-IP budget.
+        start,count = LOGIN_ATTEMPTS.get(keys[1],(now,0))
+        if count<=1: LOGIN_ATTEMPTS.pop(keys[1],None)
+        else: LOGIN_ATTEMPTS[keys[1]]=(start,count-1)
+    return {"token": make_token(dict(user)), "user": {key:user[key] for key in ("id","name","role")}}
 
 @app.post("/api/auth/register")
-def register(body: RegisterBody, user: dict = Depends(get_token_user)):
+def register(body: RegisterBody, user: dict = Depends(require_supervisor)):
+    if user["role"] != "admin" and body.role != "expendedor":
+        raise HTTPException(status_code=403, detail="El supervisor solo puede crear expendedores")
+    valid_new_pin(body.pin)
+    if not body.name.strip() or len(body.name)>100: raise HTTPException(status_code=422, detail="Nombre invalido")
+    body.name = body.name.strip()
     conn = get_db()
     if conn.execute("SELECT 1 FROM users WHERE name = ?", (body.name,)).fetchone():
         raise HTTPException(status_code=400, detail="El usuario ya existe")
@@ -230,16 +272,17 @@ def auth_me(user: dict = Depends(get_token_user)):
 
 @app.put("/api/auth/pin")
 def change_pin(body: ChangePinBody, user: dict = Depends(get_token_user)):
+    valid_new_pin(body.newPin)
     conn = get_db()
     u = conn.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone()
     if not verify_pin(body.pin, u["pin"]):
         raise HTTPException(status_code=401, detail="PIN actual incorrecto")
     conn.execute("UPDATE users SET pin = ? WHERE id = ?", (hash_pin(body.newPin), user["id"]))
     conn.commit()
-    return {"ok": True}
+    return {"ok": True, "token": make_token(dict(conn.execute("SELECT * FROM users WHERE id=?", (user["id"],)).fetchone()))}
 
 @app.get("/api/auth/users")
-def list_users(user: dict = Depends(get_token_user)):
+def list_users(user: dict = Depends(require_supervisor)):
     conn = get_db()
     users = conn.execute("SELECT id, name, role FROM users ORDER BY name").fetchall()
     return [dict(u) for u in users]
@@ -282,7 +325,7 @@ def update_product(pid: str, body: ProductBody, user: dict = Depends(get_token_u
     return dict(conn.execute("SELECT * FROM products WHERE id = ?", (pid,)).fetchone())
 
 @app.delete("/api/products/{pid}")
-def delete_product(pid: str, user: dict = Depends(get_token_user)):
+def delete_product(pid: str, user: dict = Depends(require_supervisor)):
     conn = get_db()
     conn.execute("UPDATE products SET is_active = 0 WHERE id = ?", (pid,))
     conn.commit()
@@ -309,14 +352,14 @@ def create_batch(body: BatchBody, user: dict = Depends(get_token_user)):
 
 @app.put("/api/products/batches/{bid}")
 def update_batch(bid: str, body: BatchBody, user: dict = Depends(get_token_user)):
-    conn = get_db
+    conn = get_db()
     conn.execute("UPDATE product_batches SET product_id=?,expiry_date=?,quantity=?,notes=? WHERE id=?",
                  (body.product_id, body.expiry_date, body.quantity, body.notes, bid))
     conn.commit()
     return dict(conn.execute("SELECT * FROM product_batches WHERE id = ?", (bid,)).fetchone())
 
 @app.delete("/api/products/batches/{bid}")
-def delete_batch(bid: str, user: dict = Depends(get_token_user)):
+def delete_batch(bid: str, user: dict = Depends(require_supervisor)):
     conn = get_db()
     conn.execute("DELETE FROM product_batches WHERE id = ?", (bid,))
     conn.commit()
@@ -358,7 +401,8 @@ def create_template(body: dict, user: dict = Depends(get_token_user)):
 
 @app.put("/api/checklists/templates/{tid}")
 def update_template(tid: str, body: dict, user: dict = Depends(get_token_user)):
-    conn = get_db
+    conn = get_db()
+    owned(conn, "checklist_templates", tid, user)
     conn.execute("UPDATE checklist_templates SET phase=?,task_name=?,order_index=?,is_critical=? WHERE id=?",
                  (body["phase"], body["task_name"], body.get("order_index", 0), body.get("is_critical", 0), tid))
     conn.commit()
@@ -367,6 +411,7 @@ def update_template(tid: str, body: dict, user: dict = Depends(get_token_user)):
 @app.delete("/api/checklists/templates/{tid}")
 def delete_template(tid: str, user: dict = Depends(get_token_user)):
     conn = get_db()
+    owned(conn, "checklist_templates", tid, user)
     conn.execute("UPDATE checklist_templates SET is_active = 0 WHERE id = ?", (tid,))
     conn.commit()
     return {"ok": True}
@@ -374,6 +419,7 @@ def delete_template(tid: str, user: dict = Depends(get_token_user)):
 @app.put("/api/checklists/templates-reorder")
 def reorder_templates(body: dict, user: dict = Depends(get_token_user)):
     conn = get_db()
+    for tid in body["ids"]: owned(conn, "checklist_templates", tid, user)
     for i, tid in enumerate(body["ids"]):
         conn.execute("UPDATE checklist_templates SET order_index = ? WHERE id = ?", (i, tid))
     conn.commit()
@@ -381,7 +427,8 @@ def reorder_templates(body: dict, user: dict = Depends(get_token_user)):
 
 @app.put("/api/checklists/templates/{tid}/move")
 def move_template(tid: str, body: dict, user: dict = Depends(get_token_user)):
-    conn = get_db
+    conn = get_db()
+    owned(conn, "checklist_templates", tid, user)
     t = conn.execute("SELECT * FROM checklist_templates WHERE id = ?", (tid,)).fetchone()
     if not t:
         raise HTTPException(status_code=404)
@@ -408,12 +455,23 @@ def get_entries(date: str, phase: str, user: dict = Depends(get_token_user)):
 
 @app.put("/api/checklists/entries/{eid}")
 def update_entry(eid: str, body: dict, user: dict = Depends(get_token_user)):
-    conn = get_db
+    conn = get_db()
+    if eid == "0":
+        template = owned(conn,"checklist_templates",body.get("template_id"),user)
+        if body.get("phase") != template["phase"] or not template["is_active"]:
+            raise HTTPException(status_code=422, detail="Plantilla invalida")
+        try: date.fromisoformat(body.get("date", ""))
+        except (ValueError,TypeError): raise HTTPException(status_code=422,detail="Fecha invalida")
+        existing=conn.execute("SELECT id FROM checklist_entries WHERE template_id=? AND user_id=? AND date=? AND phase=?",(template["id"],user["id"],body["date"],template["phase"])).fetchone()
+        if existing: return {"ok":True,"id":existing["id"]}
+        eid=str(uuid.uuid4())
+        conn.execute("INSERT INTO checklist_entries(id,template_id,user_id,date,phase) VALUES (?,?,?,?,?)",(eid,template["id"],user["id"],body["date"],template["phase"]))
+    else: owned(conn,"checklist_entries",eid,user)
     now = datetime.utcnow().isoformat() if body.get("completed") else None
     conn.execute("UPDATE checklist_entries SET completed=?,completed_at=?,observations=? WHERE id=?",
                  (body.get("completed", 0), now, body.get("observations", ""), eid))
     conn.commit()
-    return {"ok": True}
+    return {"ok": True, "id": eid}
 
 @app.get("/api/checklists/summary")
 def checklist_summary(user: dict = Depends(get_token_user)):
@@ -448,6 +506,7 @@ def incident_stats(user: dict = Depends(get_token_user)):
 @app.get("/api/incidents/{iid}")
 def get_incident(iid: str, user: dict = Depends(get_token_user)):
     conn = get_db()
+    owned(conn, "incidents", iid, user)
     row = conn.execute("SELECT * FROM incidents WHERE id = ?", (iid,)).fetchone()
     if not row:
         raise HTTPException(status_code=404)
@@ -464,7 +523,8 @@ def create_incident(body: IncidentBody, user: dict = Depends(get_token_user)):
 
 @app.put("/api/incidents/{iid}")
 def update_incident(iid: str, body: dict, user: dict = Depends(get_token_user)):
-    conn = get_db
+    conn = get_db()
+    owned(conn, "incidents", iid, user)
     now = datetime.utcnow().isoformat() if body.get("status") == "resuelta" else None
     conn.execute("UPDATE incidents SET category=?,description=?,urgency=?,status=?,resolution=?,resolved_at=? WHERE id=?",
                  (body.get("category", "otros"), body.get("description", ""), body.get("urgency", "media"),
@@ -475,6 +535,7 @@ def update_incident(iid: str, body: dict, user: dict = Depends(get_token_user)):
 @app.delete("/api/incidents/{iid}")
 def delete_incident(iid: str, user: dict = Depends(get_token_user)):
     conn = get_db()
+    owned(conn, "incidents", iid, user)
     conn.execute("DELETE FROM incidents WHERE id = ?", (iid,))
     conn.commit()
     return {"ok": True}
@@ -517,7 +578,8 @@ def create_timesheet(body: TimesheetBody, user: dict = Depends(get_token_user)):
 
 @app.put("/api/timesheet/{tid}")
 def update_timesheet(tid: str, body: TimesheetBody, user: dict = Depends(get_token_user)):
-    conn = get_db
+    conn = get_db()
+    owned(conn, "timesheet", tid, user)
     total = calc_hours(body.start_time, body.end_time, body.break_minutes)
     conn.execute("UPDATE timesheet SET date=?,start_time=?,end_time=?,break_minutes=?,total_hours=?,shift_type=?,notes=? WHERE id=?",
                  (body.date, body.start_time, body.end_time, body.break_minutes, total, body.shift_type, body.notes, tid))
@@ -527,6 +589,7 @@ def update_timesheet(tid: str, body: TimesheetBody, user: dict = Depends(get_tok
 @app.delete("/api/timesheet/{tid}")
 def delete_timesheet(tid: str, user: dict = Depends(get_token_user)):
     conn = get_db()
+    owned(conn, "timesheet", tid, user)
     conn.execute("DELETE FROM timesheet WHERE id = ?", (tid,))
     conn.commit()
     return {"ok": True}
@@ -631,36 +694,46 @@ def update_timesheet_config(body: TimesheetConfigBody, user: dict = Depends(get_
 def get_settings(user: dict = Depends(get_token_user)):
     conn = get_db()
     rows = conn.execute("SELECT * FROM app_settings").fetchall()
-    return {r["key"]: r["value"] for r in rows}
+    return {r["key"]: r["value"] for r in rows if r["key"] in {"station_name","notification_hour","theme"}}
 
 @app.put("/api/settings")
-def update_settings(body: dict, user: dict = Depends(get_token_user)):
+def update_settings(body: dict, user: dict = Depends(require_supervisor)):
+    if not set(body)<= {"station_name", "notification_hour", "theme"}:
+        raise HTTPException(status_code=422, detail="Ajuste desconocido")
     conn = get_db()
     for k, v in body.items():
         conn.execute("INSERT OR REPLACE INTO app_settings (key,value) VALUES (?,?)", (k, str(v)))
     conn.commit()
     return {"ok": True}
 
+BACKUP_TABLES = ("checklist_templates","checklist_entries","products","product_batches","timesheet","timesheet_config","incidents","app_settings","inventory_history")
+
 @app.get("/api/settings/export")
-def export_settings(user: dict = Depends(get_token_user)):
-    conn = get_db()
-    data = {}
-    for table in ["users","checklist_templates","checklist_entries","products","product_batches","timesheet","timesheet_config","incidents","app_settings"]:
-        rows = conn.execute(f"SELECT * FROM {table}").fetchall()
-        data[table] = [dict(r) for r in rows]
-    return data
+def export_settings(user: dict = Depends(require_admin)):
+    conn=get_db()
+    # No account credentials, PIN hashes, access tokens, or roles in web backups.
+    return {table:[dict(r) for r in conn.execute(f"SELECT * FROM {table}").fetchall()] for table in BACKUP_TABLES}
 
 @app.post("/api/settings/import")
-def import_settings(body: dict, user: dict = Depends(get_token_user)):
-    conn = get_db()
-    for table, rows in body.items():
-        if not rows:
-            continue
-        cols = ", ".join(rows[0].keys())
-        placeholders = ", ".join("?" for _ in rows[0])
-        conn.executemany(f"INSERT OR REPLACE INTO {table} ({cols}) VALUES ({placeholders})",
-                         [list(r.values()) for r in rows])
-    conn.commit()
+def import_settings(body: dict, user: dict = Depends(require_admin)):
+    if not set(body)<=set(BACKUP_TABLES):
+        raise HTTPException(status_code=422,detail="Tabla no admitida; cuentas se restauran fuera de la web")
+    conn=get_db()
+    try:
+        with conn:
+            for table in BACKUP_TABLES:
+                rows=body.get(table,[])
+                if not isinstance(rows,list) or len(rows)>10000: raise ValueError("Filas invalidas")
+                schema=conn.execute(f"PRAGMA table_info({table})").fetchall()
+                cols=[r["name"] for r in schema]; pk=next(r["name"] for r in schema if r["pk"])
+                update=', '.join(f'{c}=excluded.{c}' for c in cols if c!=pk)
+                placeholders=','.join('?' for _ in cols)
+                for row in rows:
+                    if not isinstance(row,dict) or set(row)!=set(cols) or not row[pk]: raise ValueError("Columnas invalidas")
+                    if table=="app_settings" and row[pk] not in {"station_name","notification_hour","theme"}: raise ValueError("Ajuste no admitido")
+                    conn.execute(f"INSERT INTO {table} ({','.join(cols)}) VALUES ({placeholders}) ON CONFLICT({pk}) DO UPDATE SET {update}",[row[c] for c in cols])
+    except (ValueError,TypeError,sqlite3.Error):
+        raise HTTPException(status_code=422,detail="Respaldo incompatible; no se aplicaron cambios")
     return {"ok": True}
 
 # --- Helpers ---
@@ -675,4 +748,4 @@ def calc_hours(start: str, end: str, break_min: int) -> float:
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=PORT)
+    uvicorn.run(app, host="127.0.0.1", port=PORT)

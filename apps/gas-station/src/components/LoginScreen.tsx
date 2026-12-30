@@ -64,11 +64,9 @@ export default function LoginScreen({ onLogin }: Props) {
             {loading ? 'Entrando...' : 'Entrar'}
           </Button>
 
-          <Box sx={{ mt: 3, p: 2, bgcolor: 'rgba(255,255,255,0.05)', borderRadius: 1, fontSize: '0.8rem', color: 'text.secondary', textAlign: 'left' }}>
-            <Typography variant="caption" sx={{ display: 'block', mb: 1, fontWeight: 'bold', color: 'primary.main' }}>Entorno de Pruebas Activo</Typography>
-            <Typography variant="body2">• Supervisor: <b>Demo</b> / PIN: <b>1234</b></Typography>
-            <Typography variant="body2">• Expendedor: <b>Test</b> / PIN: <b>0000</b></Typography>
-          </Box>
+          <Typography variant="caption" color="text.secondary" sx={{display:'block',mt:3}}>
+            Acceso autorizado. Si necesitas una cuenta, contacta con el administrador de la estación.
+          </Typography>
         </Card>
       </motion.div>
     </Box>

@@ -25,7 +25,7 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: res.statusText }));
-    throw new Error(err.error || `HTTP ${res.status}`);
+    throw new Error(typeof err.detail === 'string' ? err.detail : err.error || `HTTP ${res.status}`);
   }
   return res.json();
 }
@@ -35,7 +35,7 @@ const privateApi = {
   login: (name: string, pin: string) => req<{ token: string; user: any }>('POST', '/auth/login', { name, pin }),
   register: (data: any) => req('POST', '/auth/register', data),
   me: () => req<any>('GET', '/auth/me'),
-  changePin: (pin: string, newPin: string) => req('PUT', '/auth/pin', { pin, newPin }),
+  changePin: (pin: string, newPin: string) => req<{ok: boolean; token: string}>('PUT', '/auth/pin', { pin, newPin }),
   users: () => req<any[]>('GET', '/auth/users'),
 
   getTemplates: () => req<any[]>('GET', '/checklists/templates'),

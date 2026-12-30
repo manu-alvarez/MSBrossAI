@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import LockResetIcon from '@mui/icons-material/LockReset';
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import FileUploadIcon from '@mui/icons-material/FileUpload';
-import { api, isPractice } from '../api/client';
+import { api, isPractice, setToken } from '../api/client';
 
 interface Props {
   user: any;
@@ -12,6 +12,8 @@ interface Props {
 }
 
 export default function SettingsView({ user, onLogout }: Props) {
+  const canConfigure = isPractice || ['admin', 'supervisor'].includes(user?.role);
+  const isAdmin = isPractice || user?.role === 'admin';
   const [settings, setSettings] = useState<any>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -34,9 +36,10 @@ export default function SettingsView({ user, onLogout }: Props) {
 
   const changePin = async () => {
     if (pinForm.newPin !== pinForm.confirmPin) { setMessage('Los PINs no coinciden'); return; }
-    if (pinForm.newPin.length < 4) { setMessage('El PIN debe tener al menos 4 dígitos'); return; }
+    if (!/^[0-9]{6,12}$/.test(pinForm.newPin)) { setMessage('El PIN debe tener entre 6 y 12 dígitos'); return; }
     try {
-      await api.changePin(pinForm.pin, pinForm.newPin);
+      const result = await api.changePin(pinForm.pin, pinForm.newPin);
+      setToken(result.token);
       setPinDialog(false);
       setPinForm({ pin: '', newPin: '', confirmPin: '' });
       setMessage('PIN actualizado correctamente');
@@ -64,6 +67,7 @@ export default function SettingsView({ user, onLogout }: Props) {
       try {
         if(isPractice&&!window.confirm('¿Importar esta copia de práctica? Sustituye datos locales; el sistema guarda la copia anterior.'))return;
         const text = await e.target.files[0].text();
+        if (!isPractice && !window.confirm("¿Importar el respaldo sobre los registros existentes?")) return;
         await api.importData(JSON.parse(text));
         setMessage('Datos importados correctamente');
       } catch { setMessage('Error al importar'); }
@@ -101,23 +105,23 @@ export default function SettingsView({ user, onLogout }: Props) {
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {Object.entries(settings).filter(([k]) => !k.startsWith('_')).map(([key, val]) => (
                   typeof val === 'boolean' ? (
-                    <FormControlLabel key={key} control={<Switch checked={val} onChange={e => setSettings({...settings, [key]: e.target.checked})} />} label={key} />
+                    <FormControlLabel key={key} control={<Switch disabled={!canConfigure} checked={val} onChange={e => setSettings({...settings, [key]: e.target.checked})} />} label={key} />
                   ) : (
-                    <TextField key={key} size="small" label={key} value={val || ''} onChange={e => setSettings({...settings, [key]: e.target.value})} />
+                    <TextField disabled={!canConfigure} key={key} size="small" label={key} value={val || ''} onChange={e => setSettings({...settings, [key]: e.target.value})} />
                   )
                 ))}
                 {Object.keys(settings).filter(k => !k.startsWith('_')).length === 0 && (
                   <Typography variant="body2" color="text.secondary">Sin ajustes configurados</Typography>
                 )}
               </Box>
-              <Button variant="contained" sx={{ mt: 2 }} onClick={saveSettings} disabled={saving}>
+              <Button variant="contained" sx={{ mt: 2 }} onClick={saveSettings} disabled={saving || !canConfigure}>
                 {saving ? 'Guardando...' : 'Guardar Ajustes'}
               </Button>
             </CardContent>
           </Card>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+        {isAdmin && <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" sx={{ mb: 2 }}>Datos</Typography>
@@ -127,7 +131,7 @@ export default function SettingsView({ user, onLogout }: Props) {
               </Box>
             </CardContent>
           </Card>
-        </motion.div>
+        </motion.div>}
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <Card>
