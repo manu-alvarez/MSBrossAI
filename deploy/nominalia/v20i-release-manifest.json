@@ -1,0 +1,89 @@
+{
+  "release": "2026.12.30.20i",
+  "status": "deployed_verified",
+  "previous_release": "2026.12.30.20h",
+  "count": 8,
+  "changed_files": 3,
+  "verify_only_files": 5,
+  "source_msb_commit": "613487734bc716adcd98a4785f14d9dacd297d50",
+  "source_mirror_zip_sha256": "8fb1fdab824eedc6cb0c433d30963eb94a16bdfa1158bb01ba50ff1ee5a7ad99",
+  "zip_sha256": "28f705166ee7e32120388a72be138839a1cf08021bf13dbff36d6d324abd56e7",
+  "verified_at": "2026-12-30T19:02:11.055384+00:00",
+  "files": [
+    {
+      "path": "app/web-restaurante-atenea/apple-touch-icon.png",
+      "bytes": 57208,
+      "sha256": "0401d99bff3ca54b29bc8a3fc4f3a7e7b56636e1ae94b1d057cefbc4283f66cf",
+      "source_commit": "613487734bc716adcd98a4785f14d9dacd297d50",
+      "baseline_sha256": null,
+      "verify_only": true
+    },
+    {
+      "path": "app/web-restaurante-atenea/favicon.ico",
+      "bytes": 2333,
+      "sha256": "0350bc24eeea9f1f8b2629865b600dd0b390242727ef94c7e47c0c6206ef4cc2",
+      "source_commit": "613487734bc716adcd98a4785f14d9dacd297d50",
+      "baseline_sha256": null,
+      "verify_only": true
+    },
+    {
+      "path": "app/web-restaurante-atenea/favicon.svg",
+      "bytes": 2347,
+      "sha256": "e468ddf04642fa1fa8f15237c3c1813afb685fdb5dec692dc49fa44b5bd90cc7",
+      "source_commit": "613487734bc716adcd98a4785f14d9dacd297d50",
+      "baseline_sha256": null,
+      "verify_only": true
+    },
+    {
+      "path": "app/web-restaurante-atenea/icon-192.png",
+      "bytes": 64529,
+      "sha256": "d641a2b1aacae0bacb36f8ed3179787a0050c4718bf1cd649b61c796f50153e5",
+      "source_commit": "613487734bc716adcd98a4785f14d9dacd297d50",
+      "baseline_sha256": null,
+      "verify_only": true
+    },
+    {
+      "path": "app/web-restaurante-atenea/icon-512.png",
+      "bytes": 409395,
+      "sha256": "673887b2351cce401c7fefe58cf89eccd5069cacafb935cbfa7ef780fade707d",
+      "source_commit": "613487734bc716adcd98a4785f14d9dacd297d50",
+      "baseline_sha256": null,
+      "verify_only": true
+    },
+    {
+      "path": "app/web-restaurante-atenea/index.html",
+      "bytes": 30021,
+      "sha256": "50787d2aff5f62a2b14bc5ac97e5e8ac293d9315e13c8dbc8d753893e88dea12",
+      "source_commit": "613487734bc716adcd98a4785f14d9dacd297d50",
+      "baseline_sha256": "0abb35744b578fbb9f9947fdcd4ca71c8c3146899701a6accda9d901ddda0b06",
+      "verify_only": false
+    },
+    {
+      "path": "web-restaurante-atenea/index.html",
+      "bytes": 15966,
+      "sha256": "5ce3f2cba7e7536970d1ac65202156f868f56bc8b0e76f981e36d9f9492fff77",
+      "source_commit": null,
+      "baseline_sha256": "7392e178eaaeb03d4a66021132905a3819ca40781ddecb10ea4dff39ad43dd6f",
+      "verify_only": false
+    },
+    {
+      "path": "catalogo.json",
+      "bytes": 72176,
+      "sha256": "84bb7c74c18d343f2ce0d651f452042a56dfffc21e7c1812758f5c62ee20018a",
+      "source_commit": null,
+      "baseline_sha256": "c6b04a2719e1bcc6f92fbef55982f80f25a09dbf694606df72b302f80fe84ded",
+      "verify_only": false
+    }
+  ],
+  "production_checks": {
+    "files_exact_sha256_http_200": 8,
+    "root_unchanged": true,
+    "temporary_importer_http": 404,
+    "catalog_cards": 55,
+    "original_pages_preserved": true,
+    "synthetic_browser": "Menu, modal, 15 controls, local fictional consultation for 3, copy CTA visible, no JS/local HTTP errors; no external image/font requests",
+    "ai_requests": 0,
+    "booking_requests": 0,
+    "voice_calls": 0
+  }
+}

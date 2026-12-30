@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.20h",
+  "version": "2026.12.30.20i",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -1862,8 +1862,8 @@
         "paletteVerified": true,
         "stage": "public"
       },
-      "target": "https://manuelalvarez.dev/web-restaurante-atenea/",
-      "alternative": "https://msbross.me/app/web-restaurante-atenea/",
+      "target": "https://msbross.me/app/web-restaurante-atenea/",
+      "alternative": "https://manuelalvarez.dev/web-restaurante-atenea/",
       "features": [
         "Menú interactivo",
         "Reserva telefónica",
