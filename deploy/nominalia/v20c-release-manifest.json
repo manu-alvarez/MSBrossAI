@@ -1,0 +1,57 @@
+{
+  "version": "2026.12.29.20c",
+  "previous": "2026.12.29.20b",
+  "catalogue_cards": 56,
+  "changed_catalogue_ids": [
+    62
+  ],
+  "source": {
+    "repo": "Conspiracy-Projects",
+    "main": "394ca6d693572f0742f932814b3d71afea6f950e",
+    "gh_pages": "ec3dbd45da3d8fc306854106ca780107382499c6",
+    "adaptation": "Only local base path and isolated PWA cache namespace; canonical Pages unchanged"
+  },
+  "release_zip": {
+    "bytes": 2139343,
+    "sha256": "679711c83c62778892a83ab369b497d5e7b061b28faa3aed4e0c96da3df403ba",
+    "files_sha256": {
+      "app/conspiracy-projects/apple-touch-icon.png": "a844912ceb89b5cc023305ede4f7aa2b0e3ca3d86f4ad4ad286a2391c9fa51c8",
+      "app/conspiracy-projects/assets/index-BzfeZFqT.js": "1b4af5712428d0643149a10727a5778e17ffc684fcfaff647ecd3b04c8f068d2",
+      "app/conspiracy-projects/assets/index-CBmOcNtj.css": "3dcc4996eff2c8296a1909c812aded720686653cbd3fab18831b30ff9f373e5f",
+      "app/conspiracy-projects/favicon-32x32.png": "7f1d2b2df46e09caac119ca489fc5d8a714eb45962b81af9366710072e96bd2a",
+      "app/conspiracy-projects/favicon.ico": "7f1d2b2df46e09caac119ca489fc5d8a714eb45962b81af9366710072e96bd2a",
+      "app/conspiracy-projects/favicon.png": "a0d2e7ec3710f4a78f4a6f6a348173e88dc4f15b709a47397dc8537766b7b64f",
+      "app/conspiracy-projects/favicon.svg": "86cf96d6fd663ca6ab92a282b85a16e5af0382de2a0169c409615acefdb8a0df",
+      "app/conspiracy-projects/icon-192.png": "7516867fc97b39ae02694973dee9f68b4b6906a1d0cd0982ae5d1b1c0f18cd80",
+      "app/conspiracy-projects/icon-512.png": "ce96a6dc574b00906fb33e13e884cb372f82b59ed35f8860c94788329beddbc8",
+      "app/conspiracy-projects/manifest.json": "25578e926a9c5a889a2c5bf29c9307e7a6224fe5564a7fed7b859e980bbf1c25",
+      "app/conspiracy-projects/og-image.jpg": "514b99392d4cf1a1f47538ed8b2c9612b249cf0610f24d5b13818194923bc7c3",
+      "app/conspiracy-projects/og-image.png": "76bcd0d2c68e41f0fa9d6613172ab1aa5229d01c9e255f4c33ed58551792ef4a",
+      "app/conspiracy-projects/project-bluebeam.svg": "69cfe2edd5a3195209b153ced8499205666127bf7f39aab92dd9e63bf0d00697",
+      "app/conspiracy-projects/project-mockingbird.svg": "1b20728c8367971e6a44db8ad15703fafda2dad2ba5195dbe266d40f7c7607a1",
+      "app/conspiracy-projects/project-prism.svg": "41329fa64774faddba3e8da5da8c4e3be8eafc433e7fd0e7a69d87ec921a1fe2",
+      "app/conspiracy-projects/sw.js": "3b6fdd4d1a44ef8c97c1179c4c39e3aae55c88e39f2fd4f54d077c0f6c0e1009",
+      "app/conspiracy-projects/index.html": "5360e2328a64039a8c1e42268e6c0e3c8c8afe0e13a72c9178fdad6a27b37919",
+      "catalogo.json": "7028efc6dd7bc63610e1bf965e469e847da692760ef2b2e534f1d1a9edbba884",
+      "conspiracy-projects/index.html": "34323465ac550c38c9db5e3c5df72f39520f0e6b4dcc1bf4dfd03faa0c045011",
+      "index.html": "759f50af213bc4685d1621981358eb87d8f920ecd611d2ab6b930e7b5c2cc7ef"
+    }
+  },
+  "rollback_zip": {
+    "bytes": 40995,
+    "sha256": "950791d248d50b3d64d96070c336914598f20527c5e189812f0b9cf615d67f6a",
+    "files_sha256": {
+      "catalogo.json": "10feff9817ed53e50d0b1437ee2101102cfbc13e2a3ee27a403823aea2b3f310",
+      "index.html": "aa9ed66bb3a94eb85a5b7b1efab0626445307d6d8d4826074a1383b2284de445",
+      "conspiracy-projects/index.html": "9893b82d1c7180cbb4ab8f6578edfc91f8c82ae067949e1ea9ced02e431a71c1"
+    }
+  },
+  "notes": "No source or catalogue change outside item 62 and version; rollback restores metadata, new app assets can remain unreachable from catalogue or be removed only with approval.",
+  "published_verification": {
+    "http_200_sha256_exact": 20,
+    "total": 20,
+    "js_mime": "application/javascript",
+    "catalogue_version": "2026.12.29.20c",
+    "destination": "https://msbross.me/app/conspiracy-projects/"
+  }
+}

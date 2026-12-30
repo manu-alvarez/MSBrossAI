@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.20b",
+  "version": "2026.12.29.20c",
   "families": 59,
   "cards": 56,
   "projects_services": 55,
@@ -2009,23 +2009,23 @@
           "Audiovisual"
         ],
         "category": "Investigación y datos",
-        "status": "Archivo documental actualizado",
+        "status": "Archivo documental · Nominalia + Pages",
         "secondary": "#fbbf24",
         "paletteVerified": true,
         "stage": "verified"
       },
-      "target": "https://manuelalvarez.dev/Conspiracy-Projects/?v=20261228.2",
-      "alternative": null,
+      "target": "https://msbross.me/app/conspiracy-projects/",
+      "alternative": "https://manuelalvarez.dev/Conspiracy-Projects/?v=20261228.2",
       "features": [
         "Investigación",
         "Documentación",
         "Audiovisual"
       ],
       "repo": "Conspiracy-Projects",
-      "version": null,
+      "version": "394ca6d · gh-pages ec3dbd45 · Nominalia 20c",
       "existing": false,
-      "verification": "Catorce fichas clasificadas; fuentes primarias verificadas cuando existen y distinción entre documentación, hipótesis y testimonios no corroborados.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "verification": "Catorce fichas clasificadas; fuentes primarias verificadas cuando existen y distinción entre documentación, hipótesis y testimonios no corroborados. Copia de los artefactos originales de GitHub Pages; rutas locales, manifiesto y caché PWA aislados para Nominalia. Referencias y archivos locales verificados sin usar IA ni recursos audiovisuales externos.",
+      "launch_label": "ABRIR APLICACIÓN MSB"
     },
     {
       "id": 63,
