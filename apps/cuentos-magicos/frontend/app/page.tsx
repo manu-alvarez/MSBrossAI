@@ -180,7 +180,7 @@ export default function HomePage() {
               step: "1",
               icon: "🎨",
               title: "1. Elige los ingredientes",
-              desc: "Escribe el nombre de tu niño/a, elige a su héroe favorito (¡como un explorador o unicornio!), la temática y la gran lección que aprenderá hoy.",
+              desc: "Inventa un nombre para tu protagonista y elige su héroe favorito (¡como un explorador o unicornio!), la temática y la gran lección de esta aventura.",
               color: "border-amber-400 shadow-amber-500/10",
               iconBg: "bg-amber-500/20 text-amber-300"
             },
@@ -188,7 +188,7 @@ export default function HomePage() {
               step: "2",
               icon: "🧙‍♂️",
               title: "2. La IA crea la magia",
-              desc: "Nuestros elfos digitales se ponen a trabajar: escriben la historia, pintan preciosas ilustraciones consistentes, graban la narración y animan los dibujos.",
+              desc: "Nuestros elfos digitales escriben la historia con tu proveedor de IA. Después de revisarla, puedes añadir ilustraciones y narración si lo deseas.",
               color: "border-orange-400 shadow-orange-500/10",
               iconBg: "bg-orange-500/20 text-orange-300"
             },
@@ -196,7 +196,7 @@ export default function HomePage() {
               step: "3",
               icon: "🦄",
               title: "3. ¡A leer y disfrutar!",
-              desc: "¡Tu cuento está listo! Ábrelo en Modo Libro de pergamino para leerlo juntos, o actívalo en Modo Teatro para ver la película animada mientras escuchan la voz de hada.",
+              desc: "¡Tu cuento está listo! Léelo en familia desde tu biblioteca, y escucha la narración si la añadiste. La generación de vídeo todavía no está conectada.",
               color: "border-yellow-400 shadow-yellow-500/10",
               iconBg: "bg-yellow-500/20 text-yellow-300"
             },
@@ -231,7 +231,7 @@ export default function HomePage() {
           <span>CuentosMagicos AI &mdash; Creado con amor y magia para todos los niños del universo</span>
           <span>✨</span>
         </p>
-        <p className="text-xs text-amber-200/30 mt-2">Versión 2.0 ✨ PWA Totalmente Offline</p>
+        <p className="text-xs text-amber-200/30 mt-2">Versión 2.0 ✨ Biblioteca local · generación en línea</p>
       </footer>
     </main>
   );
