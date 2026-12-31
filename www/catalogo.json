@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31.20o",
+  "version": "2026.12.31.20p",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -160,7 +160,7 @@
         "name": "IAProd OS",
         "badge": "IA OS",
         "accent": "#3b82f6",
-        "desc": "IAProd OS recupera el entorno orbital original con herramientas IA, visión, voz y repositorios.",
+        "desc": "IAProd OS original: orbe y Core, IA, sesión personal, voz y OpenDive.",
         "tech": [
           "Orbe original",
           "Conversación IA",
@@ -170,7 +170,7 @@
           "Plan de desarrollo"
         ],
         "category": "IA y agentes",
-        "status": "Original orbital + IA pública opcional",
+        "status": "Core original · sesión personal",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
@@ -186,9 +186,9 @@
         "Plan de desarrollo"
       ],
       "repo": "https://github.com/manu-alvarez/IAPutaOS",
-      "version": "7dcd1cd · Nominalia 20b",
+      "version": "a231c3a",
       "existing": false,
-      "verification": "Orbe, paneles y componentes originales compilados. IA pública opcional, voz y visión según navegador. Las sesiones pública y personal están aisladas; esta copia pública no habilita el backend personal. Compilación y pruebas locales verificadas sin inferencias.",
+      "verification": "Orbe y paneles originales; Core consulta el estado real de servicios. Bridge Gateway personal y sesión autorizada operativos a nivel de salud, acceso OpenDive y dictado/lectura según navegador. Los controles remoto, terminal, correo y WebRTC siguen pendientes; no se afirman operativos. Compilación y pruebas locales sin inferencias; no se ha probado inferencia real del Gateway desde este panel.",
       "launch_label": "ABRIR APLICACIÓN MSB"
     },
     {
@@ -200,7 +200,7 @@
         "name": "JartosDTo",
         "badge": "AI",
         "accent": "#f43f5e",
-        "desc": "Asistente conversacional original JartosDTo con IA gratuita y lector de documentos.",
+        "desc": "Asistente original orientado a documentos, RAG local e investigación con fuentes.",
         "tech": [
           "Chat IA",
           "PDF y DOCX",
@@ -210,7 +210,7 @@
           "Código"
         ],
         "category": "IA y agentes",
-        "status": "Interfaz original + documentos",
+        "status": "Documentos · RAG local e investigación",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
@@ -226,9 +226,9 @@
         "Código"
       ],
       "repo": null,
-      "version": "c24e7e5",
+      "version": "90d4993",
       "existing": true,
-      "verification": "Interfaz original unificada: chat, documentos PDF/DOCX/texto, historial y biblioteca ONNX personal. Selector real de tres agentes OpenBot y perfil WOLF vía sesión asociada, sin Tailscale. Las tareas son textuales; no se comparten archivos automáticamente.",
+      "verification": "Interfaz original unificada: documentos PDF/DOCX/texto, fragmentos revisables, historial y biblioteca local; RAG local y búsqueda opcional preparada, condicionada al backend autorizado. Selector de tres agentes OpenBot y perfil WOLF por sesión personal, sin compartir archivos automáticamente. Dictado/lectura según navegador. No se afirma búsqueda real activa hasta verificar servicio.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -309,14 +309,14 @@
         "name": "MSBross Chat UI",
         "badge": "ASSISTANT",
         "accent": "#4fc3f7",
-        "desc": "Chat con IA gratuita y protección antiabuso, con modo personal separado.",
+        "desc": "Chat conversacional con IA gratuita, adjuntos, voz y agentes asociados.",
         "tech": [
           "Llama 3.3 70B",
           "Historial local",
           "Workers AI Free"
         ],
         "category": "IA y agentes",
-        "status": "Chat público · Llama 3.3",
+        "status": "Chat conversacional · herramientas opcionales",
         "secondary": "#ffd700",
         "paletteVerified": true,
         "stage": "partial"
@@ -329,9 +329,9 @@
         "Workers AI Free"
       ],
       "repo": null,
-      "version": "7ed0eae",
+      "version": "40f42e5",
       "existing": true,
-      "verification": "Interfaz original Nominalia con chat público Free y Turnstile intactos. Selector de tres agentes OpenBot y WOLF por la misma asociación existente, sin Tailscale. Las tareas se envían únicamente con confirmación y no comparten historial ni archivos.",
+      "verification": "Interfaz original con conversación textual, adjuntos locales, dictado y lectura según navegador, chat Free y protección antiabuso. Selector de tres agentes OpenBot y WOLF mediante sesión personal; envío bajo confirmación, sin compartir historial o archivos automáticamente. Búsqueda opcional preparada, condicionada al backend autorizado; no se afirma activa.",
       "launch_label": "ABRIR CHAT"
     },
     {
@@ -584,7 +584,7 @@
         "Modelos opcionales"
       ],
       "repo": "https://github.com/manu-alvarez/MSB",
-      "version": "MSB 4b6cfa5",
+      "version": "MSB 26ce12ce",
       "existing": false,
       "verification": "Compilador y biblioteca locales intactos, diseño original actualizado con neón y adaptación escritorio/móvil. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR COMPILADOR"
@@ -1694,7 +1694,7 @@
         "name": "LogiSearch AI",
         "badge": "LOGISTICS AI",
         "accent": "#00f7e5",
-        "desc": "Herramientas logísticas, IA de texto e imágenes, búsqueda web Tavily y catálogo oficial europeo.",
+        "desc": "Herramientas logísticas, fuentes oficiales, IA texto/imágenes y búsqueda Tavily.",
         "tech": [
           "Análisis IA",
           "Comparación de tarifas",
@@ -1704,7 +1704,7 @@
           "Búsqueda y documentación"
         ],
         "category": "Negocio y gestión",
-        "status": "Logística · calculadora y búsqueda",
+        "status": "Logística · fuentes y seguimiento",
         "secondary": "#87fff3",
         "paletteVerified": true,
         "stage": "partial"
@@ -1720,9 +1720,9 @@
         "Búsqueda y documentación"
       ],
       "repo": "LogiSearch",
-      "version": "746e4e9",
+      "version": "5d1462e",
       "existing": true,
-      "verification": "Original Focus 7 (746e4e9): navegación por flujos, cyan original y pie LogiSearch AI · MSBrossAI 2027; cálculo local de peso volumétrico/facturable, validación BIC ISO6346 y consultas de aduana mediante fuentes oficiales. Consulta grounded de ruta: una búsqueda y una síntesis, con fuentes; IA logística de texto y selector Flux/SANA Classic independiente. Router personal preparado, condicionado a backend autorizado; no se afirma activo. UI Focus 5 sintética 8/8 y endpoint SANA real HTTP 200 en prueba separada. No acreditadas inferencias reales desde UI, datasets ni tracking en directo. Se conservan CBM/plano, PDF y Tavily.",
+      "verification": "Original Focus 8: navegación por flujos, cálculo local CBM/peso volumétrico/facturable, BIC ISO6346 y consultas aduana oficiales. Visor oficial en directo del Puerto de Barcelona y CSV oficial importable/filtrable localmente, enlaces oficiales de transportistas y tráfico marítimo. Integración API del puerto no activa; no se promete GPS ni seguimiento global en directo. Router personal condicionado, Flux/SANA Classic independiente, síntesis con fuentes.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1771,7 +1771,7 @@
         "name": "MAPFRE · Peritación",
         "badge": "INSURANCE",
         "accent": "#d81e05",
-        "desc": "MAPFRE · InfoCol, plataforma original de peritación y gestión documental.",
+        "desc": "Peritación y gestión manual de expedientes en el frontend original, con cálculo y registro local.",
         "tech": [
           "Gestión documental",
           "Expedientes",
@@ -1779,14 +1779,14 @@
           "Herramientas originales"
         ],
         "category": "Negocio y gestión",
-        "status": "Aplicación original · acceso existente",
+        "status": "Original · expedientes y monitor locales",
         "secondary": "#00f0ff",
         "paletteVerified": true,
-        "stage": "protected",
+        "stage": "local",
         "originalCategory": "Negocio y gestión"
       },
-      "target": "https://api.msbross.me/app/mapfre/",
-      "alternative": null,
+      "target": "/app/mapfre/",
+      "alternative": "https://api.msbross.me/app/mapfre/",
       "features": [
         "Gestión documental",
         "Expedientes",
@@ -1794,9 +1794,9 @@
         "Herramientas originales"
       ],
       "repo": null,
-      "version": null,
+      "version": "MSBrossAI 145f5e5 · local manual",
       "existing": true,
-      "verification": "La aplicación original editable Next/Python se mantiene en su acceso existente. La ruta devuelve autenticación del servidor; no se han consultado expedientes ni certificado operaciones sobre datos personales. No se sustituye por la demostración ficticia.",
+      "verification": "Frontend Next original con navegación, expediente manual, cálculo, registros persistentes, monitor y copia/importación local. Sin cuenta nueva ni envío de datos al servidor. El conector InfoCol no está activo en esta edición; se conserva el backend original protegido. No se han consultado expedientes reales.",
       "launch_label": "ABRIR ORIGINAL"
     },
     {
