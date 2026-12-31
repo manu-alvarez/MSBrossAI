@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31.20p",
+  "version": "2026.12.31.20q",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -170,7 +170,7 @@
           "Plan de desarrollo"
         ],
         "category": "IA y agentes",
-        "status": "Core original · sesión personal",
+        "status": "Core original · diagnóstico titular",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
@@ -186,9 +186,9 @@
         "Plan de desarrollo"
       ],
       "repo": "https://github.com/manu-alvarez/IAPutaOS",
-      "version": "a231c3a",
+      "version": "738061a",
       "existing": false,
-      "verification": "Orbe y paneles originales; Core consulta el estado real de servicios. Bridge Gateway personal y sesión autorizada operativos a nivel de salud, acceso OpenDive y dictado/lectura según navegador. Los controles remoto, terminal, correo y WebRTC siguen pendientes; no se afirman operativos. Compilación y pruebas locales sin inferencias; no se ha probado inferencia real del Gateway desde este panel.",
+      "verification": "Orbe y paneles originales; Core consulta el estado real de servicios. Bridge Gateway personal mediante sesión autorizada, acceso OpenDive y diagnóstico tipado de Mac/VPS reservado al titular. Cámara y pantalla local por acción explícita; no se suben a IA en tiempo real. Dictado y lectura según navegador. Control remoto, terminal arbitraria, correo y WebRTC siguen pendientes. No se afirma inferencia real del Gateway desde este panel.",
       "launch_label": "ABRIR APLICACIÓN MSB"
     },
     {
@@ -1991,9 +1991,9 @@
         "Audiovisual"
       ],
       "repo": "Conspiracy-Projects",
-      "version": "394ca6d · gh-pages ec3dbd45 · Nominalia 20c",
+      "version": "394ca6d · adaptación Nominalia",
       "existing": false,
-      "verification": "Catorce fichas clasificadas; fuentes primarias verificadas cuando existen y distinción entre documentación, hipótesis y testimonios no corroborados. Copia de los artefactos originales de GitHub Pages; rutas locales, manifiesto y caché PWA aislados para Nominalia. Referencias y archivos locales verificados sin usar IA ni recursos audiovisuales externos.",
+      "verification": "Catorce fichas clasificadas; revisión de fuentes primarias y distinción documental entre hipótesis y testimonios no corroborados. Copia exacta del original 394ca6d con adaptación de rutas para Nominalia, manifiesto/caché PWA aislados y siete referencias verificadas. Compilación TypeScript/Vite y comprobación móvil sin consumo IA ni recursos audiovisuales externos.",
       "launch_label": "ABRIR APLICACIÓN MSB"
     },
     {
