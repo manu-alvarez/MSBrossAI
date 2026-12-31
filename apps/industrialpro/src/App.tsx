@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ThemeProvider, CssBaseline, Box, AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Avatar, Badge, Alert } from '@mui/material';
+import { ThemeProvider, CssBaseline, Box, AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Avatar, Badge } from '@mui/material';
 import { createTheme } from '@mui/material';
 import { getToken, setToken, localMode } from './api/client';
 import api from './api/client';
@@ -61,14 +61,14 @@ const navItems = [
   { id: 'operations', label: 'Operaciones', icon: <PrecisionManufacturingIcon /> },
   { id: 'products', label: 'Productos', icon: <InventoryIcon /> },
   { id: 'history', label: 'Historial', icon: <HistoryIcon /> },
+  ...(localMode?[{id:'backup',label:'Copias de seguridad',icon:<SettingsIcon/>}]:[]),
 ];
 
 export default function App() {
-  const [user, setUser] = useState<any>(localMode?{name:"Espacio local",role:"local"}:null);
+  const [user, setUser] = useState<any>(localMode?{name:"IndustrialPro",role:"local"}:null);
   const [view, setView] = useState('dashboard');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [checking, setChecking] = useState(true);
-  const [revision,setRevision]=useState(0);
 
   useEffect(() => {
     if(localMode){setChecking(false);return;}
@@ -88,6 +88,7 @@ export default function App() {
       case 'operations': return <OperationsView />;
       case 'products': return <ProductsView />;
       case 'history': return <HistoryView />;
+      case 'backup': return localMode?<LocalBackup onRestore={()=>{}}/>:null;
       case 'admin': return user?.role==='admin'?<AdminAccountsView />:<Dashboard user={user} onNavigate={v=>setView(v)}/>;
       default: return <Dashboard user={user} onNavigate={v => setView(v)} />;
     }
@@ -138,7 +139,7 @@ export default function App() {
           </Drawer>
 
           <Box component="main" sx={{ flex: 1, mt: '64px', p: { xs: 2, md: 3 }, maxWidth: 1200, mx: 'auto', width: '100%' }}>
-            {localMode&&<Alert severity="info" sx={{mb:2}}>Espacio local sin cuenta. Los registros se guardan en este navegador; no se conectan a equipos, sensores ni a la base de producción.</Alert>}<Box key={revision}>{renderView()}</Box>{localMode&&<LocalBackup onRestore={()=>setRevision(n=>n+1)}/>}
+            {renderView()}
           </Box>
         </Box>
       )}

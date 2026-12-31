@@ -218,7 +218,7 @@ export default function OperationsView() {
                 {/* Valves */}
                 <Grid size={{ xs: 12, md: 3 }}>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                    <Typography variant="subtitle2" color="text.secondary">🔧 Válvulas</Typography>
+                    <Typography variant="subtitle2" color="text.secondary">🔧 Válvulas {localMode&&"· registro manual"}</Typography>
                     <Button size="small" onClick={() => addValve(op.id)}><AddIcon fontSize="small" /></Button>
                   </Box>
                   <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
@@ -233,7 +233,7 @@ export default function OperationsView() {
                 {/* Pumps */}
                 <Grid size={{ xs: 12, md: 3 }}>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                    <Typography variant="subtitle2" color="text.secondary">⚡ Bombas</Typography>
+                    <Typography variant="subtitle2" color="text.secondary">⚡ Bombas {localMode&&"· registro manual"}</Typography>
                     <Button size="small" onClick={() => addPump(op.id)}><AddIcon fontSize="small" /></Button>
                   </Box>
                   <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
