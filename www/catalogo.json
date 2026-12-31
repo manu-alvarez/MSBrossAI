@@ -263,7 +263,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Servicio activo con comprobaciones de liveness/readiness HTTP 200 y ocho alias configurados. Tres modelos de la máquina local tienen catálogo alcanzable; no se ejecutaron inferencias ni se verificaron todos los modelos. Acceso autenticado, sin URL pública.",
+      "verification": "Servicio activo local y autenticado: seis alias configurados, dos Free OpenRouter (precio cero en catálogo), un Qwen CPU y tres Vulkan medidos (LFM3 57,90; Qwen 36,38; DeepSeek 12,53 tokens/s de generación en prueba breve). Liveness/readiness HTTP 200 tras retirar duplicado y Cloud no garantizado. Sin URL pública; cuotas cloud no probadas.",
       "launch_label": null
     },
     {
