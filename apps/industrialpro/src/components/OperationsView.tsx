@@ -7,7 +7,7 @@ import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import AddIcon from '@mui/icons-material/Add';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PowerIcon from '@mui/icons-material/Power';
-import api from '../api/client';
+import api, {localMode} from '../api/client';
 
 export default function OperationsView() {
   const [operations, setOperations] = useState<any[]>([]);
@@ -42,14 +42,15 @@ export default function OperationsView() {
         if (finished.length > 0) {
           setAlerts(prev => [...prev, ...finished]);
           finished.forEach(f => {
+            if (!('Notification' in window)||Notification.permission!=='granted')return;
             const n = new Notification('⏰ Timer Completado', {
               body: `${f.timer_name} - ${f.operation_name}`,
             });
             setTimeout(() => n.close(), 5000);
           });
-          audioRef.current?.play().catch(() => {});
+          if(!localMode)audioRef.current?.play().catch(() => {});
           await load();
-        }
+        } else if(localMode) await load();
       } catch {}
     }, 3000);
     return () => clearInterval(iv);
@@ -154,7 +155,7 @@ export default function OperationsView() {
 
   return (
     <Box>
-      <audio ref={audioRef} src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAf39/f4B/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f38=" preload="auto" />
+      {!localMode&&<audio ref={audioRef} src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAf39/f4B/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f3+AgH9/f38=" preload="auto" />}
 
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 1 }}>
         <Typography variant="h4">Operaciones</Typography>
@@ -238,7 +239,7 @@ export default function OperationsView() {
                   <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
                     {op.pumps?.map(p => (
                       <Chip key={p.id} icon={<PowerIcon />}
-                        label={`${p.name}: ${p.status === 'running' ? `${p.rpm} RPM` : 'STOP'}`}
+                        label={`${p.name}: ${p.status === 'running' ? (localMode?'Registrada en marcha':`${p.rpm} RPM`) : 'STOP'}`}
                         onClick={() => togglePump(p)}
                         color={p.status === 'running' ? 'success' : 'default'} size="small" variant="outlined" />
                     ))}

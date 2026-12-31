@@ -1,10 +1,13 @@
 import axios from 'axios';
+import {createWorkspace} from './workspace.mjs';
+export const localMode=import.meta.env.MODE==='workspace';
 
 const API = '/_industrialpro/api';
 
-let _token: string | null = localStorage.getItem('industrialpro_token');
+let _token: string | null = localMode?null:localStorage.getItem('industrialpro_token');
 
 export function setToken(t: string | null) {
+  if(localMode)return;
   _token = t;
   if (t) localStorage.setItem('industrialpro_token', t);
   else localStorage.removeItem('industrialpro_token');
@@ -30,4 +33,4 @@ api.interceptors.response.use(
   }
 );
 
-export default api;
+export default localMode ? createWorkspace(localStorage) : api;

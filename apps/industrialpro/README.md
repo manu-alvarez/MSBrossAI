@@ -60,3 +60,6 @@ cd ../frontend && npm install && npm run dev
 - ✅ Zustand store implementado
 - ✅ Nested checklist support
 - ✅ Recurring tasks UI
+
+### Espacio web abierto sin cuenta
+La ruta canónica web reutiliza los componentes originales. Los registros introducidos se guardan en el navegador; no se comparten con la base privada ni controlan equipos físicos. Un navegador nuevo empieza vacío (sin datos de ejemplo); se conserva el almacenamiento previo. La versión de gestión original y sus endpoints autenticados siguen disponibles en el código y despliegue privado preexistente. Su conexión desde esta misma web requeriría una asociación verificada y permisos definidos; no se crea ni modifica ningún usuario con esta publicación.

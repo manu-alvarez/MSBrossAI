@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { ThemeProvider, CssBaseline, Box, AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Avatar, Badge } from '@mui/material';
+import { ThemeProvider, CssBaseline, Box, AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Avatar, Badge, Alert } from '@mui/material';
 import { createTheme } from '@mui/material';
-import { getToken, setToken } from './api/client';
+import { getToken, setToken, localMode } from './api/client';
 import api from './api/client';
 import LoginScreen from './components/LoginScreen';
 import Dashboard from './components/Dashboard';
@@ -63,12 +63,13 @@ const navItems = [
 ];
 
 export default function App() {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<any>(localMode?{name:"Espacio local",role:"local"}:null);
   const [view, setView] = useState('dashboard');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
+    if(localMode){setChecking(false);return;}
     const token = getToken();
     if (token) {
       api.get('/auth/me').then(r => setUser(r.data)).catch(() => { setToken(null); }).finally(() => setChecking(false));
@@ -127,15 +128,15 @@ export default function App() {
                   <ListItemText primary={item.label} />
                 </ListItemButton>
               ))}
-              <ListItemButton onClick={() => { setToken(null); setUser(null); }} sx={{ mx: 1, borderRadius: 2, mt: 2 }}>
+              {!localMode&&<ListItemButton onClick={() => { setToken(null); setUser(null); }} sx={{ mx: 1, borderRadius: 2, mt: 2 }}>
                 <ListItemIcon sx={{ color: 'text.secondary', minWidth: 40 }}><LogoutIcon /></ListItemIcon>
                 <ListItemText primary="Cerrar Sesión" />
-              </ListItemButton>
+              </ListItemButton>}
             </List>
           </Drawer>
 
           <Box component="main" sx={{ flex: 1, mt: '64px', p: { xs: 2, md: 3 }, maxWidth: 1200, mx: 'auto', width: '100%' }}>
-            {renderView()}
+            {localMode&&<Alert severity="info" sx={{mb:2}}>Espacio local sin cuenta. Los registros se guardan en este navegador; no se conectan a equipos, sensores ni a la base de producción.</Alert>}{renderView()}
           </Box>
         </Box>
       )}
