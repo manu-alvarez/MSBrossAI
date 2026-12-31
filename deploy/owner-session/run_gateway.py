@@ -2,6 +2,7 @@
 import argparse,json,os,stat
 from pathlib import Path
 import uvicorn
+from shared_agents import AgentService,TaskStore,MCP,add_routes
 from central_owner import SessionStore,create_gateway
 
 def private_json(path):
@@ -17,5 +18,10 @@ def main():
  store=SessionStore(cfg['session_store']);port=int(cfg['loopback_port'])
  if not 1024<=port<=65535:raise RuntimeError('Invalid port')
  app=create_gateway(store,owner['JARTOS_OWNER_BACKEND'],owner['JARTOS_OWNER_PROXY_TOKEN'],owner['JARTOS_OWNER_LOGIN'],local)
+ agents=cfg.get('shared_agents')
+ if agents:
+  mcp=MCP(agents['mcp_endpoint'],agents['mcp_token_path']) if agents.get('mcp_token_path') else None
+  wolf={'token_path':agents['wolf_token_path'],'base':'http://100.100.1.10:18080/v1','prompt':Path(__file__).with_name('wolf-profile.md').read_text()} if agents.get('wolf_token_path') else None
+  add_routes(app,store,AgentService(TaskStore(agents['task_store']),mcp,agents['agent_ids'],agents['openbot_profile'],wolf))
  uvicorn.run(app,host='127.0.0.1',port=port,proxy_headers=False,access_log=False,workers=1)
 if __name__=='__main__':main()

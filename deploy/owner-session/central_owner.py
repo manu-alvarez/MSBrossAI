@@ -15,7 +15,7 @@ COOKIE='__Host-msb-owner'
 TOKEN_RE=re.compile(r'^[A-Za-z0-9_-]{43}$')
 IDLE=90*24*3600; ABSOLUTE=365*24*3600; PAIR_TTL=15*60; RENEW=24*3600
 ORIGIN='https://msbross.me'; HOST='api.msbross.me'
-POLICY={'jartosdto':{'read','chat','index','history'}}
+POLICY={'jartosdto':{'read','chat','index','history'},'agents':{'run'}}
 ROUTES={('GET','status'):('owner/status','read'),('GET','models'):('models/','read'),('GET','agents'):('agents/','read'),('POST','chat'):('chat/completions','chat'),('POST','index'):('documents/upload','index')}
 
 def valid_token(x):return isinstance(x,str) and TOKEN_RE.fullmatch(x) is not None
