@@ -1720,9 +1720,9 @@
         "Búsqueda y documentación"
       ],
       "repo": "LogiSearch",
-      "version": "01b4f6e",
+      "version": "c0a2042",
       "existing": true,
-      "verification": "Original Focus 5 (01b4f6e): navegación por flujos, cyan original, cálculo local de peso volumétrico/facturable y validación BIC ISO6346; consultas de aduana mediante fuentes oficiales manuales. IA logística de texto con servicio existente y selector Flux/SANA Classic independiente. UI sintética 8/8; endpoint SANA real HTTP 200 en prueba separada. No acreditadas inferencias reales desde UI, datasets ni tracking en directo. Se conservan CBM/plano, PDF y Tavily.",
+      "verification": "Original Focus 6 (c0a2042): navegación por flujos, cyan original y pie LogiSearch AI · MSBrossAI 2027; cálculo local de peso volumétrico/facturable, validación BIC ISO6346 y consultas de aduana mediante fuentes oficiales. Consulta grounded de ruta: una búsqueda y una síntesis, con fuentes; IA logística de texto y selector Flux/SANA Classic independiente. UI Focus 5 sintética 8/8; endpoint SANA real HTTP 200 en prueba separada. No acreditadas inferencias reales desde UI, datasets ni tracking en directo. Se conservan CBM/plano, PDF y Tavily.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
