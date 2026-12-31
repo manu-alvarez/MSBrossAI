@@ -1899,10 +1899,10 @@
           "Backend separado"
         ],
         "category": "Investigación y datos",
-        "status": "Datos deportivos pendientes de validación",
+        "status": "Listo · datos en directo confirmados por titular",
         "secondary": "#fd9958",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "public",
         "originalCategory": "Investigación y datos"
       },
       "target": "https://manuelalvarez.dev/combipro/",
@@ -1918,7 +1918,7 @@
       "repo": "CombiPro",
       "version": null,
       "existing": true,
-      "verification": "Filtros de cuotas implícitas sin etiquetas de certeza. No se certifican datos en directo ni probabilidades de victoria.",
+      "verification": "El titular confirma que los datos en directo están listos y completos. No se realizó una nueva prueba independiente de datos ni se certifican resultados deportivos o probabilidades de victoria.",
       "launch_label": "ABRIR INTERFAZ"
     },
     {
