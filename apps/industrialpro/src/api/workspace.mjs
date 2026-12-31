@@ -1,8 +1,9 @@
 // Device-local operational records, no hardware or remote database access.
+import {KEY,parseBackup} from "./workspace-backup.mjs";
 export function createWorkspace(storage, now=()=>Date.now()){
- const key='industrialpro:workspace:v1';
+ const key=KEY;
  const empty=()=>({products:[],operations:[],next:1});
- const read=()=>{const raw=storage.getItem(key);if(!raw)return empty();const s=JSON.parse(raw);if(!Array.isArray(s.products)||!Array.isArray(s.operations)||!Number.isSafeInteger(s.next))throw Error('Datos locales inválidos; no se sobrescribirán');return s;};
+ const read=()=>{const raw=storage.getItem(key);if(!raw)return empty();return parseBackup(raw);};
  const save=s=>storage.setItem(key,JSON.stringify(s));
  const name=v=>{if(typeof v!=='string'||!v.trim()||v.length>300)throw Error('Nombre no válido');return v.trim()};
  const stamp=()=>new Date(now()).toISOString();

@@ -9,6 +9,7 @@ import OperationsView from './components/OperationsView';
 import ProductsView from './components/ProductsView';
 import HistoryView from './components/HistoryView';
 import AdminAccountsView from './components/AdminAccountsView';
+import LocalBackup from './components/LocalBackup';
 
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
@@ -67,6 +68,7 @@ export default function App() {
   const [view, setView] = useState('dashboard');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [checking, setChecking] = useState(true);
+  const [revision,setRevision]=useState(0);
 
   useEffect(() => {
     if(localMode){setChecking(false);return;}
@@ -136,7 +138,7 @@ export default function App() {
           </Drawer>
 
           <Box component="main" sx={{ flex: 1, mt: '64px', p: { xs: 2, md: 3 }, maxWidth: 1200, mx: 'auto', width: '100%' }}>
-            {localMode&&<Alert severity="info" sx={{mb:2}}>Espacio local sin cuenta. Los registros se guardan en este navegador; no se conectan a equipos, sensores ni a la base de producción.</Alert>}{renderView()}
+            {localMode&&<Alert severity="info" sx={{mb:2}}>Espacio local sin cuenta. Los registros se guardan en este navegador; no se conectan a equipos, sensores ni a la base de producción.</Alert>}<Box key={revision}>{renderView()}</Box>{localMode&&<LocalBackup onRestore={()=>setRevision(n=>n+1)}/>}
           </Box>
         </Box>
       )}
