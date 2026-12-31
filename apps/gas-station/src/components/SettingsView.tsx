@@ -136,7 +136,7 @@ export default function SettingsView({ user, onLogout }: Props) {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <Card>
             <CardContent>
-              {!isPractice&&<Button variant="outlined" color="error" onClick={onLogout}>Cerrar Sesión</Button>}{isPractice&&<Typography variant="body2" color="text.secondary">Sesión de práctica local; sin usuario ni PIN de la estación real.</Typography>}
+              {!isPractice&&<Button variant="outlined" color="error" onClick={onLogout}>Cerrar Sesión</Button>}{isPractice&&<Typography variant="body2" color="text.secondary">Espacio local sin usuario ni PIN. Los datos de producción permanecen separados.</Typography>}
             </CardContent>
           </Card>
         </motion.div>

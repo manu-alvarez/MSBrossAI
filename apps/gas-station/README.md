@@ -79,3 +79,6 @@ export default defineConfig([
 - `npm run test:practice`: pruebas de almacenamiento ficticio, CRUD/horarios, fail-closed e importación; no llama a red. `npx tsc --noEmit -p tsconfig.app.json` comprueba el cliente original.
 
 El Worker D1 y el Worker IA existentes no se modifican. No se toca el backend FastAPI ni archivos de base de datos. El modo privado no se habilita mediante un parámetro de la URL pública. Publicar sólo `dist-practice/` tras aprobación.
+
+### Espacio web abierto sin cuenta
+La ruta canónica web reutiliza los componentes originales. Los registros introducidos se guardan en el navegador; no se comparten con la base privada ni controlan equipos físicos. Un navegador nuevo empieza vacío (sin datos de ejemplo); se conserva el almacenamiento previo. La versión de gestión original y sus endpoints autenticados siguen disponibles en el código y despliegue privado preexistente. Su conexión desde esta misma web requeriría una asociación verificada y permisos definidos; no se crea ni modifica ningún usuario con esta publicación.

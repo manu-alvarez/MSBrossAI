@@ -31,7 +31,7 @@ const navItems = [
 ];
 
 export default function App() {
-  const [user, setUser] = useState<any>(isPractice?{name:'Práctica local',role:'practice'}:null);
+  const [user, setUser] = useState<any>(isPractice?{name:'Espacio local',role:'practice'}:null);
   const [notice,setNotice]=useState(isPractice?practiceNotice():'');
   const practiceHost=useRef<HTMLDivElement>(null);
   const [view, setView] = useState('dashboard');
@@ -66,7 +66,7 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       {checking ? null : !user ? (
-        isPractice?<Alert severity="info">Abre la práctica local desde su inicio.</Alert>:<LoginScreen onLogin={u => setUser(u)} />
+        isPractice?<Alert severity="info">Abre el espacio local desde su inicio.</Alert>:<LoginScreen onLogin={u => setUser(u)} />
       ) : (
         <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
         <AppBar position="fixed" sx={{ bgcolor: 'background.paper', borderBottom: '1px solid rgba(255,102,0,0.2)', boxShadow: 'none' }}>
@@ -75,7 +75,7 @@ export default function App() {
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" sx={{ flex: 1, fontWeight: 700, color: 'primary.main' }}>
-              Gas Station {isPractice?'· Práctica':''}
+              Gas Station {isPractice?'· Local':''}
             </Typography>
             <Badge overlap="circular" anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
               <Avatar sx={{ bgcolor: 'primary.main', width: 32, height: 32, fontSize: 14, fontWeight: 700 }}>
@@ -103,7 +103,7 @@ export default function App() {
         </Drawer>
 
         <Box component="main" sx={{ flex: 1, mt: '64px', p: { xs: 2, md: 3 }, maxWidth: 1200, mx: 'auto', width: '100%' }}>
-          {isPractice&&<><Alert severity="info" sx={{mb:2}}>Modo práctica con datos ficticios. El backend y credenciales de la estación real no se usan.</Alert>{notice&&<Alert severity="warning" sx={{mb:2}}>{notice}</Alert>}<div ref={practiceHost}/></>}
+          {isPractice&&<><Alert severity="info" sx={{mb:2}}>Espacio local sin cuenta. Introduce tus propios registros; se guardan en este navegador. La base de producción no está conectada. La copia sincronizada es opcional.</Alert>{notice&&<Alert severity="warning" sx={{mb:2}}>{notice}</Alert>}<div ref={practiceHost}/></>}
           {renderView()}
         </Box>
         </Box>
