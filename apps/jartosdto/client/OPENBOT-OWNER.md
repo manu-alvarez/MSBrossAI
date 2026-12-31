@@ -1,0 +1,5 @@
+# Agentes OpenBot en JartosDTo
+
+La interfaz canónica conserva chat Free, biblioteca local, documentos, RAG y modelos del propietario. La sección de agentes es parte de la misma interfaz y sólo se monta para una sesión autenticada. Listado GET, envío y consulta POST contra las tres rutas específicas del gateway central. Cookie existente, sin claves en cliente ni otra autenticación; iniciar requiere texto explícito, agente disponible y consentimiento. No adjunta historial, PDFs, ni contexto automático; resultado se mantiene sólo en memoria. Estado real, consulta manual y mismo request_id para repetir un envío incierto sin editarlo. WOLF es un perfil OpenBot independiente; no es una sesión de ChatGPT. Visitante nunca consulta el catálogo privado. Si el gateway deniega o no existe, el resto del chat sigue intacto.
+
+Pruebas: contrato mock con datos ficticios; no ejecución OpenBot ni cuota. El despliegue depende de las tres rutas backend auténticas y su autorización. No publicar este build hasta validar ambos lados.

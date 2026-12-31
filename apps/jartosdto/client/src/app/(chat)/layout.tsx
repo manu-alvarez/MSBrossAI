@@ -1,5 +1,7 @@
 "use client";
 
+import {useEffect,useState} from "react";
+import {getOwnerStatus} from "@/lib/api";
 import Sidebar from "@/components/sidebar/Sidebar";
 import { ChatWorkspace } from "@/components/chat/shared/ChatWorkspace";
 import ModelSelector from "@/components/chat/ModelSelector";
@@ -7,6 +9,9 @@ import { useUIStore, useChatStore } from "@/stores";
 
 export default function ChatLayout({ children }: { children: React.ReactNode }) {
   const { sidebarOpen, toggleSidebar } = useUIStore();
+  const [owner,setOwner]=useState<"checking"|"ready"|"denied">("checking");
+  useEffect(() => { getOwnerStatus().then(s=>setOwner(s.owner?"ready":"denied")).catch(()=>setOwner("denied")); },[]);
+  if(owner!=="ready") return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24}}><div className="glass-card" style={{padding:32,maxWidth:560}}><h1 className="gradient-text">JartosDTo · propietario</h1><p>{owner==="checking"?"Comprobando identidad privada…":"Conecta con el acceso privado Tailscale del propietario. No se pide ni guarda ningún PIN."}</p></div></main>;
 
   return <ChatWorkspace sidebar={<Sidebar/>} header={<><div style={{display:"flex",alignItems:"center",gap:12}}>{!sidebarOpen&&<button onClick={toggleSidebar} style={{background:"none",border:"none",color:"var(--text-secondary)",cursor:"pointer",fontSize:20}}>☰</button>}<ModelSelector/></div><ParameterControls/></>}><main style={{flex:1,overflow:"hidden",display:"flex",minHeight:0}}>{children}</main></ChatWorkspace>;
 }

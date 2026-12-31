@@ -16,7 +16,7 @@ export default function ChatContainer() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const {
     messages, addMessage, updateLastAssistant, setIsStreaming,
-    isStreaming, selectedModel, webSearchEnabled, conversationId,
+    isStreaming, selectedModel, ragEnabled, conversationId,
     setConversationId, temperature, maxTokens,
   } = useChatStore();
 
@@ -28,6 +28,11 @@ export default function ChatContainer() {
   }, [messages]);
 
   const handleSend = useCallback(async (content: string) => {
+    if (!content.trim()) return;
+    const localProvider = /^(ollama|llamacpp|lmstudio|vllm):/.test(selectedModel);
+    const useRag = ragEnabled;
+    const consentCloud = useRag && !localProvider ? window.confirm("Los fragmentos relevantes del índice privado se enviarán al proveedor en nube seleccionado. ¿Continuar?") : false;
+    if (useRag && !localProvider && !consentCloud) return;
     // Add user message
     const userMsg: ChatMessage = { id: crypto.randomUUID(), role: "user", content };
     addMessage(userMsg);
@@ -44,7 +49,9 @@ export default function ChatContainer() {
         model: selectedModel,
         messages: allMsgs,
         conversation_id: conversationId || undefined,
-        web_search: webSearchEnabled,
+        web_search: false,
+        use_rag: useRag,
+        consent_cloud_rag: consentCloud,
         temperature,
         max_tokens: maxTokens,
       });
@@ -102,7 +109,7 @@ export default function ChatContainer() {
     } finally {
       setIsStreaming(false);
     }
-  }, [messages, selectedModel, webSearchEnabled, conversationId, temperature, maxTokens, addMessage, updateLastAssistant, setIsStreaming, setConversationId]);
+  }, [messages, selectedModel, ragEnabled, conversationId, temperature, maxTokens, addMessage, updateLastAssistant, setIsStreaming, setConversationId]);
 
   return (
     <ConversationPanel>
@@ -123,4 +130,4 @@ export default function ChatContainer() {
   );
 }
 
-function EmptyState() {return <ChatEmptyState features={["🔍 Web Search", "📎 Upload Files", "🧠 Deep Thinking", "💻 Code Execution"]}>Your unified AI chat. Choose a model, enable web search, upload documents, or just start typing.</ChatEmptyState>;}
+function EmptyState() {return <ChatEmptyState features={["📎 Biblioteca local", "🗂️ RAG propietario", "🧠 Selección de modelos"]}>Elige un modelo, lee documentos en el navegador o consulta tu índice privado de forma opcional.</ChatEmptyState>;}

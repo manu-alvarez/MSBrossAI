@@ -95,6 +95,12 @@ export async function register(email: string, password: string, displayName?: st
   return data;
 }
 
+export async function getOwnerStatus() {
+  const res = await apiFetch("/owner/status");
+  if (!res.ok) throw new Error("Acceso propietario no disponible");
+  return res.json() as Promise<{owner:boolean;rag:boolean;web_search:boolean;sandbox:boolean;conversations:string}>;
+}
+
 export async function getMe() {
   const res = await apiFetch("/auth/me");
   if (!res.ok) throw new Error("Not authenticated");
@@ -134,7 +140,7 @@ export async function getModels(): Promise<ModelInfo[]> {
         "x-custom-api-keys": JSON.stringify(keys)
       }
     });
-    serverModels = await res.json();
+    if (res.ok) { const result = await res.json(); if (Array.isArray(result)) serverModels = result; }
   } catch { }
   return serverModels;
 }
@@ -152,6 +158,7 @@ export async function uploadDocument(file: File) {
   const form = new FormData();
   form.append("file", file);
   const res = await apiFetch("/documents/upload", { method: "POST", body: form });
+  if (!res.ok) throw new Error("No se pudo indexar el PDF: HTTP " + res.status);
   return res.json();
 }
 
@@ -189,6 +196,8 @@ export async function streamChat(body: {
   messages: { role: string; content: string }[];
   conversation_id?: string;
   web_search?: boolean;
+  use_rag?: boolean;
+  consent_cloud_rag?: boolean;
   temperature?: number;
   max_tokens?: number;
 }) {
@@ -233,6 +242,7 @@ export async function streamChat(body: {
     body: JSON.stringify({ ...body, stream: true }),
   });
 
+  if (!res.ok) throw new Error(`JartosDTo: HTTP ${res.status}`);
   if (!res.body) return res;
 
   // 4. Intercept stream to save Assistant Message

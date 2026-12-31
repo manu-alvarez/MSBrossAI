@@ -27,7 +27,7 @@ export function docxParts(raw:string,parser:DOMParser=new DOMParser()):DocumentP
 }
 export async function readPdfParts(data:Uint8Array):Promise<DocumentPart[]>{
  const pdf=await import('pdfjs-dist/legacy/build/pdf.mjs');
- if(typeof window!=='undefined')pdf.GlobalWorkerOptions.workerSrc='/app/jartosdto/pdf.worker.min.mjs';
+ if(typeof window!=='undefined')pdf.GlobalWorkerOptions.workerSrc='/app/jartosdto/pdf.worker.min.js';
  const job=pdf.getDocument({data,disableAutoFetch:true,disableStream:true,disableFontFace:true,useWasm:false,stopAtErrors:true});
  try{const doc=await job.promise;if(doc.numPages>MAX_PDF_PAGES)throw Error(`El PDF supera ${MAX_PDF_PAGES} páginas. Divídelo para analizarlo localmente.`);const parts:DocumentPart[]=[];let size=0;
   for(let page=1;page<=doc.numPages;page++){const p=await doc.getPage(page);const content=await p.getTextContent();const text=content.items.map(item=>'str' in item?item.str+(item.hasEOL?'\n':' '):'').join('');size+=bytes(text);if(size>MAX_DOCUMENT_TEXT)throw Error('El texto PDF supera el límite local. Divide el documento.');parts.push({label:`Página ${page}`,text});p.cleanup();}return parts;

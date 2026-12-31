@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useChatStore } from "@/stores";
+import {getOwnerStatus, uploadDocument} from "@/lib/api";
 import { ComposerFrame } from "./shared/ChatWorkspace";
 import DocumentLibrary from './shared/DocumentLibrary';
 import {readDocument,MAX_DOCUMENT_TEXT,type LocalDocument,type DocumentHit} from '../../lib/public-chat/document-reader';
@@ -22,7 +23,18 @@ export default function MessageInput({
   const [isListening, setIsListening] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<any>(null);
-  const { webSearchEnabled, setWebSearchEnabled, selectedModel, autoSpeak, setAutoSpeak } = useChatStore();
+  const { ragEnabled, setRagEnabled, selectedModel, autoSpeak, setAutoSpeak } = useChatStore();
+  const [ragAvailable,setRagAvailable]=useState(false);
+  const ownerFile=useRef<HTMLInputElement>(null);
+  useEffect(()=>{getOwnerStatus().then(s=>setRagAvailable(s.owner&&s.rag)).catch(()=>setRagAvailable(false));},[]);
+  async function indexOwnerPdf(files:FileList|null){
+    if(!files||reading||disabled)return;
+    const selected=Array.from(files);
+    if(!selected.length)return;
+    if(selected.length>5||!selected.every(f=>/\.pdf$/i.test(f.name)&&f.size>0&&f.size<=20*1024*1024)){setNotice("Selecciona hasta cinco PDF de máximo 20 MiB.");return;}
+    if(!window.confirm("¿Indexar estos PDF en el índice privado de JartosDTo? No se envían a ningún modelo en nube durante la indexación."))return;
+    setReading(true);let indexed=0;try{for(const f of selected){await uploadDocument(f);indexed++;}setNotice(`${indexed} PDF indexados en el índice propietario. Activa RAG para consultar.`);}catch{setNotice(`Indexados ${indexed} de ${selected.length} PDF. Revisa la disponibilidad del índice propietario.`);}finally{setReading(false);if(ownerFile.current)ownerFile.current.value='';}
+  }
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -79,7 +91,10 @@ export default function MessageInput({
       <ComposerFrame>
         <button disabled={reading||disabled} onClick={() => fileRef.current?.click()} title="Leer texto, PDF o DOCX localmente" style={{ background: "transparent", border: "none", color: "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8 }}>📎</button>
         <input ref={fileRef} type="file" accept=".pdf,.docx,.txt,.md,.csv,.json,.log,.xml,.yaml,.yml,.html,.js,.ts,.py,.css" multiple hidden onChange={e => void attachLocal(e.target.files)} />
-        <button onClick={() => setWebSearchEnabled(!webSearchEnabled)} style={{ background: webSearchEnabled ? "var(--accent-glow)" : "transparent", border: webSearchEnabled ? "1px solid var(--border-active)" : "none", color: webSearchEnabled ? "var(--text-accent)" : "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8 }} title={webSearchEnabled ? "Disable web search" : "Enable web search"}>🌐</button>
+        <button disabled title="Búsqueda web aún no conectada" style={{background:"transparent",border:"none",opacity:.5,padding:8}}>🌐</button>
+        <button disabled={!ragAvailable||reading||disabled} onClick={()=>ownerFile.current?.click()} title="Indexar PDF propietario">Indexar RAG</button>
+        <input ref={ownerFile} type="file" accept=".pdf,application/pdf" multiple hidden onChange={e=>void indexOwnerPdf(e.target.files)}/>
+        <button disabled={!ragAvailable} onClick={()=>setRagEnabled(!ragEnabled)} aria-pressed={ragEnabled} title="Consultar índice privado (opcional)" style={{background:ragEnabled?"var(--accent-glow)":"transparent",border:"1px solid var(--border-subtle)",color:"var(--text-secondary)",padding:8,borderRadius:8}}>RAG</button>
         <button onClick={() => setAutoSpeak(!autoSpeak)} style={{ background: autoSpeak ? "var(--accent-glow)" : "transparent", border: autoSpeak ? "1px solid var(--border-active)" : "none", color: autoSpeak ? "var(--text-accent)" : "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8, transition: "all 0.2s" }} title={autoSpeak ? "Disable Auto-Speak" : "Enable Auto-Speak"}>🔊</button>
         <button onClick={toggleListening} style={{ background: isListening ? "rgba(255, 60, 60, 0.2)" : "transparent", border: isListening ? "1px solid rgba(255, 60, 60, 0.5)" : "none", color: isListening ? "#ff4444" : "var(--text-tertiary)", cursor: "pointer", padding: 8, fontSize: 18, borderRadius: 8, transition: "all 0.2s" }} title={isListening ? "Stop listening" : "Start dictation"}>🎙️</button>
         <textarea value={input} onChange={e => setInput(e.target.value)} onKeyDown={handleKeyDown} placeholder={`Message ${selectedModel}...`} disabled={disabled} rows={1}
@@ -90,7 +105,7 @@ export default function MessageInput({
           style={{ width: 40, height: 40, borderRadius: 10, border: "none", background: input.trim() ? "linear-gradient(135deg, var(--accent-start), var(--accent-end))" : "var(--bg-tertiary)", color: input.trim() ? "white" : "var(--text-tertiary)", cursor: input.trim() ? "pointer" : "default", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>↑</button>
       </ComposerFrame>
       <div style={{ textAlign: "center", marginTop: 8 }}>
-        <span style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Using {selectedModel}{webSearchEnabled ? " • 🌐 Web Search" : ""}{autoSpeak ? " • 🔊 Auto-Speak" : ""}</span>
+        <span style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Using {selectedModel}{ragEnabled ? " • RAG propietario" : ""}{autoSpeak ? " • 🔊 Auto-Speak" : ""}</span>
       </div>
     </div>
   );
