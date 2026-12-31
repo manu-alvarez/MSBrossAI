@@ -6,6 +6,8 @@ preview_urls = false
 
 # Deployment deliberately disabled. No public/personal provider API keys.
 [vars]
+CHAT_SEARCH_FREE_VERIFIED = "1"
+CHAT_SEARCH_FREE_UNTIL = "2027-01-01T00:00:00Z"
 PUBLIC_AI_ENABLED = "1"
 FREE_PLAN_ATTESTED = "1"
 FREE_PLAN_VERIFIED_UNTIL = "2027-01-05T08:04:31.430691+00:00"

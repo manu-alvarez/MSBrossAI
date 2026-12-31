@@ -1,3 +1,4 @@
+import {chatSearch} from './chat-search.mjs';
 const API_ORIGIN='https://api.msbross.me';
 const ORIGINS = new Set(['https://manuelalvarez.dev','https://manu-alvarez.github.io','https://msbross.me',API_ORIGIN]);
 const API_SCOPES=new Set(['gas-station','jartosdto','lessence']);
@@ -79,6 +80,7 @@ function errorClass(e){
 export function createHandler(siteVerifyFetch=(...args)=>fetch(...args)){
   return {async fetch(req,env){
     const origin=req.headers.get('origin')??'', path=new URL(req.url).pathname, deadline=Date.now()+LIMITS.requestDeadline;
+    if(path==='/v1/search'||path==='/v1/search/status')return chatSearch(req,env,siteVerifyFetch);
     if(path==='/v1/status'&&req.method==='GET'){
       if(origin&&!ORIGINS.has(origin))return no(origin,403,'origin_denied');
       const active=enabled(env), apps=Object.keys(SCOPES).filter(app=>appAllowed(origin,app));return json(origin,200,{enabled:active,siteKey:active?env.TURNSTILE_SITE_KEY:null,action,apps,tasks:Object.fromEntries(apps.map(app=>[app,app==='it-english-coach'?['tutor']:['assist']])),models:active?MODELS:[],limits:{inputBytes:LIMITS.textBytes,outputTokens:LIMITS.outputTokens}});
