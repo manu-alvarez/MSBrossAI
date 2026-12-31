@@ -979,7 +979,7 @@
         "Noctario"
       ],
       "repo": "Dream_OS",
-      "version": "4.0.5",
+      "version": "4.0.6",
       "existing": false,
       "verification": "Interpretación narrativa, 25 fuentes y 48 fichas ampliadas; 27 pruebas y Pages verificadas. Música, dictado, diseño y backend conservados.",
       "launch_label": "EJECUTAR APLICACIÓN"
@@ -1687,11 +1687,11 @@
     },
     {
       "id": 54,
-      "name": "LogiSearch",
+      "name": "LogiSearch AI",
       "card": {
         "href": "/logisearch/",
         "icon": "🔍",
-        "name": "LogiSearch",
+        "name": "LogiSearch AI",
         "badge": "LOGISTICS AI",
         "accent": "#00f7e5",
         "desc": "Herramientas logísticas, IA de texto e imágenes, búsqueda web Tavily y catálogo oficial europeo.",
