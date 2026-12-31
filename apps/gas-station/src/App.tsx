@@ -2,7 +2,7 @@ import { useState, useEffect,useRef } from 'react';
 import { ThemeProvider, CssBaseline, Box, AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Avatar, Badge, Alert } from '@mui/material';
 import { theme } from './theme';
 import { api, getToken, setToken,isPractice } from './api/client';
-import {practiceData,restorePractice,connectPracticeSync,practiceNotice} from './api/practice/store.mjs';
+import {practiceData,restorePractice,hasLocalPracticeData,connectPracticeSync,practiceNotice} from './api/practice/store.mjs';
 import {mountDemoSync} from './api/practice/demo-sync.mjs';
 import {mountAssist} from './api/practice/public-assist.mjs';
 import LoginScreen from './components/LoginScreen';
@@ -48,7 +48,7 @@ export default function App() {
     }
   }, []);
 
-  useEffect(()=>{if(!isPractice||checking||!practiceHost.current)return;const host=practiceHost.current;const sync=mountDemoSync({target:host,getData:practiceData,applyData:restorePractice});connectPracticeSync(sync);const assist=mountAssist({target:host,app:'gas-station',title:'Ayuda de gestión de turno',accent:'#ff6600'});const onNotice=(event:Event)=>setNotice((event as CustomEvent<string>).detail);window.addEventListener('gasstation-notice',onNotice);return()=>{connectPracticeSync(null);sync.dispose();assist.remove();window.removeEventListener('gasstation-notice',onNotice);};},[checking]);
+  useEffect(()=>{if(!isPractice||checking||!practiceHost.current)return;const host=practiceHost.current;const sync=mountDemoSync({target:host,getData:practiceData,hasLocalData:hasLocalPracticeData,applyData:restorePractice});connectPracticeSync(sync);const assist=mountAssist({target:host,app:'gas-station',title:'Ayuda de gestión de turno',accent:'#ff6600'});const onNotice=(event:Event)=>setNotice((event as CustomEvent<string>).detail);window.addEventListener('gasstation-notice',onNotice);return()=>{connectPracticeSync(null);sync.dispose();assist.remove();window.removeEventListener('gasstation-notice',onNotice);};},[checking]);
 
   const renderView = () => {
     switch (view) {
