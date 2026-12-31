@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30.20j",
+  "version": "2026.12.31.20m",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -33,7 +33,7 @@
         "Instrucciones",
         "Revisión IA"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
       "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
@@ -70,7 +70,7 @@
         "Consulta IA",
         "Exportación"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
       "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con proveedor gratuito o propio. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
@@ -215,7 +215,7 @@
         "paletteVerified": true,
         "stage": "partial"
       },
-      "target": "https://api.msbross.me/app/jartosdto/",
+      "target": "https://msbross.me/app/jartosdto/",
       "alternative": null,
       "features": [
         "Chat IA",
@@ -226,9 +226,9 @@
         "Código"
       ],
       "repo": null,
-      "version": null,
+      "version": "c24e7e5",
       "existing": true,
-      "verification": "La interfaz original y el lector comparten los mismos componentes en sus modos; PDF, DOCX y texto se extraen localmente, historial local, sin ejecución de código ni consulta web. Build y recursos verificados; modo personal original permanece intacto.",
+      "verification": "Interfaz original unificada: chat, documentos PDF/DOCX/texto, historial y biblioteca ONNX personal. Selector real de tres agentes OpenBot y perfil WOLF vía sesión asociada, sin Tailscale. Las tareas son textuales; no se comparten archivos automáticamente.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -329,9 +329,9 @@
         "Workers AI Free"
       ],
       "repo": null,
-      "version": null,
+      "version": "7ed0eae",
       "existing": true,
-      "verification": "Interfaz original, espejo Nominalia (historial local separado por dominio). Worker propio msbross-public-chat con Llama 3.3 70B, configuración Free y CORS comprobados en ambos dominios. Modo personal en la versión original; prueba sintética sin inferencia real.",
+      "verification": "Interfaz original Nominalia con chat público Free y Turnstile intactos. Selector de tres agentes OpenBot y WOLF por la misma asociación existente, sin Tailscale. Las tareas se envían únicamente con confirmación y no comparten historial ni archivos.",
       "launch_label": "EJECUTAR CHAT"
     },
     {
@@ -365,7 +365,7 @@
         "Flujos de trabajo",
         "Ollama configurable"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
       "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
@@ -442,7 +442,7 @@
         "JSON / Markdown",
         "IA de apoyo"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
       "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
@@ -583,7 +583,7 @@
         "Biblioteca",
         "Modelos opcionales"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e (copia exacta)",
       "existing": false,
       "verification": "Compilador y biblioteca locales intactos. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
@@ -651,7 +651,7 @@
         "Organización",
         "Conectores bajo autorización"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1 · Nominalia 20",
       "existing": false,
       "verification": "Clasificación y borradores locales, contadores coherentes. No envía correos ni datos personales de forma automática. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
@@ -728,7 +728,7 @@
         "Grafo y exportación",
         "IA estructurada"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB 8ed0405 · respaldo portátil UIEP · Nominalia 20",
       "existing": false,
       "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos. UIEP conserva el editor original y permite exportar/importar el respaldo JSON guiado, validado antes de reemplazar datos. No hay sincronización automática.",
@@ -762,7 +762,7 @@
         "Visualización 2D y 3D",
         "Exploración del código"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1 · Nominalia 20",
       "existing": false,
       "verification": "Grafo local 2D/3D y análisis de referencias; revisión de topología anónima con IDs, métricas y aristas. Sin compartir código, rutas o nombres. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
@@ -803,7 +803,7 @@
         "PWA local",
         "Datos de práctica"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSBrossAI",
       "version": null,
       "existing": true,
       "verification": "Doce módulos y ejercicios locales; tutor gratuito bajo consentimiento y verificación, además del soporte de proveedor propio. La disponibilidad depende de la cuota.",
@@ -909,7 +909,7 @@
         "Experiencia",
         "Portfolio profesional"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/manu-alvarez.github.io",
       "version": null,
       "existing": true,
       "verification": "PDF y perfil profesional accesibles.",
@@ -1191,7 +1191,7 @@
         "Nutrición",
         "Gestión personal"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSBrossAI",
       "version": null,
       "existing": true,
       "verification": "Selector muscular y rutinas por ejercicios, series y descansos comprobados. El interfaz indica uso local; guardado definitivo, sincronización e IA personalizada no se han probado.",
@@ -1405,7 +1405,7 @@
         "Planificación",
         "Organización"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSB",
       "version": null,
       "existing": false,
       "verification": "Semilla vacía por defecto, ejemplos ficticios opcionales, extras dentro de jornada y parámetros ajustables. Almacenamiento local, sin sincronización prometida. Los datos del navegador permanecen en su sitio original; la copia local en MSBross no los sincroniza automáticamente.",
@@ -1610,7 +1610,7 @@
         "name": "Gas Station",
         "badge": "OPS PWA",
         "accent": "#ff6600",
-        "desc": "Gestión de estación de servicio desde las seis vistas originales, modo de práctica público.",
+        "desc": "Gestión de estación de servicio en las seis vistas originales, con registros locales sin cuenta.",
         "tech": [
           "Inventario",
           "Checklists",
@@ -1620,10 +1620,10 @@
           "Ayuda IA"
         ],
         "category": "Negocio y gestión",
-        "status": "Interfaz original + práctica sincronizable",
+        "status": "Espacio local original + copia opcional",
         "secondary": "#fd9958",
         "paletteVerified": true,
-        "stage": "demo",
+        "stage": "local",
         "originalCategory": "Negocio y gestión"
       },
       "target": "https://api.msbross.me/app/gas-station/",
@@ -1637,10 +1637,10 @@
         "Ayuda IA"
       ],
       "repo": null,
-      "version": null,
+      "version": "efbd301",
       "existing": true,
-      "verification": "Mismo frontend original editable; checklist, caducidad, turno, incidencias, indicadores y CRUD. Sincronización D1 voluntaria e IA opcional. Backend real de estación y su autenticación/datos se mantienen intactos; el acceso público no utiliza datos reales.",
-      "launch_label": "EJECUTAR DEMO"
+      "verification": "Espacio local: inventario, checklists, caducidades, turnos, incidencias, indicadores y CRUD. Conserva datos del navegador, copia sincronizada voluntaria e IA opcional. Base de producción no conectada a esta web y sin cambios; requiere asociación verificada para gestión remota.",
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 53,
@@ -1651,37 +1651,39 @@
         "name": "IndustrialPro",
         "badge": "INDUSTRY",
         "accent": "#3b82f6",
-        "desc": "Simulación local de procesos industriales, mantenimiento y operaciones.",
+        "desc": "Registro local de procesos industriales, productos, operaciones y estados manuales sin cuenta.",
         "tech": [
-          "Operaciones de ejemplo",
-          "Simulación",
-          "Estados",
-          "Respaldo",
-          "Panel industrial",
-          "Ayuda IA opcional"
+          "Productos",
+          "Operaciones",
+          "Temporizadores",
+          "Estados manuales",
+          "Checklists",
+          "Historial",
+          "Copia local JSON"
         ],
         "category": "Negocio y gestión",
-        "status": "Simulador local + IA opcional",
+        "status": "Espacio local original sin cuenta",
         "secondary": "#06b6d4",
         "paletteVerified": true,
-        "stage": "demo",
+        "stage": "local",
         "originalCategory": "Negocio y gestión"
       },
       "target": "https://api.msbross.me/app/industrialpro/",
       "alternative": null,
       "features": [
-        "Operaciones de ejemplo",
-        "Simulación",
-        "Estados",
-        "Respaldo",
-        "Panel industrial",
-        "Ayuda IA opcional"
+        "Productos",
+        "Operaciones",
+        "Temporizadores",
+        "Estados manuales",
+        "Checklists",
+        "Historial",
+        "Copia local JSON"
       ],
       "repo": null,
-      "version": null,
+      "version": "3ff409b",
       "existing": true,
-      "verification": "Temporizador, acceso directo a simulación y respaldo local; ningún control de maquinaria real. Ayuda IA optativa.",
-      "launch_label": "EJECUTAR DEMO"
+      "verification": "Frontend original: productos, operaciones, temporizadores, checklist, estados manuales e historial persistentes en navegador. Exportación/importación JSON validada, recuperación de copia anterior y deshacer restauración. No controla equipos ni recibe telemetría; la base de producción sigue intacta y no está conectada a esta web. Gestión remota requiere asociación verificada.",
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 54,
@@ -1954,7 +1956,7 @@
         "Planificador",
         "Backend"
       ],
-      "repo": null,
+      "repo": "https://github.com/manu-alvarez/MSBrossAI",
       "version": null,
       "existing": true,
       "verification": "Comparación manual de precios y enlaces de búsqueda externos bajo elección. API interna actualmente sin búsqueda activa, sin inventar resultados.",

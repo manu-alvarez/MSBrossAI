@@ -1,0 +1,715 @@
+{
+  "version": "2026.12.31.20l",
+  "note": "Sólo metadatos GitHub y catálogo público; hashes de main son puntos de referencia, no prueba de correspondencia del build desplegado. 13 candidatas claras, 2 ambiguas, 11 duales, 4 servicios, 4 Sites, 1 sin origen. No alterar rutas ni datos.",
+  "items": [
+    {
+      "id": 1,
+      "name": "Agent Forge",
+      "stage": "local",
+      "target": "https://msbross.me/app/agent-forge/",
+      "alternative": "https://manuelalvarez.dev/agent-forge/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/agent-forge",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 2,
+      "name": "AI Agent Builder PRO",
+      "stage": "pending",
+      "target": "https://msbross.me/app/ai-agent-builder-pro/",
+      "alternative": "https://manuelalvarez.dev/ai-agent-builder-pro/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/agent-builder-pro",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 3,
+      "name": "App Generator",
+      "stage": "pending",
+      "target": "https://msbross.me/app/app-generator/",
+      "alternative": "https://manuelalvarez.dev/app-generator/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/app-generator",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/app-generator",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Identificar commit del build original y fuente editable."
+    },
+    {
+      "id": 4,
+      "name": "IA personal MSB",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=ia-personal",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_candidate": "MSB",
+      "source_path": "apps/personal-ai",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Frontend presente; Worker personal y servicios Mac/VPS requieren identificación separada de runtime."
+    },
+    {
+      "id": 5,
+      "name": "IAProd OS",
+      "stage": "partial",
+      "target": "https://msbross.me/app/iaprod-os/",
+      "alternative": "https://manuelalvarez.dev/iaprod-os/",
+      "catalog_repo": "https://github.com/manu-alvarez/IAPutaOS",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 7,
+      "name": "JartosDTo",
+      "stage": "partial",
+      "target": "https://msbross.me/app/jartosdto/",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/jartosdto",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/jartosdto",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "MSBrossAI original Next/FastAPI; cotejar rama edición pública y copia MSB antes de fijar source."
+    },
+    {
+      "id": 8,
+      "name": "LiteLLM",
+      "stage": "pending",
+      "target": null,
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "LiteLLM interno, ficha sin destino; confirmar gestión."
+    },
+    {
+      "id": 9,
+      "name": "MSB Free Gateway",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=msb-free-gateway",
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "Gateway propio en VPS/Worker; no afirmar repo hasta identificar código desplegado."
+    },
+    {
+      "id": 10,
+      "name": "MSBross Chat UI",
+      "stage": "partial",
+      "target": "https://msbross.me/app/msbross-chat/",
+      "alternative": "https://manuelalvarez.dev/msbross-chat/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/msbross",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/msbross",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Cotejar interfaz Nominalia y backend proxy independiente; v20l target/metadata ya sincronización preparada."
+    },
+    {
+      "id": 11,
+      "name": "Multi-Agent Orchestrator",
+      "stage": "demo",
+      "target": "https://msbross.me/app/multi-agent-orchestrator/",
+      "alternative": "https://manuelalvarez.dev/multi-agent-orchestrator/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/multi-agent-orch",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 12,
+      "name": "Nikolina",
+      "stage": "partial",
+      "target": "https://api.msbross.me/app/invitado/nikolina.html",
+      "alternative": "https://manuelalvarez.dev/nikolina/",
+      "catalog_repo": "LIVEKIT",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 13,
+      "name": "Omnidev OS / MPO",
+      "stage": "demo",
+      "target": "https://msbross.me/app/omnidev-os/",
+      "alternative": "https://manuelalvarez.dev/omnidev-os/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/omnidev-os",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 14,
+      "name": "OpenBot",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=openbot",
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "OpenBot propietario, servicio y repos upstream distintos."
+    },
+    {
+      "id": 15,
+      "name": "OpenWebUI",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=openwebui",
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "OpenWebUI personal; servicio externo/autohospedado, no repo propio acreditado."
+    },
+    {
+      "id": 16,
+      "name": "PromptCombo",
+      "stage": "local",
+      "target": "https://msbross.me/app/promptcombo/",
+      "alternative": "https://manuelalvarez.dev/PromptCombo/",
+      "catalog_repo": "PromptCombo",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 17,
+      "name": "PromptForge Studio",
+      "stage": "local",
+      "target": "https://msbross.me/app/promptforge-studio/",
+      "alternative": "https://manuelalvarez.dev/promptforge-studio/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "sources/promptforge-studio",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 18,
+      "name": "Sr. Smith",
+      "stage": "local",
+      "target": "https://msbross.me/app/agente-smith/",
+      "alternative": "https://manuelalvarez.dev/Agent-Sr-Smith/",
+      "catalog_repo": "Agent-Sr-Smith",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 19,
+      "name": "TERINGO Neural Cockpit",
+      "stage": "local",
+      "target": "https://msbross.me/app/teringo-neural-cockpit/",
+      "alternative": "https://manuelalvarez.dev/teringo/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/teringo",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 20,
+      "name": "Traductor PRO",
+      "stage": "partial",
+      "target": "https://msbross.me/app/traductor-pro/",
+      "alternative": "https://manuelalvarez.dev/traductor-pro/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/traductor-pro",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/traductor-pro",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Distinguir frontend original de msb-traductor-backend y build."
+    },
+    {
+      "id": 21,
+      "name": "UIEP",
+      "stage": "demo",
+      "target": "https://msbross.me/app/uiep/",
+      "alternative": "https://manuelalvarez.dev/uiep/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/uiep",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 22,
+      "name": "Intercompiler 3D",
+      "stage": "local",
+      "target": "https://msbross.me/app/intercompiler-3d/",
+      "alternative": "https://manuelalvarez.dev/intercompiler-3d/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/intercompiler",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 23,
+      "name": "IT English Coach",
+      "stage": "local",
+      "target": "https://msbross.me/app/it-english-coach/",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_repo": "MSBrossAI",
+      "source_path": "apps/it-english-coach-frontend + apps/it-english-coach",
+      "source_ref": "main",
+      "source_ref_sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 24,
+      "name": "Moko Tools",
+      "stage": "local",
+      "target": "https://msbross.me/app/moko-tools/",
+      "alternative": "https://manuelalvarez.dev/moko-tools/",
+      "catalog_repo": "https://github.com/manu-alvarez/MOKO-TOOLS",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 25,
+      "name": "Suite de Soporte",
+      "stage": "demo",
+      "target": "https://msbross.me/app/suite-soporte/",
+      "alternative": "https://manuelalvarez.dev/suite-soporte/",
+      "catalog_repo": "suite-soporte",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 26,
+      "name": "Manuel Álvarez · CV",
+      "stage": "public",
+      "target": "https://manuelalvarez.dev/CV-Manuel_Alvarez_Dianez.pdf",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_repo": "manu-alvarez.github.io",
+      "source_path": "CV-Manuel_Alvarez_Dianez.pdf",
+      "source_ref": "main",
+      "source_ref_sha": "ff47058682fc911dfef07d329df0cfd97edf918d",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 30,
+      "name": "Calendario Maya · Mano Eléctrica Azul",
+      "stage": "public",
+      "target": "https://play.google.com/store/apps/details?id=com.manoelectricaazul.app",
+      "alternative": null,
+      "catalog_repo": "CalendarioMaya-ManoElectricaAzul",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 31,
+      "name": "Dream_OS",
+      "stage": "verified",
+      "target": "https://manuelalvarez.dev/Dream_OS/",
+      "alternative": null,
+      "catalog_repo": "Dream_OS",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 32,
+      "name": "La Frecuencia 107",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=frecuencia-107",
+      "alternative": null,
+      "catalog_repo": "Frecuencia-107",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 33,
+      "name": "Oráculo del No Tiempo",
+      "stage": "public",
+      "target": "https://manuelalvarez.dev/oraculo/",
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "Oráculo Sensorial original Sites v14; snapshot privado; no repo original acreditado."
+    },
+    {
+      "id": 34,
+      "name": "Tarot Maya",
+      "stage": "local",
+      "target": "/app/tarot-maya/",
+      "alternative": "https://manuelalvarez.dev/Tarot-Maya/",
+      "catalog_repo": "Tarot-Maya",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 35,
+      "name": "Tarot Rider-Waite-Smith",
+      "stage": "local",
+      "target": "/app/tarot-rws/",
+      "alternative": "https://manuelalvarez.dev/tarot-rws/",
+      "catalog_repo": "tarot-rws",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 36,
+      "name": "Tu Energía Maya",
+      "stage": "local",
+      "target": "https://msbross.me/app/tu-energia-maya/",
+      "alternative": "https://manuelalvarez.dev/TuEnergiaMaya/",
+      "catalog_repo": "TuEnergiaMaya",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 37,
+      "name": "TxaFitnessPro",
+      "stage": "local",
+      "target": "https://api.msbross.me/app/txafitnesspro/",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_repo": "MSBrossAI",
+      "source_path": "apps/txa-fitness-pro",
+      "source_ref": "main",
+      "source_ref_sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 39,
+      "name": "Cuentos Mágicos",
+      "stage": "pending",
+      "target": "https://manuelalvarez.dev/cuentos-magicos/",
+      "alternative": "https://msbross.me/MSB/apps/cuentos-magicos/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/cuentos-magicos",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/cuentos-magicos",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Cotejar Next original vs clean/paused backend, historial local."
+    },
+    {
+      "id": 40,
+      "name": "Invitaciones digitales",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=invitaciones-digitales",
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "Invitaciones protegida; fuente original no acreditada. No inspeccionar archivos personales."
+    },
+    {
+      "id": 41,
+      "name": "Edelweiss",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=edelweiss",
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "Edelweiss Sites original protegido; Edelweiss-Cumple no equivale."
+    },
+    {
+      "id": 42,
+      "name": "FoZ SoundPro",
+      "stage": "verified",
+      "target": "https://msbross.me/app/foz-soundpro/",
+      "alternative": "https://manuelalvarez.dev/FoZ-SoundPro/",
+      "catalog_repo": "FoZ-SoundPro",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 43,
+      "name": "Jartos de tu Pelo",
+      "stage": "demo",
+      "target": "https://manuelalvarez.dev/jartos-de-tu-pelo/",
+      "alternative": null,
+      "catalog_repo": "jartos-de-tu-pelo",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 45,
+      "name": "Cuadrante de horarios",
+      "stage": "local",
+      "target": "https://msbross.me/app/cuadrante-horarios/",
+      "alternative": "https://manuelalvarez.dev/cuadrante-horarios/",
+      "catalog_repo": null,
+      "source_repo": "MSB",
+      "source_path": "apps/cuadrante-horarios",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 46,
+      "name": "Expositator RTE",
+      "stage": "local",
+      "target": "https://api.msbross.me/app/expositator-rte/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/expositator-rte/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/expositator-rte",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/expositator-rte",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Comparar runtime api y fuente estática."
+    },
+    {
+      "id": 47,
+      "name": "Learning Lab · Manu",
+      "stage": "protected",
+      "target": "/acceso/index.php?app=learning-lab",
+      "alternative": null,
+      "catalog_repo": null,
+      "decision": "Learning Lab Sites personal; no repo original acreditado."
+    },
+    {
+      "id": 48,
+      "name": "TaskFlow Pro",
+      "stage": "local",
+      "target": "https://msbross.me/app/taskflow/",
+      "alternative": "https://manuelalvarez.dev/taskflow/",
+      "catalog_repo": "https://github.com/manu-alvarez/TaskFlowPro",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 49,
+      "name": "Beca Laud",
+      "stage": "verified",
+      "target": "https://manuelalvarez.dev/beca-laud/",
+      "alternative": null,
+      "catalog_repo": "https://github.com/manu-alvarez/MSB",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 51,
+      "name": "L’Essence",
+      "stage": "partial",
+      "target": "https://manuelalvarez.dev/perfume-ean/",
+      "alternative": "https://api.msbross.me/perfume-ean/",
+      "catalog_repo": "https://github.com/manu-alvarez/L-Essence",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 52,
+      "name": "Gas Station",
+      "stage": "demo",
+      "target": "https://api.msbross.me/app/gas-station/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/gas-station/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/gas-station",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/gas-station",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "MSBrossAI backend real, MSB Pages práctica; root prepara lote aparte."
+    },
+    {
+      "id": 53,
+      "name": "IndustrialPro",
+      "stage": "demo",
+      "target": "https://api.msbross.me/app/industrialpro/",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/industrialpro",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/industrialpro",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "MSBrossAI backend y demo pública; root prepara lote aparte."
+    },
+    {
+      "id": 54,
+      "name": "LogiSearch",
+      "stage": "partial",
+      "target": "https://msbross.me/app/logisearch/",
+      "alternative": "https://manuelalvarez.dev/logisearch/",
+      "catalog_repo": "LogiSearch",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 55,
+      "name": "LogiTrack Almacén",
+      "stage": "public",
+      "target": "https://msbross.me/app/logitrack-almacen/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/logitrack-almacen/",
+      "catalog_repo": null,
+      "source_candidate": "MSB",
+      "source_path": "apps/logitrack-almacen",
+      "source_ref": "main",
+      "source_ref_sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb",
+      "decision": "Repo LogiTrack-Warehouse-System también existe (fc8f1297); origen comparativo no acreditado. No enlazar como canonical."
+    },
+    {
+      "id": 56,
+      "name": "MAPFRE · Peritación",
+      "stage": "protected",
+      "target": "https://api.msbross.me/app/mapfre/",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/mapfre",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/mapfre-infocol",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Peritación protegida; atribución sólo metadata, no datos."
+    },
+    {
+      "id": 58,
+      "name": "Perfume Trading",
+      "stage": "demo",
+      "target": "https://api.msbross.me/app/perfume-trading/",
+      "alternative": "https://manuelalvarez.dev/MSB/apps/perfume-trading/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/perfume-trading",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/perfume-trading",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Fuente local/demo vs API, preservar original."
+    },
+    {
+      "id": 59,
+      "name": "Restaurante Atenea",
+      "stage": "public",
+      "target": "https://msbross.me/app/web-restaurante-atenea/",
+      "alternative": "https://manuelalvarez.dev/web-restaurante-atenea/",
+      "catalog_repo": null,
+      "source_candidates": [
+        {
+          "repo": "MSB",
+          "path": "apps/web-restaurante-atenea",
+          "ref": "main",
+          "sha": "8ed0405958b9fe09f2e3164528e91e2f04d13bdb"
+        },
+        {
+          "repo": "MSBrossAI",
+          "path": "apps/web-restaurante-atenea",
+          "ref": "main",
+          "sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e"
+        }
+      ],
+      "decision": "Cotejar copia activa y fuente anterior."
+    },
+    {
+      "id": 60,
+      "name": "CombiPro",
+      "stage": "pending",
+      "target": "https://manuelalvarez.dev/combipro/",
+      "alternative": null,
+      "catalog_repo": "CombiPro",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 61,
+      "name": "EliteScout",
+      "stage": "partial",
+      "target": "https://api.msbross.me/app/elitescout/",
+      "alternative": null,
+      "catalog_repo": null,
+      "source_repo": "MSBrossAI",
+      "source_path": "apps/elitescout",
+      "source_ref": "main",
+      "source_ref_sha": "e672791a8a3b9f9ef93297bba6bd37db0d50662e",
+      "decision": "Atribución documental; candidato a repo de catálogo, no afirmar paridad de build."
+    },
+    {
+      "id": 62,
+      "name": "Global Conspiracy Projects",
+      "stage": "verified",
+      "target": "https://msbross.me/app/conspiracy-projects/",
+      "alternative": "https://manuelalvarez.dev/Conspiracy-Projects/?v=20261228.2",
+      "catalog_repo": "Conspiracy-Projects",
+      "decision": "Repo ya identificado en catálogo; conservar y registrar commit de release exacto en próxima revisión."
+    },
+    {
+      "id": 63,
+      "name": "ProbabiliX",
+      "stage": "verified",
+      "target": "https://msbross.me/app/probabilix/#datos-oficiales",
+      "alternative": "https://probabilix-laboratorio.divinebard132.chatgpt.site/#datos-oficiales",
+      "catalog_repo": null,
+      "decision": "ProbabiliX Sites v10 y copia propia 0.9.5; snapshot de fuente, no repo dedicado acreditado."
+    }
+  ]
+}
