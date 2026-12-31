@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31.20n",
+  "version": "2026.12.31.20o",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -149,7 +149,7 @@
       "version": null,
       "existing": false,
       "verification": "Vinculación de dispositivos con sesión propia; requiere clave de entrada del catálogo y autorización del dispositivo.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 5,
@@ -275,14 +275,14 @@
         "name": "MSB Free Gateway",
         "badge": "INFRAESTRUCTURA",
         "accent": "#64748b",
-        "desc": "34 capacidades: 23 chat cloud, 7 especializadas y 4 modelos locales.",
+        "desc": "30 rutas de conversación: 26 cloud y 4 locales; acceso personal.",
         "tech": [
           "Catálogo de modelos",
           "Fallback",
           "Acceso autenticado"
         ],
         "category": "Infraestructura y servicios",
-        "status": "34 capacidades · acceso personal",
+        "status": "30 rutas chat · acceso personal",
         "secondary": "#94a3b8",
         "paletteVerified": false,
         "stage": "protected"
@@ -290,15 +290,15 @@
       "target": "/acceso/index.php?app=msb-free-gateway",
       "alternative": null,
       "features": [
-        "23 modelos chat cloud",
-        "7 capacidades audio/seguridad",
-        "4 locales y rotación"
+        "26 rutas cloud",
+        "4 rutas locales y rotación",
+        "Recursos de búsqueda separados"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Gateway privado verificado. 110 candidatos, seis fuentes diarias; 34 capacidades, no 34 cuotas independientes. Acceso Tailscale y token autorizado.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "verification": "Gateway privado verificado: 30 rutas chat (26 cloud, 4 locales), siete proveedores cloud y dos locales. Las siete capacidades especializadas Groq están pausadas sin plan Free acreditado. Exa, Tavily y TinyFish son recursos separados; no cuentan como modelos. Cuotas por proveedor y acceso autenticado.",
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 10,
@@ -332,7 +332,7 @@
       "version": "7ed0eae",
       "existing": true,
       "verification": "Interfaz original Nominalia con chat público Free y Turnstile intactos. Selector de tres agentes OpenBot y WOLF por la misma asociación existente, sin Tailscale. Las tareas se envían únicamente con confirmación y no comparten historial ni archivos.",
-      "launch_label": "EJECUTAR CHAT"
+      "launch_label": "ABRIR CHAT"
     },
     {
       "id": 11,
@@ -369,7 +369,7 @@
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
       "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
-      "launch_label": "ABRIR DEMOSTRACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 12,
@@ -446,7 +446,7 @@
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
       "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
-      "launch_label": "ABRIR DEMOSTRACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 14,
@@ -480,7 +480,7 @@
       "version": null,
       "existing": false,
       "verification": "Entrada al servicio externo; cada cuenta y espacio mantienen sus propias credenciales y permisos.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 15,
@@ -514,7 +514,7 @@
       "version": null,
       "existing": false,
       "verification": "Interfaz del Mac; requiere Tailscale, Mac encendido y sesión propia. No se ha verificado disponibilidad desde cloud.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 16,
@@ -982,7 +982,7 @@
       "version": "4.0.6",
       "existing": false,
       "verification": "Interpretación narrativa, 25 fuentes y 48 fichas ampliadas; 27 pruebas y Pages verificadas. Música, dictado, diseño y backend conservados.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 32,
@@ -1016,7 +1016,7 @@
       "version": "1.4.2",
       "existing": false,
       "verification": "Web publicada; la bóveda conserva cifrado y acceso propio, separado del catálogo.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 33,
@@ -1252,7 +1252,7 @@
           "Acceso personal"
         ],
         "category": "Arte, música y diseño",
-        "status": "Acceso privado verificado",
+        "status": "Recurso personal · acceso por comprobar",
         "secondary": "#94a3b8",
         "paletteVerified": false,
         "stage": "protected",
@@ -1268,8 +1268,8 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Archivos servidos exclusivamente mediante sesión autenticada en el nuevo hosting. El repositorio original es privado y sus Pages públicas se han retirado.",
-      "launch_label": "EJECUTAR PRIVADO"
+      "verification": "Invitaciones digitales de carácter personal. Se conserva el acceso autenticado existente; la disponibilidad del recurso está pendiente de comprobar.",
+      "launch_label": "ABRIR RECURSO PERSONAL"
     },
     {
       "id": 41,
@@ -1289,13 +1289,13 @@
           "Interacción"
         ],
         "category": "Arte, música y diseño",
-        "status": "Aplicación original · acceso existente",
+        "status": "Aplicación original · seis actividades",
         "secondary": "#0ea5e9",
         "paletteVerified": true,
-        "stage": "protected"
+        "stage": "local"
       },
-      "target": "/acceso/index.php?app=edelweiss",
-      "alternative": null,
+      "target": "/app/edelweiss/",
+      "alternative": "/acceso/index.php?app=edelweiss",
       "features": [
         "Actividades originales",
         "Seguimiento visual",
@@ -1306,7 +1306,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Se enlaza la aplicación original existente; conserva su acceso, sus datos y toda su funcionalidad. No se sustituye por una nueva actividad.",
+      "verification": "Experiencia original recuperada: seis actividades de estimulación visual infantil, ejecución local sin cuentas ni registros de usuarios. No realiza diagnóstico médico. Se conserva el acceso/archivo anterior como respaldo.",
       "launch_label": "ABRIR APLICACIÓN ORIGINAL"
     },
     {
@@ -1341,7 +1341,7 @@
       "version": "1.10.0",
       "existing": true,
       "verification": "FoZ SoundPro 1.10.0 original: controles individuales por loop, mezcla adaptable, demo integrada editable, exportación WAV, recuperación de proyecto y 129 muestras CC0 documentadas. El original Pages se conserva.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 43,
@@ -1483,7 +1483,7 @@
       "version": null,
       "existing": false,
       "verification": "Espacio personal de formación; exige cuenta autorizada de ChatGPT además de la entrada del catálogo.",
-      "launch_label": "EJECUTAR APLICACIÓN"
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 48,
@@ -1960,7 +1960,7 @@
       "version": null,
       "existing": true,
       "verification": "Comparación manual de precios y enlaces de búsqueda externos bajo elección. API interna actualmente sin búsqueda activa, sin inventar resultados.",
-      "launch_label": "EJECUTAR COMPARADOR"
+      "launch_label": "ABRIR COMPARADOR"
     },
     {
       "id": 62,
