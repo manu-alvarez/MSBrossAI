@@ -245,3 +245,5 @@ body {
     animation: cardGlitch 0.3s cubic-bezier(.25, .46, .45, .94) both;
     opacity: 0.15; mix-blend-mode: overlay;
 }
+
+:root { --font-geist-sans: Arial, sans-serif; --font-geist-mono: ui-monospace, monospace; }

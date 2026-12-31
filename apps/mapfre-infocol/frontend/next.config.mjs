@@ -1,7 +1,2 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  basePath: '/app/mapfre',
-  allowedDevOrigins: ["localhost", "127.0.0.1", "192.168.1.34", "Mac-Pro-de-manu.local"],
-};
-
+const nextConfig={basePath:'/app/mapfre',output:'export',trailingSlash:true,poweredByHeader:false};
 export default nextConfig;

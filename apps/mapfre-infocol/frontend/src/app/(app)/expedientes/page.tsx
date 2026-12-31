@@ -16,73 +16,13 @@ import {
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {useManual,downloadJson} from "@/components/mapfre/store";
+import {CaseEditor} from "@/components/mapfre/CaseEditor";
+import {euro} from "@/components/mapfre/manual-local.mjs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-
-const expedientes = [
-  {
-    id: "V67391281",
-    description: "Fuga de agua en tubería del baño - Reparación urgente",
-    notes: "Piso 3° · Humedad en pared medianera",
-    status: "Completado",
-    locality: "Lardero",
-    time: "12 min",
-    codes: ["YYDDDYT", "XADDD2T"],
-    displacement: "4.5 km",
-    material: "45.00 €",
-    cost: "117.50 €",
-  },
-  {
-    id: "V67391291",
-    description: "Rotura de tubería en cocina - Sustitución tramo",
-    notes: "Bajo comercial · Acceso limitado",
-    status: "Completado",
-    locality: "Logroño",
-    time: "35 min",
-    codes: ["YYDDDYT", "XADDD1T"],
-    displacement: "0 km",
-    material: "120.00 €",
-    cost: "85.00 €",
-  },
-  {
-    id: "V67391301",
-    description: "Cambio de grifo monomando lavabo",
-    notes: "Cliente mayor · Revisión general",
-    status: "Pendiente",
-    locality: "Navarrete",
-    time: "1h",
-    codes: ["JEDDD1T"],
-    displacement: "12 km",
-    material: "35.00 €",
-    cost: "70.00 €",
-  },
-  {
-    id: "V67391311",
-    description: "Reparación de cisterna - Sustitución mecanismo",
-    notes: "Avería recurrente",
-    status: "En Proceso",
-    locality: "Logroño",
-    time: "2h",
-    codes: ["VBDDD1T"],
-    displacement: "0 km",
-    material: "25.00 €",
-    cost: "50.00 €",
-  },
-  {
-    id: "V67391321",
-    description: "Desatasco fregadero cocina",
-    notes: "Acumulación de grasa",
-    status: "Pendiente",
-    locality: "Alberite",
-    time: "3h",
-    codes: ["XADDD1T"],
-    displacement: "8.5 km",
-    material: "0.00 €",
-    cost: "42.50 €",
-  },
-];
 
 const statusVariant: Record<string, "success" | "warning" | "info"> = {
   Completado: "success",
@@ -115,7 +55,9 @@ const itemVariants = {
 
 export default function ExpedientesPage() {
   const [search, setSearch] = useState("");
-  const [processing, setProcessing] = useState(false);
+  const [creating,setCreating]=useState(false);
+  const {state,ready,completePending}=useManual();
+  const expedientes=state.cases.map(c=>({...c,locality:"Local",codes:[] as string[],cost:euro(c.estimate.totalCents),material:"0",displacement:"0 km",time:new Date(c.updated).toLocaleString("es-ES")}));
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("q");
@@ -152,30 +94,20 @@ export default function ExpedientesPage() {
             </Badge>
           </div>
           <p className="mt-1 text-muted-foreground">
-            Cola de partes pendientes y procesados · Total {expedientes.length}
+            Expedientes introducidos en este navegador · Total {expedientes.length}
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => window.alert("Exportación iniciada — CSV")}>
+          <Button variant="outline" onClick={() => downloadJson(state,"infocol-expedientes-locales.json")}>
             <Download className="mr-1.5 h-4 w-4" />
             Exportar
           </Button>
-          <Button
-            onClick={() => {
-              setProcessing(true);
-              setTimeout(() => setProcessing(false), 2000);
-            }}
-          >
-            {processing ? (
-              <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
-            ) : (
-              <Zap className="mr-1.5 h-4 w-4" />
-            )}
-            {processing ? "Procesando..." : "Procesar todos"}
-          </Button>
+          <Button onClick={()=>setCreating(v=>!v)}>{creating?'Cerrar editor':'Nuevo expediente'}</Button>
+          <Button variant="outline" disabled={!ready||!expedientes.some(c=>c.status==='Pendiente')} onClick={()=>{if(window.confirm('¿Marcar los expedientes pendientes como completados localmente? No se enviará nada a InfoCol.'))completePending()}}>Completar pendientes</Button>
         </div>
       </motion.div>
 
+      {creating&&<CaseEditor/>}
       <motion.div variants={itemVariants} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: "Total", value: expedientes.length, color: "text-foreground" },
@@ -225,7 +157,7 @@ export default function ExpedientesPage() {
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/40 py-16">
             <Search className="h-10 w-10 text-muted-foreground/40" />
             <p className="mt-4 text-sm font-medium text-muted-foreground">
-              No se encontraron expedientes para &ldquo;{search}&rdquo;
+              {search?`No se encontraron expedientes para «${search}»` : "Aún no tienes expedientes locales. Crea uno para empezar."}
             </p>
             <Button variant="link" onClick={() => setSearch("")} className="mt-1">
               Limpiar búsqueda
@@ -233,7 +165,7 @@ export default function ExpedientesPage() {
           </div>
         ) : (
           filtered.map((exp) => (
-            <Link key={exp.id} href={`/expedientes/${exp.id}`}>
+            <Link key={exp.id} href={`/expedientes/detalle/?id=${encodeURIComponent(exp.id)}`}>
               <motion.div
                 whileHover={{ scale: 1.005, y: -2 }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}

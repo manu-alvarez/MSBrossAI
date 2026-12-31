@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowRight, ChevronRight, Clock, FileText, Shield, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Clock, FileText, Shield, Sparkles, Zap } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import ManualEstimate from "@/components/mapfre/ManualEstimate";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -19,32 +20,25 @@ const itemVariants = {
 const features = [
   {
     icon: FileText,
-    title: "Códigos de tarifa automáticos",
-    text: "Cada parte se analiza contra la tarifa MAPFRE de La Rioja 2026 y se asignan los códigos correctos al instante.",
+    title: "Peritación manual local",
+    text: "Introduce cantidades e importes propios y obtén una estimación; no consulta tarifas oficiales.",
     iconBg: "from-primary/30 via-primary/10 to-transparent text-primary",
     iconRing: "ring-primary/20",
   },
   {
     icon: Shield,
-    title: "100% local, 0% riesgo",
-    text: "Tus credenciales viven en tu llavero. Los datos se procesan en local, nunca salen de tu equipo.",
+    title: "Datos bajo tu control",
+    text: "El cálculo manual se realiza en tu navegador y no utiliza credenciales ni envía registros.",
     iconBg: "from-info/30 via-info/10 to-transparent text-info",
     iconRing: "ring-info/20",
   },
   {
     icon: Zap,
-    title: "De 2 min a 30 seg",
-    text: "Lo que antes era un proceso manual de varios minutos, ahora es una confirmación de un click.",
+    title: "Gestión InfoCol",
+    text: "Las operaciones del portal real requieren la autorización existente.",
     iconBg: "from-secondary/30 via-secondary/10 to-transparent text-secondary",
     iconRing: "ring-secondary/20",
   },
-] as const;
-
-const stats = [
-  { value: "12", label: "Partes procesados hoy", change: "+24% vs ayer" },
-  { value: "1m 24s", label: "Tiempo medio por parte", change: "−32% vs antes" },
-  { value: "0", label: "Errores de código", change: "Últimos 30 días" },
-  { value: "97%", label: "Precisión de códigos", change: "Tarifa MAPFRE 2026" },
 ] as const;
 
 export default function Home() {
@@ -77,7 +71,7 @@ export default function Home() {
             <motion.div variants={itemVariants}>
               <Badge variant="default" className="gap-1.5 shadow-lg shadow-primary/20">
                 <Sparkles className="h-3 w-3" />
-                Beta · Junio 2026
+                Peritación · modo manual
               </Badge>
             </motion.div>
 
@@ -116,8 +110,7 @@ export default function Home() {
               variants={itemVariants}
               className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              INFOCOL procesa los expedientes FIN del portal, aplica los códigos de tarifa correctos
-              y rellena los formularios. Tú solo revisas y confirmas.
+              Estima importes manualmente sin conexión al portal. Las funciones de InfoCol permanecen en su acceso autorizado.
             </motion.p>
 
             <motion.div variants={itemVariants} className="mt-8 flex flex-wrap items-center gap-3">
@@ -146,7 +139,7 @@ export default function Home() {
             >
               <span className="flex items-center gap-1.5">
                 <Shield className="h-3.5 w-3.5 text-primary" />
-                RGPD / LOPD compliant
+                Cálculo sin envío de datos
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="text-secondary">⌘</span>
@@ -154,84 +147,14 @@ export default function Home() {
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5 text-info" />
-                90% menos tiempo
+                Entrada manual
               </span>
             </motion.div>
           </div>
 
           <motion.div variants={itemVariants} className="relative">
             <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 blur-2xl" />
-            <div className="glass relative overflow-hidden rounded-2xl border border-border/40 p-1 shadow-2xl shadow-primary/20">
-              <div className="rounded-[14px] bg-gradient-to-br from-card/95 to-card/70 p-5">
-                <div className="mb-5 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-success shadow-sm shadow-success/50" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                      En vivo · InfoCol
-                    </span>
-                  </div>
-                  <Badge variant="success" className="font-mono">
-                    V67391281
-                  </Badge>
-                </div>
-
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">
-                      Descripción
-                    </p>
-                    <p className="mt-1 text-sm font-medium leading-snug">
-                      Fuga de agua en tubería del baño
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 rounded-lg bg-primary/10 px-2.5 py-1.5 ring-1 ring-primary/20">
-                    <Sparkles className="h-3.5 w-3.5 text-primary" />
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">
-                      Códigos asignados
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {["YYDDDYT", "XADDD2T", "SMDDDIT"].map((c) => (
-                      <span
-                        key={c}
-                        className="rounded-md bg-primary/15 px-2 py-1 font-mono text-[11px] font-semibold text-primary ring-1 ring-primary/20"
-                      >
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-3 border-t border-border/30 pt-3">
-                    <div>
-                      <p className="text-[10px] text-muted-foreground">Mano de obra</p>
-                      <p className="text-sm font-semibold tabular-nums">72.50 €</p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] text-muted-foreground">Materiales</p>
-                      <p className="text-sm font-semibold tabular-nums">45.00 €</p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] text-muted-foreground">Desplazamiento</p>
-                      <p className="text-sm font-semibold tabular-nums">0.00 €</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-border/30 pt-3">
-                    <div>
-                      <p className="text-[10px] text-muted-foreground">Total</p>
-                      <p className="text-xl font-bold tabular-nums text-foreground">117.50 €</p>
-                    </div>
-                    <div className="flex items-center gap-1.5 rounded-full bg-warning/10 px-2.5 py-1 text-[10px] font-semibold text-warning ring-1 ring-warning/20">
-                      <Clock className="h-3 w-3" />
-                      Esperando Aceptar manual
-                      <ChevronRight className="h-3 w-3" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ManualEstimate />
 
             <div className="absolute -bottom-8 -right-8 -z-10 h-40 w-40 rounded-full bg-primary/30 blur-3xl" />
           </motion.div>
@@ -265,22 +188,6 @@ export default function Home() {
         ))}
       </motion.section>
 
-      <motion.section
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        className="grid gap-px overflow-hidden sm:grid-cols-4"
-      >
-        {stats.map((s) => (
-          <div key={s.label} className="portal-card">
-          <div className="portal-card-inner bg-card/60 p-5 transition-colors hover:bg-card/80">
-            <p className="text-3xl font-bold tracking-tight tabular-nums">{s.value}</p>
-            <p className="mt-1 text-xs font-medium text-foreground">{s.label}</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">{s.change}</p>
-          </div>
-          </div>
-        ))}
-      </motion.section>
     </div>
   );
 }

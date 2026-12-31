@@ -16,14 +16,8 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useManual } from "@/components/mapfre/store";
 import { cn } from "@/lib/utils";
-
-const navItems = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, badge: null },
-  { href: "/expedientes", label: "Expedientes", icon: ClipboardList, badge: "3" },
-  { href: "/monitor", label: "Monitor", icon: Activity, badge: null },
-];
 
 interface SidebarProps {
   open?: boolean;
@@ -32,14 +26,15 @@ interface SidebarProps {
 
 export function Sidebar({ open = false, onClose }: SidebarProps) {
   const pathname = usePathname();
-  const [theme, setThemeState] = useState<"dark" | "light" | "auto">("dark");
-  const cycleTheme = () => {
-    const next = theme === "dark" ? "light" : theme === "light" ? "auto" : "dark";
-    setThemeState(next);
-    if (next === "dark") document.documentElement.classList.remove("light");
-    else if (next === "light") document.documentElement.classList.add("light");
-    else document.documentElement.classList.remove("light");
-  };
+  const {state,setTheme}=useManual();
+  const theme=state.theme;
+  const cycleTheme=()=>setTheme(theme==='dark'?'light':theme==='light'?'auto':'dark');
+  const navItems = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, badge: null },
+  { href: "/expedientes", label: "Expedientes", icon: ClipboardList, badge: state.cases.filter(c=>c.status==='Pendiente').length || null },
+  { href: "/monitor", label: "Monitor", icon: Activity, badge: null },
+];
+
   const themeIcon = theme === "dark" ? Moon : theme === "light" ? Sun : Monitor;
 
   return (
@@ -205,22 +200,22 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           <div className="glass-subtle flex items-center gap-3 rounded-2xl p-3">
             <div className="relative">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-700 text-sm font-bold text-white shadow-lg shadow-primary/20">
-                PG
+                ML
               </div>
               <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-sidebar bg-success" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="truncate text-sm font-semibold text-white">Pedro González</p>
-              <p className="truncate text-[11px] text-muted-foreground">Fontanero · La Rioja</p>
+              <p className="truncate text-sm font-semibold text-white">Modo local</p>
+              <p className="truncate text-[11px] text-muted-foreground">Peritación manual</p>
             </div>
             <button
               type="button"
               onClick={() => {
-                if (window.confirm("¿Cerrar sesión de InfoCOL?")) {
-                  window.location.href = "/";
+                if (window.confirm("¿Volver al inicio? Tus datos locales se conservan.")) {
+                  window.location.href = "/app/mapfre/";
                 }
               }}
-              aria-label="Cerrar sesión"
+              aria-label="Volver al inicio"
               className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors"
             >
               <LogOut className="h-3.5 w-3.5" />
@@ -229,7 +224,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
           <div className="mt-3 flex items-center justify-center gap-1.5 rounded-lg bg-primary/5 px-2 py-1.5 text-[10px] font-medium text-primary">
             <Shield className="h-3 w-3" />
-            <span>100% local · RGPD</span>
+            <span>Datos en este navegador</span>
           </div>
         </div>
       </motion.aside>

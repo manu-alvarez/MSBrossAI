@@ -4,12 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Bell, Command, Menu, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
-const notifications = [
-  { id: 1, text: "Expediente V67391281 completado", sub: "12 min · Confianza 97%", time: "hace 2 min", unread: true },
-  { id: 2, text: "V67391301 pendiente de revisión", sub: "Códigos seleccionados por IA", time: "hace 15 min", unread: true },
-  { id: 3, text: "Sincronización completada", sub: "0 expedientes pendientes", time: "hace 1h", unread: false },
-];
+import { useManual } from "@/components/mapfre/store";
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -17,6 +12,8 @@ interface HeaderProps {
 
 export function Header({ onMenuClick }: HeaderProps) {
   const router = useRouter();
+  const {state}=useManual();
+  const notifications=state.events.slice(0,5).map(e=>({id:e.id,text:e.action,sub:"Registro local",time:new Date(e.at).toLocaleString("es-ES"),unread:false}));
   const [notifOpen, setNotifOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -181,15 +178,15 @@ export function Header({ onMenuClick }: HeaderProps) {
         <motion.button
           type="button"
           whileHover={{ scale: 1.02 }}
-          onClick={() => (window.location.href = "/ajustes")}
+          onClick={() => (router.push("/ajustes"))}
           className="hidden cursor-pointer items-center gap-2.5 rounded-xl border border-border/40 bg-card/40 py-1.5 pl-1.5 pr-3 transition-colors hover:border-primary/30 sm:flex"
         >
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-primary-700 text-[11px] font-bold text-white">
-            PG
+            ML
           </div>
           <div className="text-left text-sm">
-            <p className="font-semibold leading-none text-foreground">Pedro G.</p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">Online</p>
+            <p className="font-semibold leading-none text-foreground">Modo local</p>
+            <p className="mt-0.5 text-[10px] text-muted-foreground">Sin conexión InfoCol</p>
           </div>
           <div className="ml-1 h-2 w-2 rounded-full bg-success shadow-sm shadow-success/50" />
         </motion.button>
