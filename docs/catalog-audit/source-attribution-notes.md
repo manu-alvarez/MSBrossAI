@@ -5,3 +5,4 @@
 - Beca CRM original MSB main 6501837 y central Pages, ambos CI success según verificación contemporánea de coordinación. Mantener sin enlaces comerciales adicionales.
 - Fuente/linaje: 13 atribuciones de catálogo propuestas y 2 metadata ambiguas (IA personal y LogiTrack); 11 duales pendientes de decidir frontend/runtime/host; cuatro Sites y cuatro servicios sin repo preservados. No nuevos repos, cambios de visibilidad ni eliminación.
 - Patch Gas/Industrial: registros locales completos sin cuenta y datos de producción separados; no afirmar backend remoto conectado.
+- Gas Station 4bb8938c e IndustrialPro 765966bb: avisos retirados en los frontends locales publicados; sólo versionado de fichas actualizado en v20m pendiente de carga. IA Industrial no activa; sin conexión a la base de producción.

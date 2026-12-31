@@ -1637,7 +1637,7 @@
         "Ayuda IA"
       ],
       "repo": null,
-      "version": "efbd301",
+      "version": "4bb8938",
       "existing": true,
       "verification": "Espacio local: inventario, checklists, caducidades, turnos, incidencias, indicadores y CRUD. Conserva datos del navegador, copia sincronizada voluntaria e IA opcional. Base de producción no conectada a esta web y sin cambios; requiere asociación verificada para gestión remota.",
       "launch_label": "ABRIR APLICACIÓN"
@@ -1680,7 +1680,7 @@
         "Copia local JSON"
       ],
       "repo": null,
-      "version": "3ff409b",
+      "version": "765966b",
       "existing": true,
       "verification": "Frontend original: productos, operaciones, temporizadores, checklist, estados manuales e historial persistentes en navegador. Exportación/importación JSON validada, recuperación de copia anterior y deshacer restauración. No controla equipos ni recibe telemetría; la base de producción sigue intacta y no está conectada a esta web. Gestión remota requiere asociación verificada.",
       "launch_label": "ABRIR APLICACIÓN"
