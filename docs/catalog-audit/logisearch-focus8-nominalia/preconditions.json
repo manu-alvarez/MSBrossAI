@@ -1,0 +1,117 @@
+{
+  "app/logisearch/release-v3/container-check.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/grounding.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/auto-text-router.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/route-evidence.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/index-logisearch-premium.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/history-store.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/sana-image.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/volumetric-weight.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/saved.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/tracking-sources.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/logisearch-gateway-client.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/cbm-planner.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/release-v3/image-prompt.focus8.js": {
+    "status": 404,
+    "content_type": "",
+    "sha256": null
+  },
+  "app/logisearch/index.html": {
+    "status": 200,
+    "content_type": "text/html",
+    "sha256": "1fad611395d15f97ddab8904fe8da8b47b8486e3e666557648a9c0cdd00e6f4f"
+  },
+  "app/logisearch/release-v3/html2canvas-BIoTnTrf.js": {
+    "status": 200,
+    "content_type": "application/javascript",
+    "sha256": "9f79000eed62f6cc0edfb68e0d16c5794b1a08e35d35691ac55cfa5d67503ff5"
+  },
+  "app/logisearch/release-v3/index.es-CjtzqHxI.js": {
+    "status": 200,
+    "content_type": "application/javascript",
+    "sha256": "9af5e78d7bfe8a77dc090c48a2222fd4236c91b4a8f300b0d33ac827df1e97a8"
+  },
+  "app/logisearch/release-v3/purify.es-BHEQZ2W4.js": {
+    "status": 200,
+    "content_type": "application/javascript",
+    "sha256": "05c041cfaa2418a0234511ff383e25b5350cf057b5276436ecee9e8b2037fe13"
+  },
+  "app/logisearch/release-v3/ls-premium.css?v=20261231.focus8": {
+    "status": 200,
+    "content_type": "text/css",
+    "sha256": "ca7668f430661f70e92932f7d8444ddea908450e907c26534bb65227f08add31"
+  },
+  "app/logisearch/assets/index-C1gtAoXh.css": {
+    "status": 200,
+    "content_type": "text/css",
+    "sha256": "4b7d37eed539757a5102a1dbc87829590dfbcabde32159f3841b1be3b02670b9"
+  },
+  "app/logisearch/runtime-config.js": {
+    "status": 200,
+    "content_type": "application/javascript",
+    "sha256": "c2227ecab95020daa804099bf1f1caebb79b63f64e0b737ff89eb6dfe3ff21a7"
+  },
+  "app/logisearch/logo.svg": {
+    "status": 200,
+    "content_type": "image/svg+xml",
+    "sha256": "36875eb4fef90cff3c486fd10b4c992566829200e7ac772471f971d72e3564ba"
+  },
+  "app/logisearch/pwa-192x192.svg": {
+    "status": 200,
+    "content_type": "image/svg+xml",
+    "sha256": "e5893fb0c097121e279fcc16361b26d73e11a4a6d2c32a3f0bbdf5c2beacd922"
+  },
+  "index.html": {
+    "status": 200,
+    "content_type": "text/html",
+    "sha256": "b1c39eaf04867ced73b1c6a6e133063aa0425d7dac5329ea8f3ae697a5151311"
+  }
+}
