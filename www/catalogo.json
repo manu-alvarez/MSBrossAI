@@ -568,7 +568,7 @@
           "Modelos opcionales"
         ],
         "category": "IA y agentes",
-        "status": "Compilador original + modelos opcionales",
+        "status": "Compilador original · nuevo diseño neón",
         "secondary": "#a855f7",
         "paletteVerified": true,
         "stage": "local",
@@ -584,9 +584,9 @@
         "Modelos opcionales"
       ],
       "repo": "https://github.com/manu-alvarez/MSB",
-      "version": "MSB ed6a9c1e (copia exacta)",
+      "version": "MSB 4b6cfa5",
       "existing": false,
-      "verification": "Compilador y biblioteca locales intactos. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
+      "verification": "Compilador y biblioteca locales intactos, diseño original actualizado con neón y adaptación escritorio/móvil. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR COMPILADOR"
     },
     {
