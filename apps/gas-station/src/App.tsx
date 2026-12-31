@@ -31,7 +31,7 @@ const navItems = [
 ];
 
 export default function App() {
-  const [user, setUser] = useState<any>(isPractice?{name:'Espacio local',role:'practice'}:null);
+  const [user, setUser] = useState<any>(isPractice?{name:'Estación',role:'practice'}:null);
   const [notice,setNotice]=useState(isPractice?practiceNotice():'');
   const practiceHost=useRef<HTMLDivElement>(null);
   const [view, setView] = useState('dashboard');
@@ -75,7 +75,7 @@ export default function App() {
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" sx={{ flex: 1, fontWeight: 700, color: 'primary.main' }}>
-              Gas Station {isPractice?'· Local':''}
+              Gas Station
             </Typography>
             <Badge overlap="circular" anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
               <Avatar sx={{ bgcolor: 'primary.main', width: 32, height: 32, fontSize: 14, fontWeight: 700 }}>
@@ -103,7 +103,7 @@ export default function App() {
         </Drawer>
 
         <Box component="main" sx={{ flex: 1, mt: '64px', p: { xs: 2, md: 3 }, maxWidth: 1200, mx: 'auto', width: '100%' }}>
-          {isPractice&&<><Alert severity="info" sx={{mb:2}}>Espacio local sin cuenta. Introduce tus propios registros; se guardan en este navegador. La base de producción no está conectada. La copia sincronizada es opcional.</Alert>{notice&&<Alert severity="warning" sx={{mb:2}}>{notice}</Alert>}<div ref={practiceHost}/></>}
+          {isPractice&&<>{notice&&<Alert severity="warning" sx={{mb:2}}>{notice}</Alert>}<div ref={practiceHost}/></>}
           {renderView()}
         </Box>
         </Box>
