@@ -1720,9 +1720,9 @@
         "Búsqueda y documentación"
       ],
       "repo": "LogiSearch",
-      "version": null,
+      "version": "01b4f6e",
       "existing": true,
-      "verification": "Calculadora CBM con plano escalado, altura/puerta/carga útil y distribución de pallets. Backend Free: IA texto/imágenes y Tavily configurados, CORS comprobado en ambos dominios; exportación PDF reparada. Tracking de transportistas no certificado; modo personal en la versión original.",
+      "verification": "Original Focus 5 (01b4f6e): navegación por flujos, cyan original, cálculo local de peso volumétrico/facturable y validación BIC ISO6346; consultas de aduana mediante fuentes oficiales manuales. IA logística de texto con servicio existente y selector Flux/SANA Classic independiente. UI sintética 8/8; endpoint SANA real HTTP 200 en prueba separada. No acreditadas inferencias reales desde UI, datasets ni tracking en directo. Se conservan CBM/plano, PDF y Tavily.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
