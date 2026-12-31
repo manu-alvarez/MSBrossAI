@@ -1,0 +1,9 @@
+# MSBross release 2026.12.31.20l
+
+Published and byte-verified 31 December 2026 at 05:07 CET: both original chat interfaces, with the shared owner-scoped OpenBot/WOLF list and task receipt adapter behind the existing associated session. No new public/private duplicate interface or Tailscale requirement for the browser. Visitor chat and local document/RAG features remain as before.
+
+- JartosDTo: https://msbross.me/app/jartosdto/ — original client commit c24e7e5ddf272c9ef4e3f0d997ebb21236cab303, adapter commit 7b3badb60959e166c20141cd13111525632ba0d8 on `feat/shared-openbot-chat-adapter`.
+- MSBross Chat: https://msbross.me/app/msbross-chat/ — original MSB source branch `feat/msbross-openbot-agents`, commit 7ed0eaec8998e23f2a7d5e1ec23d1df1518ead5e.
+- Owner granted exactly the three original OpenBot agents: Harry, Smith, DeepSeek. The native MCP listener is loopback-only, send tasks/read replies only. Arantxa, private data, agent config and other services unchanged. WOLF is a text-assistance profile with eight methods using the existing Free Gateway, not the Dot session. No provider keys are published.
+- Verified native MCP list (three real agents); direct DeepSeek test returned OK; authorized HTTPS owner list returned four available profiles; explicit non-consent rejected; WOLF completed one actual Free Gateway request. No Harry/Smith inference was consumed. 15 adapter tests, 19 JartosDTo synthetic tests, 4 MSBross Chat synthetic tests, both UI fixture smoke tests. Real Safari rendering not independently tested; prior associated session preserved.
+- Nominalia: 43/43 imported files and root unchanged, 44/44 exact HTTPS SHA256 matched. New JS served application/javascript. Disposable authenticated importer self-deleted, HTTP 404. Archive SHA256 a282edf5d8ecaff2d448e125ae48c311c77ed334c258aceee9fa512177f12514. Catalog 55 cards, ids 7 and 10 only changed; source branches and historical Pages retained.

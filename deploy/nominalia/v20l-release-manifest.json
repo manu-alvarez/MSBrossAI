@@ -1,0 +1,303 @@
+[
+  {
+    "path": "app/jartosdto/_next/static/72901rSoYiEwPMz7iJYUd/_buildManifest.js",
+    "sha256": "9476e0afd3f9da68a64e6ec58631191fd3eaca62c9f5a377e7517fe9a89e59ea",
+    "bytes": 219,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/72901rSoYiEwPMz7iJYUd/_clientMiddlewareManifest.js",
+    "sha256": "5483e3295dc35dfe29ea932efc85341c916f10ff78ff5b0e965e003710893a4a",
+    "bytes": 96,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/72901rSoYiEwPMz7iJYUd/_ssgManifest.js",
+    "sha256": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+    "bytes": 80,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/01isx00y29puf.js",
+    "sha256": "1ee62ae2afcb6c983d42bff61e29429724289c4de7bb06678939f05cf3c3e27f",
+    "bytes": 26596,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/03~yq9q893hmn.js",
+    "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+    "bytes": 112594,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/0bh1fxzs357~y.js",
+    "sha256": "8eefcc49c72c91a0a4494aad9aa9e8dfb439ef8ad710405ce24d6da5a0281019",
+    "bytes": 316,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/0bmpc66o4m-9z.js",
+    "sha256": "12ce68abf2f9e5af41c66452822c380c3459f8e68042c177d4124f4a8e56ddbd",
+    "bytes": 227537,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/0bn7sb9dt40_4.js",
+    "sha256": "221ba8bd29ed61ed8c8a1e4bd118b8a5784f22d345a7924f64de7f78cb134514",
+    "bytes": 57909,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/0eav.jr_e~r-h.css",
+    "sha256": "0f314408c241e7573c5cc9becbdac9a6fdb424022e3d0d07a8f311a7d17c29ff",
+    "bytes": 14326,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/0g1s8o0.io3au.js",
+    "sha256": "e3a8d5b2da3e67d62edfcb39eb745987cbd5d872febdcfbf541bf563473e8ede",
+    "bytes": 525723,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/0j-yjan8jn-8-.js",
+    "sha256": "5f3b1fb03c5efe3254f4d3070ecada94aa114ad4ab3b474b1fcacb727fbfbdc4",
+    "bytes": 17474,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/1575bkt~-knlx.js",
+    "sha256": "0b34e516517fa45ecd3c6882f31f5a371c9573d6030d191b4a27440ecaeb3313",
+    "bytes": 199758,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/17gyo5.gk_sbp.js",
+    "sha256": "ece4548c6725f5746347973cf890d5237cd397988983ce0bcf6120b25cd68d24",
+    "bytes": 184760,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/chunks/turbopack-0fox9o4b~ya.k.js",
+    "sha256": "e7d6461df120f4cbac97192867fbe6a332e9abfa44b5ca76889203afec265ddf",
+    "bytes": 10561,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/_next/static/media/favicon.0x3dzn~oxb6tn.ico",
+    "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+    "bytes": 25931,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/favicon.ico",
+    "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+    "bytes": 25931,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/pdf.worker.min.js",
+    "sha256": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31",
+    "bytes": 1327591,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/pdfjs-LICENSE.txt",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "bytes": 10174,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/msbross-chat/openbot-agent-client.module.js",
+    "sha256": "6b879d80a087e9c12090621a7dae0496df6facd8eec6349833efb93ce3291ebc",
+    "bytes": 3293,
+    "phase": 0,
+    "baseline": null
+  },
+  {
+    "path": "app/jartosdto/404.html",
+    "sha256": "de3c22d233abecf41832c77188447f664067b8f1e00cc265f50d375a54bce9f6",
+    "bytes": 8390,
+    "phase": 2,
+    "baseline": "e0255cac6b43c59191f0e3a217bff1320bfdfd458d13c7c1837c46af63354022"
+  },
+  {
+    "path": "app/jartosdto/__next.__PAGE__.txt",
+    "sha256": "0b398bb252b34a6722e78cfc9fbc84d5e73b47f17a3c918eb19f3b101edec42f",
+    "bytes": 762,
+    "phase": 2,
+    "baseline": "e3e3a19b6148a10e3c44b320a3a6bedf9ff0ddd57f7baabe72a097278b114064"
+  },
+  {
+    "path": "app/jartosdto/__next._full.txt",
+    "sha256": "bf90e4999b54167f66e6ca9cfa27582301909f47956a04737aaee229b63d397a",
+    "bytes": 4197,
+    "phase": 2,
+    "baseline": "bb1e2881aa70dec6739396980ae34eb5da5382dd1aa773a7b2d4316852ef5f20"
+  },
+  {
+    "path": "app/jartosdto/__next._head.txt",
+    "sha256": "e635b722010a3c8190233b4bad41a6b058091547f66121acfb8299b48490ded0",
+    "bytes": 1047,
+    "phase": 2,
+    "baseline": "3e68d2571900f08a3ffe0fa9dab9b90da287f66b0a3d6cea0d3abc7e903417d0"
+  },
+  {
+    "path": "app/jartosdto/__next._index.txt",
+    "sha256": "2c266ca2b19f2cc7a96c6f40f0c7975ad0e29f01f1441a78c3da248c57cb15b6",
+    "bytes": 1860,
+    "phase": 2,
+    "baseline": "0a7354cb8b5c975d11776f489d9ddacdc2e0553de81d96f3d48e7dbdd793ebd8"
+  },
+  {
+    "path": "app/jartosdto/__next._tree.txt",
+    "sha256": "9f993b32c66ce5eab6f3dfd7a37dd99b9f97dc42ead6c16486792ad53073e2e3",
+    "bytes": 258,
+    "phase": 2,
+    "baseline": "27211b5e8aa78c0f7e62bb97ce83e60ce008a498e62e14c637b92dd55c4f622a"
+  },
+  {
+    "path": "app/jartosdto/_not-found/__next._full.txt",
+    "sha256": "a1a12bbc3dfa5440994267dd81ee22a60d2e0a2dbefb02bf5883671dc820ba94",
+    "bytes": 5293,
+    "phase": 2,
+    "baseline": "f73e5893abeaaa734c987d1884ca197af39f40109c832201cbfa11d9873ab8c9"
+  },
+  {
+    "path": "app/jartosdto/_not-found/__next._head.txt",
+    "sha256": "f95fa1479415001cdac0908e9f1913b549d5021b100faba27f7e716b4d58fcbb",
+    "bytes": 1098,
+    "phase": 2,
+    "baseline": "2b7dcb34f7cc2f8a9313dde88a5f3774b70f8a9369d9af0f60581e10fbe9d039"
+  },
+  {
+    "path": "app/jartosdto/_not-found/__next._index.txt",
+    "sha256": "2c266ca2b19f2cc7a96c6f40f0c7975ad0e29f01f1441a78c3da248c57cb15b6",
+    "bytes": 1860,
+    "phase": 2,
+    "baseline": "7b35bf89f09d91134015f5e3caec19dfdcba05c1ca9ecfaf8b7c71a928026277"
+  },
+  {
+    "path": "app/jartosdto/_not-found/__next._not-found.__PAGE__.txt",
+    "sha256": "923446dbc68aeaf563e77908cb524294fb21892d7c4279e8f45383e5b9ea413a",
+    "bytes": 1436,
+    "phase": 2,
+    "baseline": "2622f1c5cf7a5e15c74044787a6472c5e250f0a2ca98bb8552840d4873ad73a7"
+  },
+  {
+    "path": "app/jartosdto/_not-found/__next._not-found.txt",
+    "sha256": "b1dee26c971e04096d914da0fcc5e0db05d4639b28cd9c8c9dd6090d794bbb4e",
+    "bytes": 393,
+    "phase": 2,
+    "baseline": "bd6ef5033501852958fa64b9bcc451f86e4bdc28d1547babe0d2fad2bc5e87cf"
+  },
+  {
+    "path": "app/jartosdto/_not-found/__next._tree.txt",
+    "sha256": "b97717ad48ce752b5a50284a8f5dc8708a04d4a91893261d8d40e1538d3279ae",
+    "bytes": 333,
+    "phase": 2,
+    "baseline": "e26f37d16825f3240242b9513f02724ee432537f8b0f85a9ae2c9e8dfe3b6d79"
+  },
+  {
+    "path": "app/jartosdto/_not-found/index.txt",
+    "sha256": "a1a12bbc3dfa5440994267dd81ee22a60d2e0a2dbefb02bf5883671dc820ba94",
+    "bytes": 5293,
+    "phase": 2,
+    "baseline": "f73e5893abeaaa734c987d1884ca197af39f40109c832201cbfa11d9873ab8c9"
+  },
+  {
+    "path": "app/jartosdto/index.txt",
+    "sha256": "bf90e4999b54167f66e6ca9cfa27582301909f47956a04737aaee229b63d397a",
+    "bytes": 4197,
+    "phase": 2,
+    "baseline": "bb1e2881aa70dec6739396980ae34eb5da5382dd1aa773a7b2d4316852ef5f20"
+  },
+  {
+    "path": "app/msbross-chat/app.js",
+    "sha256": "2a7555980978a00e8dfff43a70f05f2a018cac2a016f3321256cddbf0179bde0",
+    "bytes": 30348,
+    "phase": 2,
+    "baseline": "0cae925a194ee54998f60a4afe1dcaad45a184f6386f75650aefbd380d79a236"
+  },
+  {
+    "path": "app/msbross-chat/service-worker.js",
+    "sha256": "4ca7f763f6b68c8e336100eea48dd0b4a0e3d77e1d28525215e8f12356b3186b",
+    "bytes": 1049,
+    "phase": 2,
+    "baseline": "cdffc921ada5aa244d4b243477da10ed86aa4146e22b509e067acb91b1199d25"
+  },
+  {
+    "path": "app/msbross-chat/styles.css",
+    "sha256": "2e1183269209aa6efca102cc172e09ace0f1a17b9a876b3cb02aa0d5555fe0fd",
+    "bytes": 24945,
+    "phase": 2,
+    "baseline": "fa95d27855349dbb246ff52bdb42e9439ee7c9ae9295c52086a728713433e094"
+  },
+  {
+    "path": "app/jartosdto/404/index.html",
+    "sha256": "de3c22d233abecf41832c77188447f664067b8f1e00cc265f50d375a54bce9f6",
+    "bytes": 8390,
+    "phase": 2,
+    "baseline": "e0255cac6b43c59191f0e3a217bff1320bfdfd458d13c7c1837c46af63354022"
+  },
+  {
+    "path": "app/jartosdto/_not-found/index.html",
+    "sha256": "de3c22d233abecf41832c77188447f664067b8f1e00cc265f50d375a54bce9f6",
+    "bytes": 8390,
+    "phase": 2,
+    "baseline": "e0255cac6b43c59191f0e3a217bff1320bfdfd458d13c7c1837c46af63354022"
+  },
+  {
+    "path": "app/jartosdto/index.html",
+    "sha256": "d5813160fde39b5ca7a251a091a057c2a8e23a189ef43348e28ae8edf41512ca",
+    "bytes": 11143,
+    "phase": 2,
+    "baseline": "cde22fc24252b76dd4951b2c91c30bf5f0694123d655aa2a7bab871755e99a54"
+  },
+  {
+    "path": "app/msbross-chat/index.html",
+    "sha256": "ccef95efbff241a5429840994c0a20bfc14321d1e03b95af0cf5e0b625fdc0d4",
+    "bytes": 6058,
+    "phase": 2,
+    "baseline": "5152bf161c7498639b9d44dba36e68f5b4ca2765c5f0f177609b1a9a9f1b6892"
+  },
+  {
+    "path": "jartosdto/index.html",
+    "sha256": "280edc3792f9718a743d9b6629a92d4a1313ce31851e81b7f89525b9e29bfd22",
+    "bytes": 14557,
+    "phase": 2,
+    "baseline": "c2cf7311ecb3c1e408dc60f151ad1b40e60b347b422a3a46d08d451e5f1e3ee6"
+  },
+  {
+    "path": "msbross/index.html",
+    "sha256": "d82c4ad57e65ec6c96c66e97d0409a1961fb76fc0636cfeb07757dbb412746e1",
+    "bytes": 14397,
+    "phase": 2,
+    "baseline": "53cf7fc82ad4c53f70a73b4a11c9e21ff208f43a8d897c5c621e0f6dcfc8d787"
+  },
+  {
+    "path": "catalogo.json",
+    "sha256": "d27d36a6b99eea6a6b1c8850a0b843d7835b86d2d07ee0d32df48628c41bc8a6",
+    "bytes": 72333,
+    "phase": 2,
+    "baseline": "bfb98ca012a7554b4e0f9a16aec8345f2865e7294c48554a5b398ce4abf1ed20"
+  }
+]
