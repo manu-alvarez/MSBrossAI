@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31.20m",
+  "version": "2026.12.31.20n",
   "families": 58,
   "cards": 55,
   "projects_services": 54,
@@ -240,17 +240,17 @@
         "name": "LiteLLM",
         "badge": "INFRAESTRUCTURA",
         "accent": "#64748b",
-        "desc": "Servicio de enrutamiento de modelos de inteligencia artificial de uso interno.",
+        "desc": "Enrutador local de modelos en Mac, conectado a OpenCode como proveedor opcional.",
         "tech": [
           "Router de modelos",
           "APIs compatibles",
           "Acceso autenticado"
         ],
         "category": "Infraestructura y servicios",
-        "status": "API interna · acceso por verificar",
+        "status": "API activa en Mac · uso interno",
         "secondary": "#94a3b8",
         "paletteVerified": false,
-        "stage": "pending",
+        "stage": "local",
         "originalCategory": "Infraestructura y servicios"
       },
       "target": null,
@@ -262,8 +262,8 @@
       ],
       "repo": null,
       "version": null,
-      "existing": false,
-      "verification": "Servicio de enrutamiento interno; falta confirmar una interfaz de administración actualmente accesible. No se publican endpoints privados.",
+      "existing": true,
+      "verification": "Servicio activo con comprobaciones de liveness/readiness HTTP 200 y ocho alias configurados. Tres modelos de la máquina local tienen catálogo alcanzable; no se ejecutaron inferencias ni se verificaron todos los modelos. Acceso autenticado, sin URL pública.",
       "launch_label": null
     },
     {
@@ -1206,7 +1206,7 @@
         "name": "Cuentos Mágicos",
         "badge": "CREATIVE AI",
         "accent": "#f59e0b",
-        "desc": "Cuentos Mágicos original: creación de historias con texto, imágenes y audio mediante proveedor elegido.",
+        "desc": "Cuentos Mágicos original: historias, imágenes y audio mediante proveedor elegido, con biblioteca local.",
         "tech": [
           "Creador de historias",
           "Imágenes y audio",
@@ -1215,10 +1215,10 @@
           "IA BYOK"
         ],
         "category": "Arte, música y diseño",
-        "status": "Original + biblioteca local",
+        "status": "Original listo · biblioteca local",
         "secondary": "#fbbf24",
         "paletteVerified": true,
-        "stage": "pending",
+        "stage": "local",
         "originalCategory": "Arte, música y diseño"
       },
       "target": "https://manuelalvarez.dev/cuentos-magicos/",
@@ -1233,8 +1233,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Fuente Next original recuperada, flujo BYOK conservado y biblioteca local con guardado explícito, lista, detalle e impresión. PWA y ruta limpia verificadas. No se ha certificado vídeo ni inferencias reales; datos y audio previo permanecen intactos. Las bibliotecas de cada dominio no se sincronizan.",
-      "launch_label": "ABRIR CONFIGURACIÓN"
+      "verification": "Fuente Next original recuperada, flujo BYOK y biblioteca local con guardado, lista, detalle e impresión; PWA y ruta limpia verificadas. Backend anterior detenido por decisión y no requerido en el flujo local/BYOK. Generación de vídeo e inferencias reales no certificadas. Bibliotecas independientes por dominio.",
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 40,
@@ -1682,7 +1682,7 @@
       "repo": null,
       "version": "765966b",
       "existing": true,
-      "verification": "Frontend original: productos, operaciones, temporizadores, checklist, estados manuales e historial persistentes en navegador. Exportación/importación JSON validada, recuperación de copia anterior y deshacer restauración. No controla equipos ni recibe telemetría; la base de producción sigue intacta y no está conectada a esta web. Gestión remota requiere asociación verificada.",
+      "verification": "Frontend original: productos, operaciones, temporizadores, checklist, estados manuales e historial persistentes en navegador. Exportación/importación JSON validada, recuperación de copia anterior y deshacer restauración. Sin IA por alcance; no controla equipos ni recibe telemetría. La base de producción sigue intacta, no conectada a esta web. Gestión remota requiere asociación verificada.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1808,9 +1808,9 @@
         "name": "Perfume Trading",
         "badge": "TRADING B2B",
         "accent": "#f43f5e",
-        "desc": "Demostración de interfaz ERP para perfumería con datos de muestra.",
+        "desc": "ERP de perfumería funcional con datos simulados por diseño y cotizador local ajustable.",
         "tech": [
-          "Catálogo ERP demo",
+          "Catálogo ERP simulado",
           "Inventario de ejemplo",
           "Socios de muestra",
           "Cotizador local",
@@ -1818,16 +1818,16 @@
           "IA opcional"
         ],
         "category": "Negocio y gestión",
-        "status": "ERP demo + cotizador independiente",
+        "status": "ERP funcional · datos simulados",
         "secondary": "#fb7185",
         "paletteVerified": true,
-        "stage": "demo",
+        "stage": "local",
         "originalCategory": "Negocio y gestión"
       },
       "target": "https://api.msbross.me/app/perfume-trading/",
       "alternative": "https://manuelalvarez.dev/MSB/apps/perfume-trading/",
       "features": [
-        "Catálogo ERP demo",
+        "Catálogo ERP simulado",
         "Inventario de ejemplo",
         "Socios de muestra",
         "Cotizador local",
@@ -1837,8 +1837,8 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "ERP de muestra conservado, cotizador local con parámetros ajustables, importes estimativos y exportación sin validez comercial. IA opcional en cotizador.",
-      "launch_label": "ABRIR DEMOSTRACIÓN"
+      "verification": "ERP con datos simulados por diseño: catálogo, inventario y socios. Cotizador local con parámetros ajustables, importes estimativos y exportación sin validez comercial. IA opcional en cotizador; no es una operación comercial de producción certificada.",
+      "launch_label": "ABRIR APLICACIÓN"
     },
     {
       "id": 59,
