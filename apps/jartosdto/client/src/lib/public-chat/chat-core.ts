@@ -45,3 +45,12 @@ export async function sendAssist(text:string,token:string,consent:boolean,status
  const j=await r.json().catch(()=>null);if(!r.ok){const labels:Record<string,string>={model_timeout:'El modelo tardó demasiado. No se repitió la consulta.',model_capacity_unavailable:'Los modelos gratuitos están ocupados.',model_output_rejected:'La respuesta no pudo validarse.',model_upstream:'El proveedor no respondió correctamente.'};throw Error(r.status===429?'Cuota gratuita agotada. No se utilizará ningún proveedor de pago.':r.status===403?'Verificación no válida. Vuelve a verificar.':labels[j?.error]||'IA pública no disponible; no hay respuesta inventada.');}
  if(j?.ok!==true||j.app!==APP||j.task!=='assist'||typeof j.text!=='string'||!j.text.trim()||typeof j.model!=='string'||!status.models.includes(j.model))throw Error('Respuesta inesperada del proveedor.');return {text:j.text as string,model:j.model as string};
 }
+
+/** Select an available engine before any prompt transfer. No retry after dispatch. */
+export async function chooseConversationEngine({selectedModel,ownerAvailable,ownerCanChat,models,check=fetchStatus}:{selectedModel:string;ownerAvailable:boolean;ownerCanChat:boolean;models:readonly {id:string}[];check?:()=>Promise<WorkerStatus>}):Promise<{local:boolean;model:string;status:WorkerStatus|null}>{
+ if(selectedModel!=='free'){
+  if(!ownerAvailable||!ownerCanChat||!models.some(m=>m.id===selectedModel))throw Error('Elige un modelo conectado.');
+  return {local:true,model:selectedModel,status:null};
+ }
+ try{return {local:false,model:'free',status:await check()};}catch(e){if(!ownerAvailable||!ownerCanChat||!models.length)throw e;return {local:true,model:models[0].id,status:null};}
+}
