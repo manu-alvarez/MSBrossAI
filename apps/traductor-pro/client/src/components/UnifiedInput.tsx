@@ -11,12 +11,13 @@ interface Props {
   onChange: (val: string) => void;
   disabled?: boolean;
   spokenLanguage?:string;
+  onDerivedInput?:()=>void;
 }
 
 type SpeechResult={results:ArrayLike<ArrayLike<{transcript:string}>>};
 interface Recognition{lang:string;continuous:boolean;interimResults:boolean;onresult:(e:SpeechResult)=>void;onerror:(e:{error:string})=>void;onend:()=>void;start():void;stop():void;abort():void}
 type SpeechWindow=Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
-export default function UnifiedInput({ value, onChange, disabled, spokenLanguage }: Props) {
+export default function UnifiedInput({ value, onChange, disabled, spokenLanguage, onDerivedInput }: Props) {
   const recognition=useRef<Recognition|null>(null);const [listening,setListening]=useState(false);
   useEffect(()=>()=>{recognition.current?.abort();},[]);
   const [extracting, setExtracting] = useState(false);
@@ -26,7 +27,7 @@ export default function UnifiedInput({ value, onChange, disabled, spokenLanguage
     const w=window as SpeechWindow;const SR=w.SpeechRecognition||w.webkitSpeechRecognition;
     if(!SR){setErrorMsg('El reconocimiento de voz no está disponible en este navegador. Escribe el texto o usa el teclado de dictado del dispositivo.');return;}
     const r=new SR();recognition.current=r;r.lang=spokenLanguage&&spokenLanguage!=='auto'?spokenLanguage:navigator.language;r.continuous=false;r.interimResults=false;
-    r.onresult=e=>{const transcript=Array.from(e.results).map(x=>x[0]?.transcript||'').join(' ');if(transcript.trim())onChange(value+(value?' ':'')+transcript);};r.onerror=e=>{setErrorMsg('No se pudo reconocer voz: '+e.error);setListening(false);};r.onend=()=>setListening(false);
+    r.onresult=e=>{const transcript=Array.from(e.results).map(x=>x[0]?.transcript||'').join(' ');if(transcript.trim()){onDerivedInput?.();onChange(value+(value?' ':'')+transcript);}};r.onerror=e=>{setErrorMsg('No se pudo reconocer voz: '+e.error);setListening(false);};r.onend=()=>setListening(false);
     try{r.start();setListening(true);setErrorMsg('Dictado activo. El navegador puede usar su servicio de reconocimiento de voz.');}catch{setErrorMsg('No se pudo iniciar el micrófono.');}
   };
 
@@ -37,7 +38,7 @@ export default function UnifiedInput({ value, onChange, disabled, spokenLanguage
     setExtracting(true);
     try {
       const texto = await extractText(file);
-      if (texto.trim()) onChange(texto);
+      if (texto.trim()) {onDerivedInput?.();onChange(texto);}
       else setErrorMsg('No se pudo extraer texto del documento.');
     } catch (err: any) {
       setErrorMsg(err?.message || 'Error al extraer texto');
@@ -57,7 +58,7 @@ export default function UnifiedInput({ value, onChange, disabled, spokenLanguage
       const worker = await createWorker('spa+eng', 1, { logger: () => {} });
       const { data } = await worker.recognize(file);
       await worker.terminate();
-      if (data.text.trim()) onChange(data.text);
+      if (data.text.trim()) {onDerivedInput?.();onChange(data.text);}
       else setErrorMsg('No se pudo extraer texto de la imagen.');
     } catch (err: any) {
       setErrorMsg(err?.message || 'Error en OCR');

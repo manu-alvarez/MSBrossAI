@@ -13,6 +13,8 @@ interface Props {
 
 export default function ResumirTab({ provider, onResult }: Props) {
   const [texto, setTexto] = useState('');
+  const [derived,setDerived]=useState(false);
+  const changeText=(value:string)=>{setTexto(value);if(!value.trim())setDerived(false);};
   const [nivel, setNivel] = useState('normal');
   const [destino, setDestino] = useState('es');
   const [traducir, setTraducir] = useState(false);
@@ -26,7 +28,7 @@ export default function ResumirTab({ provider, onResult }: Props) {
     setError('');
     try {
       const mode = traducir ? 'traducir_resumir' : 'resumir';
-      const data = await processText({ texto, origen: 'auto', destino, modo: mode as any, nivelResumen: nivel as Nivel, provider });
+      const data = await processText({ texto, origen: 'auto', destino, modo: mode as any, nivelResumen: nivel as Nivel, provider, sharedEligible:!derived });
       setResult({ traduccion: data.traduccion, resumen: data.resumen, provider: data.provider });
       onResult(texto, data.resumen || data.traduccion, 'resumen', data.provider);
     } catch (e: any) {
@@ -71,7 +73,7 @@ export default function ResumirTab({ provider, onResult }: Props) {
         </Button>
       </Box>
 
-      <UnifiedInput value={texto} onChange={setTexto} disabled={loading} />
+      <UnifiedInput value={texto} onChange={changeText} onDerivedInput={()=>setDerived(true)} disabled={loading} />
       <ResultPanel result={result} error={error} provider={result.provider} />
     </motion.div>
   );

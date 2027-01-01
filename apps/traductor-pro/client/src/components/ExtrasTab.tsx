@@ -13,6 +13,8 @@ interface Props {
 
 export default function ExtrasTab({ provider, onResult }: Props) {
   const [texto, setTexto] = useState('');
+  const [derived,setDerived]=useState(false);
+  const changeText=(value:string)=>{setTexto(value);if(!value.trim())setDerived(false);};
   const [herramienta, setHerramienta] = useState('keywords');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ProcessResult>({ traduccion: '', resumen: '' });
@@ -25,7 +27,7 @@ export default function ExtrasTab({ provider, onResult }: Props) {
     setLoading(true);
     setError('');
     try {
-      const data = await processExtras({ texto, herramienta, provider });
+      const data = await processExtras({ texto, herramienta, provider, sharedEligible:!derived&&herramienta!=='entities' });
       setResult({ traduccion: '', resumen: data.resultado, provider: data.provider as any });
       onResult(texto, data.resultado, `extras:${herramienta}`, data.provider);
     } catch (e: any) {
@@ -59,7 +61,7 @@ export default function ExtrasTab({ provider, onResult }: Props) {
         </Button>
       </Box>
 
-      <UnifiedInput value={texto} onChange={setTexto} disabled={loading} />
+      <UnifiedInput value={texto} onChange={changeText} onDerivedInput={()=>setDerived(true)} disabled={loading} />
       <ResultPanel result={result} error={error} provider={result.provider as any} />
     </motion.div>
   );

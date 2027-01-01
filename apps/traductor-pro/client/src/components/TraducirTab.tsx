@@ -21,6 +21,8 @@ interface Props {
 
 export default function TraducirTab({ provider, onResult }: Props) {
   const [texto, setTexto] = useState('');
+  const [derived,setDerived]=useState(false);
+  const changeText=(value:string)=>{setTexto(value);if(!value.trim())setDerived(false);};
   const [origen, setOrigen] = useState('auto');
   const [destino, setDestino] = useState('es');
   const [modo, setModo] = useState('normal');
@@ -43,7 +45,7 @@ export default function TraducirTab({ provider, onResult }: Props) {
     setLoading(true);
     setError('');
     try {
-      const data = await processText({ texto, origen, destino, modo: modo as Modo, nivelResumen: 'normal', provider });
+      const data = await processText({ texto, origen, destino, modo: modo as Modo, nivelResumen: 'normal', provider, sharedEligible:!derived });
       setResult({ traduccion: data.traduccion, resumen: '', provider: data.provider });
       onResult(texto, data.traduccion, 'traduccion', data.provider);
     } catch (e: any) {
@@ -93,7 +95,7 @@ export default function TraducirTab({ provider, onResult }: Props) {
         </Button>
       </Box>
 
-      <UnifiedInput value={texto} onChange={setTexto} disabled={loading} spokenLanguage={origen} />
+      <UnifiedInput value={texto} onChange={changeText} onDerivedInput={()=>setDerived(true)} disabled={loading} spokenLanguage={origen} />
       <ResultPanel result={result} error={error} provider={result.provider} />
     </motion.div>
   );
