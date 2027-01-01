@@ -1930,17 +1930,17 @@
         "name": "EliteScout",
         "badge": "TRAVEL AI",
         "accent": "#d4af37",
-        "desc": "Comparador de ofertas introducidas por ti, con cálculo real de precio total. Búsqueda externa pendiente.",
+        "desc": "Búsqueda web de productos y ofertas, con fuentes enlazadas y comparación local de precio total.",
         "tech": [
           "Comparación manual",
           "Total calculado",
-          "Búsqueda externa",
+          "Búsqueda web Free",
           "Proveedores",
           "Planificador",
           "Backend"
         ],
         "category": "Investigación y datos",
-        "status": "Comparador local + búsqueda externa",
+        "status": "Búsqueda web Free + comparación local",
         "secondary": "#00e5ff",
         "paletteVerified": true,
         "stage": "partial",
@@ -1951,7 +1951,7 @@
       "features": [
         "Comparación manual",
         "Total calculado",
-        "Búsqueda externa",
+        "Búsqueda web Free",
         "Proveedores",
         "Planificador",
         "Backend"
@@ -1959,8 +1959,8 @@
       "repo": "https://github.com/manu-alvarez/MSBrossAI",
       "version": null,
       "existing": true,
-      "verification": "Comparación manual de precios y enlaces de búsqueda externos bajo elección. API interna actualmente sin búsqueda activa, sin inventar resultados.",
-      "launch_label": "ABRIR COMPARADOR"
+      "verification": "Búsqueda web básica y avanzada habilitada mediante Gateway Free, con consentimiento y verificación antiabuso. Su disponibilidad depende de la cuota; precios y disponibilidad deben comprobarse en la fuente. Comparación manual de precio total conservada.",
+      "launch_label": "ABRIR BUSCADOR"
     },
     {
       "id": 62,
