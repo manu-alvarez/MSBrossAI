@@ -683,31 +683,33 @@ function viewTutor(view){
  const status=h("p",{class:"t125 muted",role:"status","aria-live":"polite"},"Consultando disponibilidad…");section.append(status);view.append(section);
  (async()=>{
   try{
-   const response=await fetch(FREE_TUTOR_BASE+"/v1/status",{signal:AbortSignal.timeout(9000),cache:"no-store"});
+   const response=await fetch(FREE_TUTOR_BASE+"/v1/status?app=it-english-coach",{signal:AbortSignal.timeout(9000),cache:"no-store"});
    if(!response.ok)throw Error("Servicio no disponible");const info=await response.json();
-   if(!info.enabled||!info.siteKey||!info.apps?.includes("it-english-coach"))throw Error("Tutor gratuito aún no disponible");
+   if(!info.enabled||!info.siteKey||info.action!=="msb_assist"||!info.apps?.includes("it-english-coach")||!Array.isArray(info.models))throw Error("Tutor gratuito aún no disponible");
    if(!section.isConnected)return;
    status.textContent="Conexión gratuita disponible. Pregunta o pega una frase de práctica, sin datos personales.";
    const question=h("textarea",{class:"input",rows:"4",maxlength:"2400",placeholder:"Ej.: How do I explain a network outage in English?","aria-label":"Pregunta para el tutor"});
    const shortcuts=h("div",{style:"display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"});
    QUICK.slice(0,3).forEach(prompt=>shortcuts.append(h("button",{class:"btn",type:"button",onclick:()=>{question.value=prompt;question.dispatchEvent(new Event("input"));question.focus();}},prompt)));
    const consent=h("input",{type:"checkbox",id:"tutor-consent"}); const label=h("label",{for:"tutor-consent",class:"t125 muted",style:"display:flex;gap:8px;align-items:flex-start;margin:12px 0"},consent,"Acepto enviar únicamente el texto de práctica al modelo de IA. No incluyo datos sensibles.");
+   const sharedReady=info.sharedRoutingConfigured===true&&Array.isArray(info.sharedApps)&&info.sharedApps.includes("it-english-coach")&&Array.isArray(info.sharedModels)&&info.sharedModels.length>0;
+   const shared=h("input",{type:"checkbox",id:"tutor-shared-consent"}); const sharedLabel=h("label",{for:"tutor-shared-consent",class:"t125 muted",style:"display:flex;gap:8px;align-items:flex-start;margin:12px 0"},shared,"Autorizo además que este texto de práctica no sensible pueda llegar a proveedores Free del Gateway compartido (Groq, Z.ai, Munito y modelos locales; procesamiento internacional posible). Solo si Cloudflare no dispone de capacidad y sin reintento ambiguo. No incluyo datos personales, documentos ni secretos.");
    const verify=h("div",{style:"margin:12px 0"});let token="",widget=null,ts=null;
    const submit=h("button",{class:"btn primary",type:"button",disabled:"disabled"},"Consultar al tutor");
    const result=h("div",{class:"t135",style:"white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-top:12px",role:"status","aria-live":"polite"});
    let busy=false; const ready=()=>{submit.disabled=busy||!consent.checked||!token||!question.value.trim();};
-   consent.addEventListener("change",ready);question.addEventListener("input",ready);
-   section.append(shortcuts,question,label,verify,submit,result);
+   consent.addEventListener("change",()=>{if(!consent.checked)shared.checked=false;ready();});question.addEventListener("input",()=>{shared.checked=false;ready();});
+   section.append(shortcuts,question,label);if(sharedReady)section.append(sharedLabel);section.append(verify,submit,result);
    ts=await loadTutorTurnstile();if(!section.isConnected)return;
    widget=ts.render(verify,{sitekey:info.siteKey,action:info.action||"msb_assist",callback:value=>{token=value;ready();},"expired-callback":()=>{token="";ready();},"error-callback":()=>{token="";status.textContent="No se pudo verificar el acceso gratuito.";ready();}});
    submit.addEventListener("click",async()=>{
     if(busy||!consent.checked||!token||!question.value.trim())return;
-    busy=true;ready();result.textContent="El tutor está preparando la explicación…";
+    const sharedConsent=sharedReady&&shared.checked;const currentQuestion=question.value.trim();busy=true;ready();result.textContent="El tutor está preparando la explicación…";
     try{
-     const reply=await fetch(FREE_TUTOR_BASE+"/v1/assist",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(35000),body:JSON.stringify({app:"it-english-coach",task:"tutor",text:question.value.trim(),consent:true,turnstileToken:token})});
-     const data=await reply.json();if(!reply.ok||!data.ok||!data.text)throw Error(reply.status===429?"Cuota gratuita agotada. Los ejercicios locales siguen disponibles.":"No se ha podido responder. Usa el curso local o tu proveedor configurado.");
+     const reply=await fetch(FREE_TUTOR_BASE+"/v1/assist",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(35000),body:JSON.stringify({app:"it-english-coach",task:"tutor",text:currentQuestion,consent:true,turnstileToken:token,...(sharedConsent?{sharedConsent:true}:{})})});
+     const data=await reply.json();if(!reply.ok||!data.ok||data.app!=="it-english-coach"||data.task!=="tutor"||typeof data.text!=="string"||!data.text.trim()||!info.models.includes(data.model)&&!(sharedConsent&&info.sharedModels.includes(data.model)))throw Error(reply.status===429?"Cuota gratuita agotada. Los ejercicios locales siguen disponibles.":"No se ha podido responder. Usa el curso local o tu proveedor configurado.");
      result.textContent=data.text+"\n\nModelo: "+(data.model||"IA gratuita");
-    }catch(error){result.textContent=String(error.message||error);}finally{token="";busy=false;if(widget!==null)try{ts.reset(widget);}catch{}ready();}
+    }catch(error){result.textContent=String(error.message||error);}finally{token="";busy=false;consent.checked=false;shared.checked=false;if(widget!==null)try{ts.reset(widget);}catch{}ready();}
    });
   }catch(error){if(section.isConnected)status.textContent="Tutor gratuito no disponible ahora mismo. Puedes seguir practicando sin IA o con tu proveedor de Ajustes.";}
  })();
