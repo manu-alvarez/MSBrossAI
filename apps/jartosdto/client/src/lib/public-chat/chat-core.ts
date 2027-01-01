@@ -6,7 +6,7 @@ export const bytes=(s:string)=>new TextEncoder().encode(s).length;
 export type Message={id:string;role:'user'|'assistant';content:string;model?:string;createdAt:string};
 export type Chat={id:string;title:string;messages:Message[];updatedAt:string};
 export type Attachment={name:string;text:string};
-export type WorkerStatus={enabled:true;siteKey:string;action:'msb_assist';apps:string[];models:string[];limits:{inputBytes:number;outputTokens:number}};
+export type WorkerStatus={enabled:true;siteKey:string;action:'msb_assist';apps:string[];models:string[];sharedRoutingConfigured?:boolean;sharedApps?:string[];sharedModels?:string[];limits:{inputBytes:number;outputTokens:number}};
 export function readHistory(raw:string|null):Chat[]{
  try{const x=JSON.parse(raw||'[]');if(!Array.isArray(x))return [];return x.filter((c):c is Chat=>typeof c?.id==='string'&&typeof c.title==='string'&&typeof c.updatedAt==='string'&&Array.isArray(c.messages)&&c.messages.every((m:Message)=>typeof m?.id==='string'&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&typeof m.createdAt==='string'&&(m.model===undefined||typeof m.model==='string')));}catch{return [];}
 }
@@ -39,11 +39,13 @@ export async function fetchStatus(fetcher:typeof fetch=fetch):Promise<WorkerStat
  const r=await fetcher(`${BASE}/v1/status`,{...opts,signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('No se puede comprobar la IA pública.');const j=await r.json();
  if(j?.enabled!==true||j.action!=='msb_assist'||typeof j.siteKey!=='string'||!j.siteKey||!Array.isArray(j.apps)||!j.apps.includes(APP)||!Array.isArray(j.models)||!j.models.every((x:unknown)=>typeof x==='string')||!Number.isSafeInteger(j.limits?.inputBytes)||j.limits.inputBytes<1||j.limits.inputBytes>MAX_INPUT||!Number.isSafeInteger(j.limits.outputTokens))throw Error('IA pública no disponible para JartosDTo.');return j;
 }
-export async function sendAssist(text:string,token:string,consent:boolean,status:WorkerStatus,fetcher:typeof fetch=fetch){
+export function verifiedGatewayModels(status:WorkerStatus):string[]{return status.sharedRoutingConfigured===true&&Array.isArray(status.sharedApps)&&status.sharedApps.includes(APP)&&Array.isArray(status.sharedModels)&&status.sharedModels.length>0&&status.sharedModels.length<=100&&status.sharedModels.every(m=>typeof m==='string'&&/^[A-Za-z0-9@._:/-]{1,160}$/.test(m))?[...new Set(status.sharedModels)]:[];}
+export async function sendAssist(text:string,token:string,consent:boolean,status:WorkerStatus,fetcher:typeof fetch=fetch,sharedConsent=false){
  if(!consent||!token||!text.trim()||bytes(text)>status.limits.inputBytes||!status.enabled||!status.apps.includes(APP))throw Error('Revisa el texto, el consentimiento y la verificación humana.');
- const r=await fetcher(`${BASE}/v1/assist`,{...opts,method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(60000),body:JSON.stringify({app:APP,task:'assist',text,consent:true,turnstileToken:token})});
+ const gatewayModels=sharedConsent===true?verifiedGatewayModels(status):[];if(sharedConsent&&!gatewayModels.length)throw Error('Gateway compartido no disponible.');
+ const r=await fetcher(`${BASE}/v1/assist`,{...opts,method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(60000),body:JSON.stringify({app:APP,task:'assist',text,consent:true,turnstileToken:token,...(sharedConsent?{sharedConsent:true}:{})})});
  const j=await r.json().catch(()=>null);if(!r.ok){const labels:Record<string,string>={model_timeout:'El modelo tardó demasiado. No se repitió la consulta.',model_capacity_unavailable:'Los modelos gratuitos están ocupados.',model_output_rejected:'La respuesta no pudo validarse.',model_upstream:'El proveedor no respondió correctamente.'};throw Error(r.status===429?'Cuota gratuita agotada. No se utilizará ningún proveedor de pago.':r.status===403?'Verificación no válida. Vuelve a verificar.':labels[j?.error]||'IA pública no disponible; no hay respuesta inventada.');}
- if(j?.ok!==true||j.app!==APP||j.task!=='assist'||typeof j.text!=='string'||!j.text.trim()||typeof j.model!=='string'||!status.models.includes(j.model))throw Error('Respuesta inesperada del proveedor.');return {text:j.text as string,model:j.model as string};
+ if(j?.ok!==true||j.app!==APP||j.task!=='assist'||typeof j.text!=='string'||!j.text.trim()||typeof j.model!=='string'||![...status.models,...gatewayModels].includes(j.model))throw Error('Respuesta inesperada del proveedor.');return {text:j.text as string,model:j.model as string};
 }
 
 /** Select an available engine before any prompt transfer. No retry after dispatch. */
