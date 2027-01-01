@@ -32,7 +32,7 @@ export function makePayload(text:string,files:Attachment[],history:Message[],wit
 }
 export async function readAttachment(file:File):Promise<Attachment>{
  if(!/\.(txt|md|csv|json|log|xml|yaml|yml|html|js|ts|py|css)$/i.test(file.name)||file.size>MAX_INPUT)throw Error('Sólo archivos de texto de hasta 6000 bytes: TXT, MD, CSV, JSON, LOG, XML, YAML y código textual.');
- const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(text.includes('\0')||!text.trim())throw Error('El archivo está vacío o no es texto UTF-8.');return {name:file.name,text};
+ const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(text)||!text.trim())throw Error('El archivo está vacío o no es texto UTF-8.');return {name:file.name.replace(/[\x00-\x1F\x7F]/g,' ').slice(0,120),text};
 }
 const opts:RequestInit={credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'};
 export async function fetchStatus(fetcher:typeof fetch=fetch):Promise<WorkerStatus>{
