@@ -12,3 +12,31 @@ main{width:min(100%,1120px);margin:auto;padding:6px 24px 30px}.view[hidden],dial
 .bottom-nav a[aria-current=location]{background:linear-gradient(#48381f6c,#251e15a6);color:#f3d9a5;border-color:#d6af6470;box-shadow:inset 0 -2px 0 #deb96a7d}
 .crystal-entry{display:flex;align-items:center;gap:20px}.crystal-entry h2{margin-bottom:8px}.crystal-entry p{margin-bottom:12px}.crystal-entry.compact{display:block}.crystal-emblem{display:grid;place-items:center;flex:0 0 82px;width:82px;height:82px;border-radius:20px;color:var(--gold);border:1px solid var(--line);background:radial-gradient(circle,#6a4e2c70,#16151e00);filter:drop-shadow(0 0 12px #c79d4c30)}.crystal-emblem svg{width:53px;height:53px}.crystal-nav{max-width:520px;margin:17px 0 6px}.crystal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}.crystal-card{padding:0;margin:0;display:flex;flex-direction:column}.crystal-card figure{margin:0;background:#111119;position:relative}.crystal-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block}.crystal-credit{font-size:11px;color:var(--muted);padding:6px 12px;background:#15141e;line-height:1.55}.crystal-credit:empty{display:none}.crystal-credit a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}.crystal-content{padding:22px;display:flex;flex-direction:column;flex:1}.crystal-content h2{margin-bottom:12px}.crystal-content>p:not(.eyebrow){color:var(--muted)}.crystal-prompt{margin-top:auto;border-top:1px solid var(--line);padding-top:17px}.crystal-prompt h3{font-size:20px}.crystal-prompt p:last-child{margin-bottom:0;font-weight:600}.crystal-note{margin-top:20px}.crystal-note p:not(.eyebrow){color:var(--muted)}
 @media(max-width:700px){.crystal-grid{grid-template-columns:1fr;gap:13px}.crystal-content{padding:19px 16px}.crystal-entry{gap:13px}.crystal-emblem{width:64px;height:64px;flex-basis:64px;border-radius:15px}.crystal-emblem svg{width:43px;height:43px}.crystal-note{margin-top:13px}}
+
+
+/* Aura celeste animada y no intrusiva: tres capas independientes, sin audio. */
+.hero{--hero-aura:var(--gold);--hero-aura-dim:var(--gold-dim)}
+.hero-art{animation:frequency-drift 14s ease-in-out infinite alternate;transform-origin:50% 34%;will-change:transform}
+.hero-art::before,.hero-art::after{content:"";position:absolute;pointer-events:none;inset:0}
+.hero-art::before{
+ background:radial-gradient(ellipse at 50% 36%,transparent 12%,color-mix(in srgb,var(--hero-aura) 10%,transparent) 24%,transparent 40%);
+ opacity:.6;animation:frequency-breath 5s ease-in-out infinite;
+}
+.hero-art::after{
+ background:radial-gradient(circle at 23% 15%,var(--hero-aura) 0 1px,transparent 2.5px),
+ radial-gradient(circle at 70% 17%,var(--hero-aura) 0 1.2px,transparent 3px),
+ radial-gradient(circle at 80% 34%,var(--hero-aura) 0 .7px,transparent 2px),
+ radial-gradient(circle at 34% 50%,var(--hero-aura) 0 .5px,transparent 2px),
+ radial-gradient(circle at 59% 8%,var(--hero-aura) 0 .7px,transparent 2px);
+ opacity:.32;animation:frequency-starlight 12s ease-in-out infinite;
+}
+@keyframes frequency-drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(.2%,-.4%) scale(1.035)}}
+@keyframes frequency-breath{0%,100%{opacity:.3;transform:scale(.97)}50%{opacity:.6;transform:scale(1.035)}}
+@keyframes frequency-starlight{0%,100%{opacity:.14;transform:translate(0,0)}45%{opacity:.57;transform:translate(.5%,-.8%)}}
+.daily-personal{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 7%,transparent),transparent);padding:17px;margin-top:16px}
+.daily-personal h4{font-family:Georgia,serif;font-size:23px;font-weight:400;color:var(--cream);margin:0 0 8px;line-height:1.2}
+.daily-personal .personal-lens{font-size:13px;font-weight:650;margin-bottom:8px;color:var(--gold)}
+.daily-personal .personal-message{line-height:1.58;margin:0;color:var(--cream)}
+@media(max-width:700px){.daily-personal{padding:14px}.daily-personal h4{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.hero-art,.hero-art::before,.hero-art::after{animation:none!important;transform:none!important;will-change:auto}}
+body.quiet .hero-art,body.quiet .hero-art::before,body.quiet .hero-art::after{animation:none!important;transform:none!important;will-change:auto}
