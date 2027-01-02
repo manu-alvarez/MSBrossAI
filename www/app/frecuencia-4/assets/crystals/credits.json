@@ -1,0 +1,58 @@
+{
+  "citrino.jpg": {
+    "filename": "citrino.jpg",
+    "title": "Cuarzo citrino natural.jpg",
+    "author": "Miguel Calvo",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuarzo_citrino_natural.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Cuarzo_citrino_natural.jpg",
+    "description": "Natural citrine quartz crystal (not heat-treated amethyst) of gem quality. Margarita Mine, Villasbuenas (Salamanca), Spain. Height: 5.5 cm. This mine was worked during the 19th century to obtain these crystals.",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 637,
+    "height": 900,
+    "sha256": "558e0316664e9dfdf16ac93ff08fea591b1eefe157a8fdc0fcb24dd8c356b0df"
+  },
+  "ojo-de-tigre.jpg": {
+    "filename": "ojo-de-tigre.jpg",
+    "title": "TigerEye 3401.jpg",
+    "author": "Dave Dyet",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:TigerEye_3401.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/TigerEye_3401.jpg",
+    "description": "These mineral images are free to use how you wish.",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 900,
+    "height": 900,
+    "sha256": "fec609b9d96e7d984b79986149f55d9e08346e9901717725f2fa3dedb3d91a6c"
+  },
+  "calcita-dorada.jpg": {
+    "filename": "calcita-dorada.jpg",
+    "title": "Calcite-sample2.jpg",
+    "author": "Jarno",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Calcite-sample2.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Calcite-sample2.jpg",
+    "description": "Beautiful yellow calcite crystals",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 900,
+    "height": 675,
+    "sha256": "bd087ac48d36ac2595786b81c3db8053f2e745285503c009dba1cf6828735f66"
+  },
+  "pirita.jpg": {
+    "filename": "pirita.jpg",
+    "title": "Pyrite Crystal (20275866459).jpg",
+    "author": "Joe deSousa",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrite_Crystal_%2820275866459%29.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Pyrite_Crystal_%2820275866459%29.jpg",
+    "description": "Pyrite Crystal",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 900,
+    "height": 601,
+    "sha256": "512b0aba121bc688c44f5beeccb0966e7d24775d8655ad1b299b97a40ea65e1c"
+  }
+}
