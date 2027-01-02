@@ -1,0 +1,58 @@
+{
+  "cornalina.jpg": {
+    "filename": "cornalina.jpg",
+    "title": "Carnelian - tumble polished stone.jpg",
+    "author": "jaja_1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carnelian_-_tumble_polished_stone.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Carnelian_-_tumble_polished_stone.jpg",
+    "description": "Tumbled carnelian, Botswana",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 900,
+    "height": 675,
+    "sha256": "2024e988db7297c044b319b010b4c49d849a07b4380d727431e390514722ea90"
+  },
+  "sodalita.jpg": {
+    "filename": "sodalita.jpg",
+    "title": "Sodalite ball 2.jpg",
+    "author": "AlexeiAVA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sodalite_ball_2.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Sodalite_ball_2.jpg",
+    "description": "Sodalite ball",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 900,
+    "height": 900,
+    "sha256": "c88630efbe90e29fdcd25c587717797f0409554b0d062cbd8d8e3f56f010467f"
+  },
+  "piedra-sol.jpg": {
+    "filename": "piedra-sol.jpg",
+    "title": "Sunstone 1.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunstone_1.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Sunstone_1.jpg",
+    "description": "(~2.9 centimeters across)\n\n\"Sunstone\" refers to feldspar masses with inclusions that flash warm-colored to rainbow-colored light.  The inclusions are usually clusters of small hematite plates (Fe2O3 - iron oxide).  \"Oregon sunstone\" has inclusions of native copper.  This example is potassium feldspar with hematite inclusions.\n\nLocality: unrecorded / undisclosed",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 872,
+    "height": 900,
+    "sha256": "1e3753f2d00a1ba1efc4688491892cdf295a6aeacf7dceb68706b64ba8db2470"
+  },
+  "amazonita.jpg": {
+    "filename": "amazonita.jpg",
+    "title": "Amazonite.jpg",
+    "author": "Ra'ike (see also: de:Benutzer:Ra'ike)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazonite.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Amazonite.jpg",
+    "description": "Amazonite - mineral-Variety of Microcline",
+    "changes": "Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.",
+    "width": 883,
+    "height": 900,
+    "sha256": "2b5a27aa62cd11f4759258592d5d3755e7eea861b456fe012c80952c750b6fb8"
+  }
+}
