@@ -188,7 +188,7 @@
       "repo": "https://github.com/manu-alvarez/IAPutaOS",
       "version": "738061a",
       "existing": false,
-      "verification": "Orbe y chat originales; Core consulta el estado de servicios. IA Free compartida y BYOK; búsqueda web activa y OpenDive integrado. Voz WebRTC verificada en msbross.me, con dictado y lectura según navegador. Microsoft Outlook, OneDrive y Calendario preparados para consentimiento individual. Diagnóstico de dispositivos requiere vinculación voluntaria; no es control remoto completo ni terminal arbitraria. Cámara y pantalla local por acción explícita; no se envían automáticamente.",
+      "verification": "Orbe y chat originales; Core consulta el estado de servicios. IA Free compartida y BYOK; búsqueda web activa y OpenDive integrado. Voz WebRTC verificada en msbross.me, con dictado y lectura según navegador. Microsoft Outlook, OneDrive y Calendario disponibles mediante conexión personal de solo lectura y consentimiento individual; no se ha probado una cuenta real. Diagnóstico de dispositivos requiere vinculación voluntaria; no es control remoto completo ni terminal arbitraria. Cámara y pantalla local por acción explícita; no se envían automáticamente.",
       "launch_label": "ABRIR APLICACIÓN MSB"
     },
     {
@@ -971,8 +971,8 @@
         "paletteVerified": true,
         "stage": "verified"
       },
-      "target": "https://manuelalvarez.dev/Dream_OS/",
-      "alternative": null,
+      "target": "https://msbross.me/app/dream-os/",
+      "alternative": "https://manuelalvarez.dev/Dream_OS/",
       "features": [
         "Al Despertar",
         "Entrelíneas",
@@ -981,7 +981,7 @@
       "repo": "Dream_OS",
       "version": "4.0.6",
       "existing": false,
-      "verification": "Interpretación narrativa, 25 fuentes y 48 fichas ampliadas; 27 pruebas y Pages verificadas. Música, dictado, diseño y backend conservados.",
+      "verification": "Interpretación narrativa, 25 fuentes y 48 fichas ampliadas; 27 pruebas y Pages verificadas. Copia del núcleo de interpretación y diario sobre su interfaz original; la pista de música no se incluye en esta copia. Edición original conservada como respaldo.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1034,10 +1034,10 @@
           "Experiencia sensorial"
         ],
         "category": "Mística y bienestar",
-        "status": "Experiencia sensorial pública",
+        "status": "Experiencia sensorial · acceso original",
         "secondary": "#ba9658",
         "paletteVerified": true,
-        "stage": "public"
+        "stage": "protected"
       },
       "target": "https://msbross.me/app/oraculo/",
       "alternative": "https://manuelalvarez.dev/oraculo/",
@@ -1049,7 +1049,7 @@
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Versión sensorial pública, sin clave adicional del catálogo.",
+      "verification": "Experiencia sensorial original, con su acceso propio. Libro y diagrama protegidos; audiolibro excluido.",
       "launch_label": "ABRIR ORÁCULO"
     },
     {
@@ -1364,8 +1364,8 @@
         "paletteVerified": true,
         "stage": "demo"
       },
-      "target": "https://manuelalvarez.dev/jartos-de-tu-pelo/",
-      "alternative": null,
+      "target": "https://msbross.me/app/jartos-de-tu-pelo/",
+      "alternative": "https://manuelalvarez.dev/jartos-de-tu-pelo/",
       "features": [
         "Barbería",
         "Identidad visual",
@@ -1374,7 +1374,7 @@
       "repo": "jartos-de-tu-pelo",
       "version": null,
       "existing": false,
-      "verification": "Servicios y galería de muestra, consulta local de barbería o DJ copiable/descargable. Sin datos reales, envíos ni citas confirmadas.",
+      "verification": "Servicios y galería de muestra, consulta local de barbería o DJ copiable/descargable. Sin datos reales, envíos ni citas confirmadas. La copia no incluye las fotografías originales de galería ni la pista musical; admite audio seleccionado en el dispositivo. Edición original conservada como respaldo.",
       "launch_label": "ABRIR DEMO"
     },
     {
@@ -1533,7 +1533,7 @@
         "desc": "Experiencia de la artista Beca Laud: presentación, banda y área de gestión en una única entrada.",
         "tech": [
           "Artista y banda",
-          "Vídeo de fondo",
+          "Presentación visual",
           "Gestión local"
         ],
         "category": "Arte, música y diseño",
@@ -1542,11 +1542,11 @@
         "paletteVerified": true,
         "stage": "verified"
       },
-      "target": "https://manuelalvarez.dev/beca-laud/",
-      "alternative": null,
+      "target": "https://msbross.me/app/beca-laud/",
+      "alternative": "https://manuelalvarez.dev/beca-laud/",
       "features": [
         "Artista y banda",
-        "Vídeo de fondo",
+        "Presentación visual",
         "Gestión local"
       ],
       "repo": "https://github.com/manu-alvarez/MSB",
@@ -1557,7 +1557,7 @@
         "Banda",
         "Gestión local (acceso directo)"
       ],
-      "verification": "Portada, banda y CRM local reunidos desde una entrada pública. Recursos audiovisuales originales conservados; la gestión guarda datos en el navegador, sin sincronización entre dispositivos.",
+      "verification": "Portada, banda y CRM local reunidos desde una entrada pública. La copia conserva escena, diseño y portada visual; no incluye vídeo ni pista musical. Audio opcional desde archivo del dispositivo. La gestión conserva datos en el navegador; origen independiente, sin migración ni sincronización automática. Edición original conservada como respaldo.",
       "launch_label": "ABRIR PLATAFORMA"
     },
     {
