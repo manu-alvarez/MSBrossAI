@@ -1005,7 +1005,7 @@
         "paletteVerified": true,
         "stage": "protected"
       },
-      "target": "/acceso/index.php?app=frecuencia-107",
+      "target": "/app/frecuencia-107/",
       "alternative": null,
       "features": [
         "Hoy y ciclos",
