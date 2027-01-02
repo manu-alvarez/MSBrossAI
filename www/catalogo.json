@@ -992,31 +992,31 @@
         "icon": "🌀",
         "name": "La Frecuencia 107",
         "badge": "ATLAS PERSONAL",
-        "accent": "#e5c181",
-        "desc": "Espacio de sincronario, energía diaria, reflexión y biblioteca personal.",
+        "accent": "#83e1f8",
+        "desc": "Espacio público de sincronario, energía diaria y reflexión simbólica.",
         "tech": [
           "Hoy y ciclos",
           "Brújula y refugio",
-          "Bóveda autenticada"
+          "Atlas simbólico"
         ],
         "category": "Mística y bienestar",
-        "status": "Sincronario y biblioteca personal",
-        "secondary": "#83e1f8",
+        "status": "Edición pública · atlas simbólico",
+        "secondary": "#e5c181",
         "paletteVerified": true,
-        "stage": "protected"
+        "stage": "public"
       },
-      "target": "/app/frecuencia-107/",
+      "target": "/app/frecuencia-107-publica/",
       "alternative": null,
       "features": [
         "Hoy y ciclos",
         "Brújula y refugio",
-        "Bóveda autenticada"
+        "Atlas simbólico"
       ],
       "repo": "Frecuencia-107",
       "version": "1.4.2",
       "existing": false,
-      "verification": "Web publicada; la bóveda conserva cifrado y acceso propio, separado del catálogo.",
-      "launch_label": "ABRIR APLICACIÓN"
+      "verification": "Edición pública independiente para explorar ciclos, brújula, refugio y atlas simbólico. No carga datos privados ni la bóveda personal; el acceso original protegido permanece intacto y no se vincula desde esta ficha.",
+      "launch_label": "ABRIR VERSIÓN PÚBLICA"
     },
     {
       "id": 64,

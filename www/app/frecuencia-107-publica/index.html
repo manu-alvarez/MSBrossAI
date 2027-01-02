@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c1e">
+<meta name="description" content="La Frecuencia 107. Un espacio de reflexión, memoria y creación.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./styles.css?v=1.4.2">
+<link rel="stylesheet" href="./galaxy.css?v=1.4.0">
+
+<link rel="stylesheet" href="./plasma.css?v=1.4.0">
+
+<title>La Frecuencia 107 · Experiencia pública</title>
+<style>
+/* Cristales: utiliza la misma paleta de la Frecuencia 107. */
+.crystals-heading{position:relative}
+.crystals-signature{display:flex;align-items:center;gap:15px;margin-top:24px;padding:17px 20px;max-width:740px;border:1px solid #83e1f84d;border-radius:var(--radius);background:linear-gradient(120deg,#153455ac,#101a35bd);box-shadow:0 0 26px #83e1f816}
+.crystals-kin{flex:none;display:grid;place-items:center;min-width:60px;height:60px;border:1px solid #83e1f887;border-radius:50%;font-family:var(--serif);font-size:1.55rem;font-weight:bold;color:var(--cyan);box-shadow:inset 0 0 24px #83e1f828,0 0 12px #83e1f827}
+.crystals-signature strong{color:var(--gold);line-height:1.4}.crystals-signature p{margin:5px 0 0!important;font-size:.88rem}
+.crystals-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.crystal-card{overflow:hidden;min-width:0;border:1px solid #83e1f83e;border-radius:var(--radius);background:linear-gradient(150deg,#142443f0,#0b1329ec);box-shadow:0 12px 40px #0004,0 0 20px #83e1f810;transition:border-color .2s,box-shadow .2s}
+.crystal-card:hover,.crystal-card:focus-within{border-color:#83e1f89c;box-shadow:0 12px 40px #0004,0 0 28px #83e1f822}
+.crystal-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#0d162c;border-bottom:1px solid #83e1f847}
+.crystal-copy{padding:18px}.crystal-copy h2{color:var(--ink);font-family:var(--serif);font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.16;margin:5px 0 10px}.crystal-copy p:not(.eyebrow){color:var(--muted);font-size:.92rem;line-height:1.55}.crystal-copy .crystal-question{color:var(--cyan)!important;border-top:1px solid var(--border);padding-top:12px;margin:14px 0 0}
+.crystals-ritual{display:flex;gap:20px;align-items:flex-start;margin-top:20px;border-color:#e5c1815c}.crystals-ritual-star{flex:none;font-size:2rem;color:var(--gold);text-shadow:0 0 25px #e5c181aa}.crystals-ritual h2{margin-bottom:10px}.crystals-ritual p:not(.eyebrow){line-height:1.65}.crystals-ritual a{margin-top:12px}
+.crystals-note{margin:18px 4px;line-height:1.5}.crystals-credits .sources{padding:0 22px 18px;font-size:.83rem;overflow-wrap:anywhere}
+@media(max-width:1000px){.crystals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.crystals-grid{grid-template-columns:1fr;gap:12px}.crystal-copy{padding:15px}.crystals-signature{padding:14px;gap:12px}.crystals-kin{min-width:50px;height:50px;font-size:1.25rem}.crystals-ritual{gap:10px;padding:16px}.crystals-ritual-star{font-size:1.4rem}.crystal-card img{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.crystal-card{transition:none}}
+.personal-daily strong{display:block;color:var(--gold);font-size:.92rem;line-height:1.45;margin:5px 0}
+.personal-daily p{line-height:1.55}.personal-daily a{display:inline-block;margin-top:8px;font-size:.81rem}.galaxy-daily-reading{border-top:1px solid var(--border);padding-top:12px;margin-top:14px}.galaxy-daily-reading p{line-height:1.55}.galaxy-daily-reading .eyebrow{color:var(--cyan)}
+.annual-transit{grid-column:1/-1;border-color:#e5c18161;background:linear-gradient(145deg,#172e4dc9,#101a35eb);box-shadow:0 12px 40px #0003,0 0 22px #83e1f814}
+.annual-transit h3{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;color:var(--ink)}.annual-transit h4{margin:16px 0 7px;color:var(--gold);font-size:1.05rem}.annual-transit p,.annual-transit li{line-height:1.55}.annual-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}.annual-theme{padding:14px;border:1px solid var(--border);border-radius:14px;background:#0b1528b5}.annual-theme h4{margin:5px 0 8px;color:var(--cyan)}.annual-prompts{padding-left:20px;margin:10px 0 16px}.annual-prompts li{margin:5px 0;color:var(--muted)}
+@media(max-width:600px){.annual-themes{grid-template-columns:1fr}}
+.home-intro>.hero{border-color:#5ac9ff78;box-shadow:0 12px 55px #0005,0 0 25px #20c9ff1c}
+.home-intro>.hero h1 span{color:#65ddff;text-shadow:0 0 35px #29bfff85}
+.home-intro>.hero .star-dot{background:#83e1f8;box-shadow:0 0 12px #63d8ff}
+.home-intro>.hero .hero-insignia{color:#83e1f8}.home-intro>.hero .hero-insignia i{background:#83e1f877}
+.collective-transit{border-color:#83e1f861;background:linear-gradient(145deg,#173550c9,#0d1930eb)}
+.public-note{margin-top:16px}.public-note p{margin:4px 0}.map-star{text-decoration:none}.public-note .eyebrow{color:var(--cyan)}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#umbral" aria-label="La Frecuencia 107, inicio">
+    <div class="brand-mark" aria-hidden="true"><span></span><i></i><b>107</b></div>
+    <div class="brand-text"><strong>La Frecuencia <em>107</em></strong><small>ATLAS DEL UNIVERSO · EXPERIENCIA PÚBLICA</small></div>
+  </a>
+  <div class="top-actions"><button class="quiet" id="motionToggle" aria-pressed="false" title="Reducir efectos visuales"><span class="motion-icon">◉</span><span class="desktop-only"> Efectos</span></button><button class="quiet" data-open-help><span aria-hidden="true">❋</span><span class="desktop-only"> Pausa</span></button></div>
+</header>
+<nav class="nav" aria-label="Espacios">
+<a href="#umbral" data-nav="umbral"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3"/></svg><span>Hoy</span></a>
+<a href="#sincronario" data-nav="sincronario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v5M12 18v5M1 12h5m12 0h5"/></svg><span>Ciclos</span></a>
+<a href="#brujula" data-nav="brujula"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.7 8.3-2.2 5.2-5.2 2.2 2.2-5.2z"/></svg><span>Brújula</span></a>
+<a href="#frecuencia" data-nav="frecuencia"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg><span>Refugio</span></a>
+<a href="#atlas" data-nav="atlas"><svg viewBox="0 0 24 24"><path d="m3 17 6-10 6 8 6-10"/><circle cx="3" cy="17" r="2"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="15" r="2"/><circle cx="21" cy="5" r="2"/></svg><span>Atlas</span></a>
+<a href="#custodia" data-nav="custodia"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v3"/></svg><span>Acerca de</span></a>
+</nav>
+<main id="main" tabindex="-1">
+<section class="view" id="umbral" data-view="umbral">
+ <div class="home-intro" style="grid-template-columns:minmax(0,1fr)">
+ <div class="hero">
+  <div class="hero-image" aria-hidden="true"></div><div class="hero-haze"></div><div class="hero-magic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="living-orb" aria-hidden="true"><div class="orbit-ring orbit-ring-a"><i></i><i></i></div><div class="orbit-ring orbit-ring-b"><i></i></div><div class="orbit-ring orbit-ring-c"><i></i><i></i></div><div class="orb-light"></div></div>
+  <div class="hero-content">
+   <div class="eyebrow"><span class="star-dot"></span> UN LUGAR PARA VOLVER A TI</div>
+   <h1>La Frecuencia <span>107</span></h1>
+   <p class="subtitle">Tu Brújula para este Atlas del Universo.</p>
+   <p class="greeting">Aquí no tienes que demostrar nada.<br>Solo estar, escuchar y dar espacio a lo que eres.</p>
+   <div class="hero-actions"><a class="button primary" href="#brujula">Encontrar mi rumbo</a><a class="button ghost" href="#frecuencia">Quedarme un instante</a></div>
+  </div>
+  <div class="hero-insignia" aria-hidden="true"><span>13</span><i></i><span>20</span></div>
+ </div>
+ <div class="daily-bar journey-today" id="journeyToday"><div class="journey-stage"><span class="journey-index">01</span><div><p class="eyebrow">TU PUNTO DE PARTIDA</p><h2>La energía de hoy</h2></div></div>
+  <div><small id="todayDate">HOY</small><strong id="dailyKinName">Consultando el ciclo</strong><span id="dailyKinMeta"></span><div class="daily-details"><span id="dailyTone"></span><span id="dailyDetails"></span></div></div>
+  <div class="daily-prompt"><small>PREGUNTA DEL MOMENTO</small><p id="dailyQuestion"></p></div>
+  <div class="daily-prompt personal-daily"><small>REFLEXIÓN KIN 107 · LECTURA SIMBÓLICA</small><strong id="personalDailyContext"></strong><p id="personalDailyText"></p></div>
+  <div class="daily-links"><a href="#sincronario" class="button small ghost">Explorar el ciclo <span aria-hidden="true">→</span></a><button type="button" class="button small ghost" id="explorePlasma">Plasma y heptada</button></div>
+ </div>
+ </div>
+ <div class="panel soft public-note"><p class="eyebrow">EXPERIENCIA PÚBLICA</p><p>Una edición para explorar la simbología del Kin 107. Sin cuenta, notas, archivos personales ni bóveda.</p></div>
+ <div class="section-head journey-heading"><div><p class="eyebrow">UN VIAJE A TU RITMO</p><h2>Mi recorrido</h2><p class="muted">Empieza por la energía del día. Sigue el orden si te ayuda o ve directamente al espacio que necesites.</p></div></div>
+
+ <div class="portals journey-portals">
+  <a class="portal-card compass" href="#brujula"><span class="gate-num">03</span><div class="portal-art art-compass" aria-hidden="true"><i></i><b></b><span>✦</span></div><div><h3>La Brújula</h3><p>Sentir, comprender, actuar a tu ritmo.</p><span class="portal-link">03 · Reflexionar</span></div></a>
+  <a class="portal-card resonance" href="#frecuencia"><span class="gate-num">04</span><div class="portal-art art-wave" aria-hidden="true"><svg viewBox="0 0 160 110"><path d="M0 55 Q20 10 40 55T80 55T120 55T160 55"/><path d="M0 55 Q20 90 40 55T80 55T120 55T160 55"/><path d="M0 55 Q20 28 40 55T80 55T120 55T160 55"/></svg></div><div><h3>La Frecuencia</h3><p>Silencio, sonido, respiración y creación.</p><span class="portal-link">04 · Crear o hacer una pausa</span></div></a>
+  <a class="portal-card atlas" href="#atlas"><span class="gate-num">05</span><div class="portal-art art-atlas" aria-hidden="true"><svg viewBox="0 0 160 110"><path d="M12 75 37 26 81 49 116 11 147 74 81 49 72 97 12 75"/><circle cx="12" cy="75" r="3"/><circle cx="37" cy="26" r="4"/><circle cx="81" cy="49" r="6"/><circle cx="116" cy="11" r="3"/><circle cx="147" cy="74" r="4"/><circle cx="72" cy="97" r="3"/></svg></div><div><h3>El Atlas</h3><p>Un mapa simbólico de espacios para explorar.</p><span class="portal-link">05 · Explorar</span></div></a>
+ </div>
+
+</section>
+<section class="view" id="brujula" data-view="brujula" hidden>
+ <div class="page-heading"><p class="eyebrow">03 · REFLEXIONAR · BRÚJULA INTERIOR</p><h1>Escúchate.</h1><p>No necesitas resolver toda tu vida hoy. Podemos comenzar por lo que estás viviendo.</p></div>
+ <div class="split-layout">
+  <div class="panel compass-panel">
+   <div class="step-track" aria-label="Etapas"><button data-step="0" class="active">1 <span>Sentir</span></button><button data-step="1">2 <span>Comprender</span></button><button data-step="2">3 <span>Crear</span></button></div>
+   <form id="compassForm">
+    <div data-compass-stage="0">
+      <h2>¿Cómo estás, de verdad?</h2><p class="muted">Puedes elegir una palabra o simplemente pasar.</p>
+      <div id="moods" class="chips"></div>
+      
+    </div>
+    <div data-compass-stage="1" hidden>
+      <h2>¿Qué necesitas?</h2><p class="muted">Lo que sientes merece espacio. Intenta distinguir lo que sucede de lo que imaginas o temes.</p>
+      <div id="needs" class="chips"></div>
+      <button type="button" class="text-btn" id="reflectionPrompt">Otra pregunta para reflexionar</button>
+    </div>
+    <div data-compass-stage="2" hidden>
+      <h2>Un gesto posible.</h2><p class="muted">No hay que ser productivo. Descansar, crear, pedir ayuda o no decidir todavía también pueden ser pasos.</p>
+      <div class="suggestion"><small>UNA POSIBILIDAD, SI TE SIRVE</small><p id="stepSuggestion"></p><button type="button" class="button small ghost" id="useSuggestion">Contemplar esta idea</button></div>
+      
+      
+    </div>
+    <div class="form-actions"><button type="button" class="button ghost" id="prevStep">Atrás</button><button type="button" class="button primary" id="nextStep">Continuar</button><button type="submit" class="button primary" id="saveReflection" hidden>Terminar reflexión</button></div>
+   </form>
+   <button id="restartReflection" class="text-btn">Empezar de nuevo</button>
+  </div>
+  <aside class="right-stack">
+   <div class="visual-panel compass-visual"><div class="mandala"><div></div><i></i><b></b><span>107</span></div><h3>La guía está en tu interior.</h3><p>Esta brújula acompaña tus elecciones. Tú decides qué sentido tienen.</p></div>
+   <div class="panel soft"><p class="eyebrow">ANCLA PERSONAL</p><p id="anchorPreview">Puedes recordar un gesto sencillo que te ayude a volver al presente.</p><a class="text-btn" href="#custodia">Acerca de esta frecuencia</a></div>
+   <button class="button ghost" data-open-help>Necesito una pausa</button>
+  </aside>
+ </div>
+ <div class="journey-next"><a class="button ghost small" href="#sincronario">← Volver a Ciclos</a><a class="button ghost small" href="#frecuencia">Hacer una pausa en el Refugio →</a></div>
+</section>
+<section class="view" id="atlas" data-view="atlas" hidden>
+ <div class="page-heading heading-row"><div><p class="eyebrow">05 · ATLAS DEL UNIVERSO</p><h1>Constelación de caminos.</h1><p>Explora los espacios de La Frecuencia 107. Esta constelación pública contiene únicamente referencias simbólicas, ningún recuerdo personal.</p></div></div>
+ <div class="atlas-sky panel"><div class="sky-label"><span>CONSTELACIÓN SIMBÓLICA</span><span>5 estrellas de exploración</span></div><div id="constellation" aria-label="Mapa de secciones simbólicas"><a class="map-star" style="left:25%;top:30%;--star-color:#83e1f8" href="#sincronario"><span>Ciclos</span></a><a class="map-star" style="left:65%;top:20%;--star-color:#e5c181" href="#cristales"><span>Cristales</span></a><a class="map-star" style="left:45%;top:55%;--star-color:#83e1f8" href="#brujula"><span>Brújula</span></a><a class="map-star" style="left:75%;top:70%;--star-color:#a9b5cf" href="#frecuencia"><span>Refugio</span></a><a class="map-star" style="left:15%;top:75%;--star-color:#e5c181" href="#umbral"><span>Hoy</span></a></div><p class="muted">La disposición de las estrellas es artística, no una carta astronómica.</p></div>
+ <div class="panel"><h2>Biblioteca simbólica</h2><p>Consulta sellos, tonos, ciclos, cristales, imágenes celestes y prácticas de reflexión. Ninguna nota, documento o archivo personal forma parte de esta edición.</p><div class="wrap-actions"><a class="button ghost small" href="#sincronario" data-reveal="symbolLibrary">20 sellos y 13 tonos</a><a class="button ghost small" href="#cristales">Piedras y cristales</a><a class="button ghost small" href="#atlas" data-reveal="cosmosGallery">Mirador celeste</a></div></div>
+ <details class="journey-fold"><summary><span><strong>Mirador celeste</strong><small>Fotografía real · constelaciones</small></span></summary><div class="section-head"><div><p class="eyebrow">MIRADOR CELESTE · FOTOGRAFÍA REAL</p><h2>Asómate al universo.</h2><p class="muted">Tres paisajes del telescopio espacial James Webb y un esquema de Orión. Toca cada uno para acercarte, conocer su origen y encontrar una pregunta propia.</p></div></div><div class="cosmos-grid" id="cosmosGallery"></div><div class="return-banner"><div class="mini-orb" aria-hidden="true"></div><div><p class="eyebrow">MAPA SIMBÓLICO DEL KIN 107</p><h3>Kin 107 · Mano Eléctrica Azul</h3><p>Conocimiento, servicio y realización. Un símbolo para recordar que las cosas pueden comenzar con un gesto.</p></div><a class="button ghost small" href="#sincronario" data-reveal="galaxyRoot">Explorar Kin 107</a></div></details>
+
+ <div class="journey-next"><a class="button ghost small" href="#umbral">← Volver a Hoy</a><a class="button ghost small" href="#custodia">Acerca de esta frecuencia →</a></div>
+</section>
+<section class="view" id="frecuencia" data-view="frecuencia" hidden>
+ <div class="page-heading"><p class="eyebrow">04 · PAUSA Y CREACIÓN · FRECUENCIA INTERIOR</p><h1>Habita este instante.</h1><p>Un refugio audiovisual de sonido ambiental, quietud, voz y creación. Tú eliges cómo usarlo.</p></div>
+ <div class="split-layout frequency-layout">
+  <div class="panel breath-panel">
+   <div class="breathing-visual"><div class="breath-ring"></div><div id="breathOrb" class="breath-orb"><span id="breathPhase">Aquí</span><small id="breathTime">2:00</small></div></div>
+   <h2>Un momento para respirar</h2><p class="muted">Respira cómodamente, sin forzar ni retener el aire. Si este ritmo no te sienta bien, detente y respira de forma natural.</p>
+   <div class="compact-form"><label>Duración<select id="breathDuration"><option value="60">1 minuto</option><option value="120" selected>2 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label><label>Ritmo<select id="breathPace"><option value="4,6">4 s / 6 s</option><option value="4,4">4 s / 4 s</option><option value="3,4">3 s / 4 s</option></select></label></div>
+   <div class="form-actions centered"><button class="button primary" id="breathStart">Comenzar</button><button class="button ghost" id="breathReset">Reiniciar</button></div>
+  </div>
+  <div class="right-stack">
+   <div class="panel"><p class="eyebrow">PAISAJE SONORO</p><h2>Escuchar el espacio</h2><p class="muted">Grabaciones reales de naturaleza, con textura y profundidad, disponibles en esta experiencia pública. El mar de Whidbey Island, gotas sobre hojas y brisa en un bosque.</p><div class="sound-grid"><button class="sound-choice" data-sound="ocean"><span>≈</span> Océano<small>Olas y espuma</small></button><button class="sound-choice" data-sound="rain"><span>⋰</span> Lluvia<small>Gotas y hojas</small></button><button class="sound-choice" data-sound="wind"><span>◌</span> Viento<small>Bosque y aves</small></button></div><div id="soundVisual" class="sound-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><label for="soundVolume">Volumen</label><input type="range" min="0" max="1" value="0.65" step=".01" id="soundVolume"><audio id="ambientPlayer" controls preload="none" loop hidden></audio><button class="button ghost small" id="soundStop">Silencio</button><p class="fineprint muted">En iPhone, si no suena, prueba los controles nativos, sube el volumen multimedia y abre la página directamente en Safari.</p><p class="muted" id="soundStatus" role="status">En silencio.</p><details class="sound-credits"><summary>Origen de los sonidos</summary><p class="fineprint muted">Océano y lluvia: SamsterBirdies; viento: Cinetony. Grabaciones reales, con licencia CC0 y fundido para bucle. <a href="https://freesound.org/people/SamsterBirdies/sounds/578524/" target="_blank" rel="noopener noreferrer">Océano</a> · <a href="https://freesound.org/people/SamsterBirdies/sounds/584272/" target="_blank" rel="noopener noreferrer">Lluvia</a> · <a href="https://freesound.org/people/Cinetony/sounds/575380/" target="_blank" rel="noopener noreferrer">Viento</a>.</p></details></div>
+  </div>
+ </div>
+<details class="journey-fold" ><summary><span><strong>Cuencos de cristal</strong><small>Tonos aislados originales · frecuencias</small></span></summary><div class="journey-fold-body"> <div class="panel bowl-panel" id="bowlRoot"></div></div></details><details class="journey-fold" ><summary><span><strong>El espacio de creación</strong><small>Mandala · carta simbólica</small></span></summary><div class="journey-fold-body"><div class="section-head"><div><p class="eyebrow">TRANSFORMAR EN ALGO NUEVO</p><h2>El espacio de creación</h2></div></div>
+ <div class="split-layout creation-layout">
+  <div class="panel"><h3>Mandala de luz</h3><p class="muted">Toca o dibuja sobre el círculo; tu gesto se refleja en sus simetrías.</p>
+   <canvas id="mandalaCanvas" width="600" height="600" aria-label="Lienzo de mandala. Usa el puntero o el botón Crear trazo."></canvas>
+   <div class="compact-form"><label>Color<select id="drawColor"><option value="#73ddff">Azul celeste</option><option value="#e7bc6d">Oro</option><option value="#e6ecff">Blanco lunar</option><option value="#f18f9b">Carmesí</option><option value="#bf98ff">Violeta</option></select></label><label>Simetría<select id="drawSym"><option>6</option><option selected>12</option><option>20</option></select></label></div>
+   <div class="wrap-actions"><button class="button ghost small" id="addStroke">Crear trazo</button><button class="button ghost small" id="undoStroke">Deshacer</button><button class="button ghost small" id="clearDrawing">Limpiar</button><button class="button primary small" id="saveDrawing">Descargar PNG</button></div>
+  </div>
+  <div class="panel"><h3>Una carta para reflexionar</h3><p id="drawnCard" class="oracle-title">Elige un símbolo</p><div id="drawnPrompt" class="muted">La carta es una pregunta, no una predicción.</div><div class="wrap-actions"><button class="button ghost small" id="drawCard">Extraer símbolo</button></div></div>
+ </div>
+</div></details> <div class="journey-next"><a class="button ghost small" href="#brujula">← Volver a la Brújula</a><a class="button primary small" href="#atlas">Explorar el Atlas simbólico →</a></div>
+</section>
+<section class="view" id="sincronario" data-view="sincronario" hidden>
+ <div class="page-heading"><p class="eyebrow">02 · EXPLORAR · SINCRONARIO</p><h1>Los ciclos del tiempo.</h1><p>Una lectura simbólica del sistema moderno Dreamspell, para explorar relaciones y preguntas.</p></div>
+ <div class="split-layout cycle-layout"><div class="panel"><h2>Espejo del día</h2><label for="kinDate">Fecha a explorar</label><div class="wrap-actions"><input type="date" id="kinDate" min="0001-01-01" max="9999-12-31"><button class="button ghost small" id="kinToday">Hoy</button></div><div id="kinResult" class="kin-result"></div></div><div class="panel"><h2>Sus 13 pasos</h2><p class="muted">La onda encantada que contiene el Kin seleccionado.</p><div id="waveGrid" class="wave-grid"></div><p id="waveName" class="muted"></p></div></div>
+ <div class="section-head journey-heading"><div><p class="eyebrow">PARA PROFUNDIZAR</p><h2>Explora a tu ritmo</h2><p class="muted">Despliega solo aquello que quieras consultar ahora.</p></div></div>
+ <div class="journey-quick"><a href="#cristales" class="button ghost small">Piedras y cristales <span aria-hidden="true">✦</span></a></div>
+<details class="journey-fold" ><summary><span><strong>Kin 107 y mapa galáctico</strong><small>Kin 107 · oráculo · onda · castillo · arquetipo · Psi Crono</small></span></summary><div class="journey-fold-body"> <div class="birth-panel panel"><div class="birth-mark">107<span>● ● ●</span></div><div><p class="eyebrow">KIN 107 · MANO ELÉCTRICA AZUL</p><h2>Mano Eléctrica Azul</h2><p>Mano: conocimiento, realización y sanación en sentido simbólico. Eléctrico: servicio y activación. Guía: Mono Azul, asociado a la magia y el juego. Onda 9 de Serpiente Roja (105–117), tercer día; Castillo Azul.</p><p class="gold">«La guía está en tu interior.»</p><button class="button ghost small" id="birthKin">Explorar Kin 107 en la matriz</button></div></div>
+ <div id="galaxyRoot" data-birth=""></div></div></details><details class="journey-fold" ><summary><span><strong>Plasmas, heptadas, chakras y mudras</strong><small>Ciclo de hoy y prácticas simbólicas</small></span></summary><div class="journey-fold-body"><section id="plasmaRoot" class="panel plasma-root" aria-label="Plasmas, heptadas, chakras y mudras"></section>
+</div></details><details class="journey-fold" ><summary><span><strong>Matriz Tzolk’in</strong><small>Los 260 kines · portales · columna mística</small></span></summary><div class="journey-fold-body"> <div class="panel matrix-panel"><div class="heading-row"><div><p class="eyebrow">MÓDULO ARMÓNICO · TELAR DE MAYA</p><h2>Tzolk’in · 13 columnas × 20 filas</h2><p class="muted">Los kines avanzan de arriba abajo: del Kin 1 al 20, después del 21 al 40. Cada fila corresponde a un sello; los tonos recorren las columnas. Toca una celda para explorarla.</p></div><button class="button ghost small" id="matrixCompact" aria-pressed="false">Ver mapa completo</button></div><div class="matrix-legend"><span><i class="matrix-key portal-key">✦</i> Portal de Activación Galáctica (52)</span><span><i class="matrix-key mystic-key"></i> Columna Mística (121–140)</span><span><i class="matrix-key today-key"></i> Kin de hoy</span><span><i class="matrix-key selection-key"></i> Seleccionado</span></div><p class="muted fineprint matrix-help">Desliza horizontalmente para ver los símbolos; «Ver mapa completo» conserva la geometría y muestra los 260 kines.</p><div class="matrix-scroll" tabindex="0" aria-label="Desplazar el módulo armónico"><div id="kinMatrix" class="kin-matrix" aria-label="Matriz de 260 Kin, 13 columnas por 20 filas"></div></div><div class="matrix-explainer"><div><h3>52 portales</h3><p>El patrón simétrico de portales forma el Telar de Maya en Dreamspell. El Kin 107 forma parte de este patrón.</p></div><div><h3>Columna mística</h3><p>La séptima columna reúne 20 kines sin portales, del 121 al 140. En su centro están el Kin 130 y el 131; el armónico 33 comprende 129–132.</p></div></div><p class="fineprint muted">Fuente: <a href="https://lawoftime.org/thirteenmoon/tutorial.html" target="_blank" rel="noopener noreferrer">módulo armónico de la Fundación para la Ley del Tiempo</a> · <a href="https://lawoftime.org/infobooth/sealsandtones.html" target="_blank" rel="noopener noreferrer">sellos y tonos</a>. Los significados corresponden a Dreamspell, no a fenómenos físicos demostrados.</p></div>
+</div></details><details class="journey-fold" ><summary><span><strong>Biblioteca de símbolos</strong><small>20 sellos y 13 tonos</small></span></summary><div class="journey-fold-body"> <div class="panel"><h2>Biblioteca de símbolos</h2><div class="wrap-actions"><button class="button ghost small active" id="showSeals">20 sellos</button><button class="button ghost small" id="showTones">13 tonos</button></div><div id="symbolLibrary" class="symbol-library"></div><p class="muted fineprint">Preguntas originales de reflexión inspiradas en Dreamspell, no afirmaciones sobre tu personalidad ni predicciones. La cuenta ceremonial maya Cholq'ij es una tradición viva y diferente. <a href="#custodia">Fuentes y método.</a></p></div>
+</div></details> <div class="journey-next"><a class="button ghost small" href="#umbral">← Volver a Hoy</a><a class="button primary small" href="#brujula">Continuar a la Brújula →</a></div>
+</section>
+<section class="view" id="cristales" data-view="cristales" hidden aria-labelledby="cristalesTitle">
+ <div class="page-heading crystals-heading"><p class="eyebrow"><span class="star-dot"></span> KIN 107 · MANO ELÉCTRICA AZUL</p><h1 id="cristalesTitle" tabindex="-1">Piedras y cristales.</h1><p>Cuatro compañeros simbólicos para volver a la escucha, la claridad y la acción consciente. Elige el que te inspire hoy.</p>
+ <div class="crystals-signature"><span class="crystals-kin">107</span><div><strong>Conocimiento · Realización · Servicio</strong><p class="muted">Una lectura personal inspirada en la Mano Eléctrica Azul del sistema moderno Dreamspell.</p></div></div></div>
+ <div class="crystals-grid">
+  <article class="crystal-card"><img src="./assets/crystals/lapislazuli.jpg" alt="Muestra mineral de lapislázuli" loading="lazy" decoding="async" width="900" height="603"><div class="crystal-copy"><p class="eyebrow">01 · EXPRESIÓN</p><h2>Lapislázuli</h2><p>El azul profundo nos invita a poner palabras a lo que sentimos y sabemos.</p><p class="crystal-question">¿Qué verdad sencilla puedo expresar hoy?</p></div></article>
+  <article class="crystal-card"><img src="./assets/crystals/labradorita.jpg" alt="Muestra mineral de labradorita" loading="lazy" decoding="async" width="810" height="598"><div class="crystal-copy"><p class="eyebrow">02 · TRANSICIÓN</p><h2>Labradorita</h2><p>Sus reflejos cambiantes sirven de metáfora para observar los ciclos y aceptar la transformación.</p><p class="crystal-question">¿Qué puedo mirar desde otro ángulo?</p></div></article>
+  <article class="crystal-card"><img src="./assets/crystals/calcedonia-azul.jpg" alt="Muestra mineral de calcedonia azul" loading="lazy" decoding="async" width="675" height="900"><div class="crystal-copy"><p class="eyebrow">03 · ESCUCHA</p><h2>Calcedonia azul</h2><p>Su tono suave nos recuerda la pausa y una escucha sin prisa, hacia dentro y hacia los demás.</p><p class="crystal-question">¿Qué merece mi atención antes de responder?</p></div></article>
+  <article class="crystal-card"><img src="./assets/crystals/cuarzo-transparente.jpg" alt="Muestra mineral de cuarzo transparente" loading="lazy" decoding="async" width="900" height="675"><div class="crystal-copy"><p class="eyebrow">04 · INTENCIÓN</p><h2>Cuarzo transparente</h2><p>La transparencia simboliza claridad: convertir una intención en un pequeño gesto de servicio.</p><p class="crystal-question">¿Qué acción concreta puedo realizar hoy?</p></div></article>
+ </div>
+ <div class="panel crystals-ritual"><span class="crystals-ritual-star" aria-hidden="true">✦</span><div><p class="eyebrow">UN MOMENTO PARA TI</p><h2>La piedra como recordatorio.</h2><p>Escoge una piedra, o simplemente contempla su imagen. Detente un instante, respira con naturalidad y elige una de las preguntas. Si lo deseas, elige una intención mental y vuelve a ella al terminar el día.</p><a class="button ghost small" href="#atlas">Ir al Atlas simbólico <span aria-hidden="true">→</span></a></div></div>
+ <p class="fineprint muted crystals-note">Estas asociaciones son interpretaciones simbólicas personales, no propiedades demostradas de los minerales ni enseñanzas históricas de los pueblos mayas. No se proponen efectos médicos o energéticos medibles.</p>
+ <details class="journey-fold crystals-credits"><summary><span><strong>Fotografías y créditos</strong><small>Imágenes minerales reales · licencias abiertas</small></span></summary><ul class="sources"><li><a href="https://commons.wikimedia.org/wiki/File:LapisLazuli.JPG" target="_blank" rel="noopener noreferrer">LapisLazuli.JPG</a> · Teravolt · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>. Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.</li><li><a href="https://commons.wikimedia.org/wiki/File:Labradorite.jpg" target="_blank" rel="noopener noreferrer">Labradorite.jpg</a> · Linnell · <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.</li><li><a href="https://commons.wikimedia.org/wiki/File:Blue_Chalcedony.jpg" target="_blank" rel="noopener noreferrer">Blue Chalcedony.jpg</a> · Jamieson Leto · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>. Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.</li><li><a href="https://commons.wikimedia.org/wiki/File:Bergkristall._Mandi%2C_Nord-Indien-8837.jpg" target="_blank" rel="noopener noreferrer">Bergkristall. Mandi, Nord-Indien-8837.jpg</a> · Raimond Spekking · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Redimensionada y convertida a JPEG; sin recoloración ni recorte visual.</li></ul></details>
+ <div class="journey-quick"><a href="#umbral" class="button ghost small">Volver a Inicio</a><a href="#sincronario" class="button ghost small">Volver a Ciclos</a></div>
+</section>
+<section class="view" id="custodia" data-view="custodia" hidden>
+ <div class="page-heading"><p class="eyebrow">ACERCA DE ESTA FRECUENCIA</p><h1>Un universo para explorar.</h1><p>Esta edición pública es una experiencia simbólica independiente.</p></div>
+ <div class="panel"><h2>Tu visita, sin registros.</h2><p>No se pide cuenta, clave, fecha natal, correo, documentos ni notas. No contiene recuerdos personales, no permite subir archivos y no se conecta a ninguna bóveda o servicio privado. Las elecciones y dibujos son temporales en esta página.</p></div>
+ <div class="panel"><h2>Apariencia</h2><label><input id="quietMode" type="checkbox"> Reducir efectos visuales</label><p class="muted">También se respeta la preferencia de movimiento reducido de tu dispositivo.</p></div>
+ <div class="panel"><h2>Fuentes y método</h2><p>Kin 107 es el motivo simbólico del proyecto, no una identidad personal. Dreamspell es una propuesta esotérica moderna distinta de los calendarios de las comunidades mayas actuales. Las propuestas no predicen acontecimientos ni ofrecen beneficios médicos.</p><ul class="sources"><li><a href="https://www.lawoftime.org/timeshipearth/bookofkin.html" target="_blank" rel="noopener noreferrer">Foundation for the Law of Time · Book of Kin</a></li><li><a href="https://maya.nmai.si.edu/calendar/calendar-system" target="_blank" rel="noopener noreferrer">Smithsonian · calendarios mayas</a></li><li><a href="https://lawoftime.org/lawoftime/fifth-force-oracle.html" target="_blank" rel="noopener noreferrer">Quinta fuerza · oráculo galáctico</a></li></ul></div>
+</section>
+</main>
+<footer><span>La Frecuencia 107</span><span>La guía está en tu interior.</span><button class="text-btn" data-open-help>Apoyo humano</button></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="cosmosDialog" class="cosmos-dialog" aria-label="Mirador celeste"><div class="dialog-header"><p class="eyebrow">MIRADOR CELESTE</p><button class="close" data-close="cosmosDialog" aria-label="Cerrar">×</button></div><div id="cosmosStage"></div></dialog>
+<dialog id="helpDialog"><div class="dialog-header"><h2>Un lugar para hacer una pausa.</h2><button class="close" data-close="helpDialog" aria-label="Cerrar">×</button></div><p>Si te sientes sobrepasado, no tienes que encontrar una respuesta ahora.</p><ol class="pause-steps"><li>Busca una postura o un lugar que te resulte cómodo y seguro.</li><li>Nota un detalle que puedas ver, oír o tocar a tu alrededor.</li><li>Si te ayuda, respira de forma natural, sin forzarte.</li><li>Considera hablar con una persona de confianza o con un profesional.</li></ol><div class="wrap-actions"><button class="button primary" data-go="frecuencia" data-close="helpDialog">Ir al refugio</button><button class="button ghost" data-close="helpDialog">Volver</button></div><details><summary>Si necesitas apoyo urgente en España</summary><p>Si aparecen pensamientos de suicidio o necesitas ayuda relacionada, llama al <a href="tel:024">024</a>, gratuito, confidencial y disponible 24 horas. Si existe peligro inmediato, llama al <a href="tel:112">112</a>. <a href="https://www.sanidad.gob.es/linea024/home.htm" target="_blank" rel="noopener noreferrer">Ministerio de Sanidad</a>. Esta aplicación no es un servicio de atención clínica ni de emergencia.</p></details></dialog>
+<script type="module" src="./public.module.js"></script>
+</body>
+</html>

@@ -380,3 +380,23 @@ body.quiet .hero-magic,body.quiet .living-orb{display:none}
  .nav.bottom-nav{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-width:100vw;margin:0;transform:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));box-sizing:border-box;padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
  .nav.bottom-nav a{min-width:0;width:100%}
 }
+
+/* Recorrido calmado, estructura de seis vistas: solo la profundidad que elijas. */
+.journey-portals{margin-bottom:20px}.inner-fold,.refuge-fold{margin:12px 0;padding:0;min-width:0}.inner-fold>.fold-body,.refuge-fold>.fold-body{padding:10px 12px}.inner-fold>.fold-body>.panel,.refuge-fold>.fold-body>.panel:last-child{margin-bottom:0}
+.inner-fold>summary,.refuge-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;min-height:64px}.inner-fold>summary::-webkit-details-marker,.refuge-fold>summary::-webkit-details-marker{display:none}
+.inner-fold>summary::after,.refuge-fold>summary::after{content:"＋";color:var(--gold);flex:none;font-size:1.3rem}.inner-fold[open]>summary::after,.refuge-fold[open]>summary::after{content:"−"}
+.inner-fold>summary strong,.inner-fold>summary small,.refuge-fold>summary strong,.refuge-fold>summary small{display:block}.inner-fold>summary small,.refuge-fold>summary small{color:var(--muted);font-size:.83rem;margin-top:3px;line-height:1.3}
+.refuge-fold .split{align-items:start;gap:12px}.refuge-fold .split>.panel{min-width:0}.map-shortcuts{justify-content:flex-end;margin-bottom:12px}.map-shortcuts>.button{flex:none}.natal-deep-grid{gap:4px}
+@media(max-width:660px){.inner-fold>.fold-body,.refuge-fold>.fold-body{padding:7px}.inner-fold>summary,.refuge-fold>summary{padding:13px;font-size:1rem}.inner-fold>summary small,.refuge-fold>summary small{font-size:.79rem}.map-shortcuts>.button{width:100%}}
+
+/* Match the effective F107 motion (galaxy.css/plasma.css), with family accent unchanged. */
+.hero{--mx:0px;--my:0px}
+.hero-art{animation:cosmic-breathe 24s ease-in-out infinite alternate;will-change:transform,filter}
+@keyframes cosmic-breathe{0%{transform:translate(var(--mx),var(--my)) scale(1.015);filter:saturate(1) brightness(.98)}100%{transform:translate(var(--mx),var(--my)) scale(1.105);filter:saturate(1.18) brightness(1.12)}}
+@keyframes magic-drift{0%{transform:translate(0,0) scale(.8);opacity:.5}100%{transform:translate(-23px,-31px) scale(1.4);opacity:.9}}
+@keyframes orb-glow{0%,100%{opacity:.42;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+.portal-art.art-compass i{animation:compass-rotation 18s linear infinite}.portal-art.art-compass b{animation:compass-rotation 21s linear infinite reverse}.portal-art.art-compass span{animation:orb-glow 4.2s ease-in-out infinite}@keyframes compass-rotation{to{transform:rotate(360deg)}}
+@media(max-width:660px){.hero-art{animation:mobile-cosmic 20s ease-in-out infinite alternate}}
+@keyframes mobile-cosmic{0%{transform:scale(1.01);filter:saturate(1)}100%{transform:scale(1.075);filter:saturate(1.2) brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){.hero-art,.hero-magic i,.orb-light,.orbit-ring,.portal-art *{animation:none!important;transform:none!important;will-change:auto;filter:none}}
+body.quiet .hero-art,body.quiet .hero-magic i,body.quiet .orb-light,body.quiet .orbit-ring,body.quiet .portal-art *{animation:none!important;will-change:auto;filter:none}
