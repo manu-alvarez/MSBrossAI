@@ -1,0 +1,14 @@
+/* Dream OS replica — optional audio selected by the listener. Never uploaded or fetched. */
+(function(){"use strict";
+const DB_NAME="dreamos-local-audio", MAX_BYTES=50*1024*1024;
+function request(mode,action){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error("local storage unavailable"));return}const open=indexedDB.open(DB_NAME,1);open.onupgradeneeded=()=>{open.result.createObjectStore("tracks")};open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result;let tx,req,result;try{tx=db.transaction("tracks",mode);req=action(tx.objectStore("tracks"));req.onsuccess=()=>{result=req.result};tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error)}}catch(e){db.close();reject(e)}}})}
+function valid(file,label=file?.name){return file instanceof Blob&&file.size>0&&file.size<=MAX_BYTES&&((file.type||"").startsWith("audio/")||/\.(mp3|wav|m4a|aac|ogg|flac|opus|webm)$/i.test(label||""))}
+function create(audio,notify=()=>{}){let url=null,name="",pending=null;const picker=document.createElement("input");picker.type="file";picker.accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.webm";picker.hidden=true;picker.setAttribute("aria-label","Seleccionar un archivo de audio local");document.body.appendChild(picker);
+function clearSource(){audio.pause();audio.removeAttribute("src");audio.load();if(url)URL.revokeObjectURL(url);url=null;name=""}
+function setSource(file,label){clearSource();url=URL.createObjectURL(file);audio.src=url;audio.preload="none";name=String(label||file.name||"Audio local").slice(0,120)}
+function choose(onSelected){pending=onSelected;picker.value="";picker.click()}
+picker.addEventListener("change",()=>{const file=picker.files&&picker.files[0];if(!file)return;if(!valid(file)){notify("Elige un archivo de audio válido de hasta 50 MB.");return}setSource(file,file.name);const cb=pending;pending=null;if(cb)cb();request("readwrite",s=>s.put({file,name},"active")).catch(()=>notify("Audio disponible en esta sesión; el dispositivo no pudo guardarlo."))});
+async function restore(onRestored){try{const rec=await request("readonly",s=>s.get("active"));if(rec&&valid(rec.file,rec.name)&&!url){setSource(rec.file,rec.name);if(onRestored)onRestored();}}catch{}return !!url}
+async function remove(onRemoved){clearSource();let removed=true;try{await request("readwrite",s=>s.delete("active"))}catch{removed=false}if(onRemoved)onRemoved();notify(removed?"Audio local eliminado de este navegador.":"Audio detenido; el navegador no confirmó borrar el archivo guardado.")}
+window.addEventListener("pagehide",event=>{if(!event.persisted){if(url)URL.revokeObjectURL(url);url=null}});return {get ready(){return !!url},get name(){return name},choose,restore,remove};}
+window.DreamOSLocalMusic={create};})();

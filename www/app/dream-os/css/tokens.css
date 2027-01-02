@@ -1,0 +1,94 @@
+/* DreamOS tokens — Paleta Cósmica & Ethereal Glassmorphism */
+:root {
+  color-scheme: dark;
+  
+  /* Noche índigo: el violeta y el orquídea son las luces dominantes;
+     turquesa para interacción y oro lunar para símbolos y mensajes. */
+  --space-void: #020208;
+  --space-bg: #070711;
+  --space-dark: #0a0a17;
+  --space-surface: rgba(9, 9, 23, .95);
+  --space-surface-hover: rgba(24, 17, 47, .96);
+  --space-surface-active: rgba(53, 26, 107, .96);
+  --glass-bg: rgba(9, 9, 23, .95);
+  --glass-bg-subtle: rgba(238, 231, 255, .055);
+  --glass-bg-pill: rgba(211, 190, 255, .09);
+  --glass-border: rgba(163, 128, 255, .56);
+  --glass-border-hover: rgba(222, 169, 255, .78);
+  --glass-border-glow: rgba(201, 70, 255, .58);
+  --glass-blur: blur(20px) saturate(180%);
+  --neon-magenta: #ed64ff;
+  --neon-pink: #fb83e8;
+  --neon-purple: #bf9aff;
+  --neon-violet: #9c68ff;
+  --neon-cyan: #66f7ee;
+  --gold: #ffe0a6;
+  --gold-warm: #ffd58a;
+  --gold-glow: rgba(255, 201, 119, .55);
+  --magenta-glow: rgba(201, 70, 255, .60);
+  --dream-primary: linear-gradient(108deg,#3920a3 0%,#6819bd 54%,#981a8c 100%);
+  --dream-surface: linear-gradient(145deg,#100d22 0%,#080913 48%,#100c20 100%);
+  --dream-input: #05050e;
+  --dream-edge: #a68aff;
+  --dream-glow: 0 0 9px #ce69ffb0,0 0 28px #8c40f15c,inset 0 1px 0 #f6d5ff9c;
+  --text: #fcfaff;
+  --text-cream: #fff5e3;
+  --text-muted: #d7d1ef;
+  --text-dim: #b0acd6;
+  --accent: #ed64ff;
+  --accent-ink: #ffffff;
+
+  /* Tipografía */
+  --font-display: "Fraunces", "Cinzel", Georgia, serif;
+  --font-ui: "Manrope", system-ui, -apple-system, sans-serif;
+  
+  /* Radios & Sombras */
+  --radius-pill: 9999px;
+  --radius-card: 22px;
+  --radius-panel: 24px;
+  --radius-sm: 14px;
+  --shadow-glass: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  --shadow-neon: 0 0 18px rgba(201, 70, 255, .65), 0 0 42px rgba(116, 62, 255, .30);
+  
+  /* Animaciones */
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --dur-fast: .18s;
+  --dur-med: .4s;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --neon-magenta: #d946ef; --neon-pink: #ff4ecd;
+  --neon-purple: #a855f7; --neon-violet: #8b5cf6;
+  --neon-cyan: #38bdf8; --gold: #f4d068; --accent: #d946ef;
+  --space-void: #f3f0fa;
+  --space-bg: #f8f6fc;
+  --space-surface: rgba(255, 255, 255, 0.68);
+  --space-surface-hover: rgba(255, 255, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(140, 100, 220, 0.18);
+  --text: #171126;
+  --text-cream: #171126;
+  --text-muted: #5d5377;
+  --text-dim: #8b80a6;
+  --shadow-glass: 0 16px 36px rgba(45, 30, 80, 0.12);
+}
+
+/* 4.0.5 — Nocturno de neón: una órbita de luz, no un fondo fluorescente.
+   La variable tipada interpola el ángulo sin cubrir el contenido. */
+@property --orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 25deg;
+}
+:root {
+  --orbit-static: linear-gradient(135deg,#a95aff 0%,#5936a8 28%,#2edcd7 56%,#f35cff 83%,#a95aff);
+  --orbit-shadow: 0 16px 54px #000b,0 0 12px #9d54f794,0 0 30px #6f38d84f;
+}
+:where(.consult,.primary,.btn-hero-primary), .astrolabe::after {
+  --orbit-trail: conic-gradient(from var(--orbit-angle,25deg),
+    #9862ed 0deg,#633caa 42deg,#4c4295 112deg,#55e5df 155deg,
+    #5985ff 176deg,#7841d8 221deg,#f65aff 287deg,#fff1ff 308deg,
+    #f277fa 326deg,#9862ed 360deg);
+}
+@keyframes dream-neon-orbit { from { --orbit-angle:25deg; } to { --orbit-angle:385deg; } }
