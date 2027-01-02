@@ -1,3 +1,4 @@
+import {mountPersonalMusic} from "./personal-music.module.js";
 import {mountGalaxy} from "./galaxy.module.js";
 import {mountPlasmas} from "./plasma.module.js";
 import {mountCosmos} from "./cosmos.module.js";
@@ -7,7 +8,7 @@ import {toneGlyph} from "./tone.module.js";
 import {personalDaily} from "./daily-reflection.module.js";
 import {SEALS,TONES,MOODS,NEEDS,STEPS,QUESTIONS,localISO,kinNumber,kinInfo,dailyQuestion} from "./core.module.js";
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)],on=(id,event,fn)=>$(id).addEventListener(event,fn),node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
-let state={quiet:false},bowlControl=null,plasmaControl=null;
+let state={quiet:false},bowlControl=null,plasmaControl=null,publicMusic=null;
 let toastTimer;
 function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3800)}
 const views=["umbral","brujula","atlas","frecuencia","sincronario","cristales","custodia"];
@@ -86,7 +87,7 @@ on("breathReset","click",resetBreathing);on("breathDuration","change",resetBreat
 const ambient=$("ambientPlayer"),soundNames={ocean:"Océano · olas de Whidbey Island",rain:"Lluvia · gotas entre hojas",wind:"Viento · bosque y aves"};
 let noisemode="",soundGeneration=0;
 function soundState(label){$("soundStatus").textContent=label;$("soundVisual").classList.toggle("playing",!ambient.paused&&!!noisemode);$$("[data-sound]").forEach(b=>{const active=b.dataset.sound===noisemode&&!ambient.paused;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))})}
-function startSound(mode){
+function startSound(mode){publicMusic?.pause();
  bowlControl?.stop();
  const generation=++soundGeneration;noisemode=mode;ambient.pause();ambient.src=new URL(`./assets/sound/${mode}.mp3`,location.href).href;ambient.hidden=false;ambient.volume=Number($("soundVolume").value);soundState("Preparando "+soundNames[mode]+"…");
  // Call play directly within click handler, before any async task consumes Safari user activation.
@@ -155,7 +156,11 @@ const reflect=()=>toast("Puedes contemplar esta pregunta a tu ritmo. Esta edici�
 const galaxy=mountGalaxy($("galaxyRoot"),{onReflect:reflect,onExplore:n=>{selectKin(n,"MAPA GALÁCTICO");$("kinResult").scrollIntoView({block:"nearest",behavior:state.quiet||prefersReduced.matches?"instant":"smooth"})}});
 mountCosmos($("cosmosGallery"),{onReflect:reflect});
 plasmaControl=mountPlasmas($("plasmaRoot"),{getBirth:()=>"",onReflect:reflect});
-bowlControl=mountBowls($("bowlRoot"),{onPlay:stopSound});
+bowlControl=mountBowls($("bowlRoot"),{onPlay:()=>{stopSound();publicMusic?.pause()}});
+publicMusic=mountPersonalMusic({audio:$("publicMusicPlayer"),input:$("publicMusicFile"),volume:$("publicMusicVolume"),play:$("publicMusicPlay"),stop:$("publicMusicStop"),remember:$("publicMusicRemember"),forget:$("publicMusicForget"),status:$("publicMusicStatus"),toggle:$("publicMusicToggle"),onPick:()=>revealSection("publicMusicPanel","frecuencia"),onNotice:toast});
+void publicMusic.setScope("device");
+$("publicMusicPlayer").addEventListener("playing",()=>{stopSound();bowlControl?.stop()});
+window.addEventListener("pagehide",e=>{publicMusic?.pause();if(!e.persisted)publicMusic?.dispose()});
 on("explorePlasma","click",()=>revealSection("plasmaRoot","sincronario"));
-document.addEventListener("visibilitychange",()=>{if(document.hidden){stopSound();bowlControl?.stop();pauseBreathing()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopSound();bowlControl?.stop();pauseBreathing();publicMusic?.pause()}});
 showView();
