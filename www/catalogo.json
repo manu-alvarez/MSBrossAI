@@ -21,7 +21,7 @@
           "Revisión IA"
         ],
         "category": "IA y agentes",
-        "status": "Constructor local + IA estructurada",
+        "status": "Constructor local + IA Free compartida",
         "secondary": "#ffca46",
         "paletteVerified": true,
         "stage": "local"
@@ -36,7 +36,7 @@
       "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
+      "verification": "La IA propone ADN JSON validado y editable; se aplica únicamente al confirmar. Exportación local conservada. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -56,7 +56,7 @@
           "Exportación"
         ],
         "category": "IA y agentes",
-        "status": "Editor + construcción con IA",
+        "status": "Editor + IA Free compartida",
         "secondary": "#818cf8",
         "paletteVerified": true,
         "stage": "pending",
@@ -73,7 +73,7 @@
       "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con proveedor gratuito o propio. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
+      "verification": "La IA genera cuatro campos validados de agente, sin alterar herramientas, memoria ni conexiones. Prueba textual con Gateway Free compartido o proveedor propio. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -95,7 +95,7 @@
           "Ollama configurable"
         ],
         "category": "IA y agentes",
-        "status": "Editor original + IA pública y Ollama",
+        "status": "Editor original + Gateway Free y Ollama",
         "secondary": "#d946ef",
         "paletteVerified": true,
         "stage": "pending",
@@ -114,7 +114,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Editor, preview y exportación conservados; IA pública y OpenRouter Free opcionales y Ollama configurable. Build verificado; conexión real a Ollama depende de tu servidor. Nominalia es el acceso principal; Pages queda como respaldo.",
+      "verification": "Editor, preview y exportación conservados; Gateway Free compartido, OpenRouter Free opcional y Ollama configurable. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Build verificado; conexión real a Ollama depende de tu servidor. Nominalia es el acceso principal; Pages queda como respaldo.",
       "launch_label": "ABRIR CONFIGURACIÓN"
     },
     {
@@ -160,17 +160,17 @@
         "name": "IAProd OS",
         "badge": "IA OS",
         "accent": "#3b82f6",
-        "desc": "IAProd OS original: orbe y Core, IA, sesión personal, voz y OpenDive.",
+        "desc": "IAProd OS original: orbe y Core, IA Free compartida, OpenDive y herramientas conectables.",
         "tech": [
           "Orbe original",
-          "Conversación IA",
-          "Dictado y lectura",
-          "Visión",
-          "Repositorios",
-          "Plan de desarrollo"
+          "IA Free y BYOK",
+          "Voz WebRTC y dictado",
+          "Visión local",
+          "Búsqueda y conectores",
+          "Diagnóstico voluntario"
         ],
         "category": "IA y agentes",
-        "status": "Core original · diagnóstico titular",
+        "status": "Orbe, chat, voz WebRTC y herramientas",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
@@ -179,16 +179,16 @@
       "alternative": "https://manuelalvarez.dev/iaprod-os/",
       "features": [
         "Orbe original",
-        "Conversación IA",
-        "Dictado y lectura",
-        "Visión",
-        "Repositorios",
-        "Plan de desarrollo"
+        "IA Free y BYOK",
+        "Voz WebRTC y dictado",
+        "Visión local",
+        "Búsqueda y conectores",
+        "Diagnóstico voluntario"
       ],
       "repo": "https://github.com/manu-alvarez/IAPutaOS",
       "version": "738061a",
       "existing": false,
-      "verification": "Orbe y paneles originales; Core consulta el estado real de servicios. Bridge Gateway personal mediante sesión autorizada, acceso OpenDive y diagnóstico tipado de Mac/VPS reservado al titular. Cámara y pantalla local por acción explícita; no se suben a IA en tiempo real. Dictado y lectura según navegador. Control remoto, terminal arbitraria, correo y WebRTC siguen pendientes. No se afirma inferencia real del Gateway desde este panel.",
+      "verification": "Orbe y chat originales; Core consulta el estado de servicios. IA Free compartida y BYOK; búsqueda web activa y OpenDive integrado. Voz WebRTC verificada en msbross.me, con dictado y lectura según navegador. Microsoft Outlook, OneDrive y Calendario preparados para consentimiento individual. Diagnóstico de dispositivos requiere vinculación voluntaria; no es control remoto completo ni terminal arbitraria. Cámara y pantalla local por acción explícita; no se envían automáticamente.",
       "launch_label": "ABRIR APLICACIÓN MSB"
     },
     {
@@ -202,15 +202,15 @@
         "accent": "#f43f5e",
         "desc": "Asistente original orientado a documentos, RAG local e investigación con fuentes.",
         "tech": [
-          "Chat IA",
+          "IA Free y BYOK",
           "PDF y DOCX",
           "Historial local",
           "Dictado y lectura",
-          "Markdown",
-          "Código"
+          "Búsqueda con fuentes",
+          "Markdown y código"
         ],
         "category": "IA y agentes",
-        "status": "Documentos · RAG local e investigación",
+        "status": "Investigación documental · IA Free y búsqueda",
         "secondary": "#8b5cf6",
         "paletteVerified": true,
         "stage": "partial"
@@ -218,17 +218,17 @@
       "target": "https://msbross.me/app/jartosdto/",
       "alternative": null,
       "features": [
-        "Chat IA",
+        "IA Free y BYOK",
         "PDF y DOCX",
         "Historial local",
         "Dictado y lectura",
-        "Markdown",
-        "Código"
+        "Búsqueda con fuentes",
+        "Markdown y código"
       ],
       "repo": null,
       "version": "90d4993",
       "existing": true,
-      "verification": "Interfaz original unificada: documentos PDF/DOCX/texto, fragmentos revisables, historial y biblioteca local; RAG local y búsqueda opcional preparada, condicionada al backend autorizado. Selector de tres agentes OpenBot y perfil WOLF por sesión personal, sin compartir archivos automáticamente. Dictado/lectura según navegador. No se afirma búsqueda real activa hasta verificar servicio.",
+      "verification": "Interfaz original unificada orientada a documentos PDF/DOCX/texto, fragmentos revisables, historial y biblioteca local, RAG local y búsqueda web con fuentes. IA Free compartida y BYOK; búsqueda Tavily disponible según estado y cuota. Agentes y herramientas asociados se usan por acción explícita y no comparten archivos automáticamente. Dictado y lectura según navegador.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -275,14 +275,14 @@
         "name": "MSB Free Gateway",
         "badge": "INFRAESTRUCTURA",
         "accent": "#64748b",
-        "desc": "30 rutas de conversación: 26 cloud y 4 locales; acceso personal.",
+        "desc": "Gateway de IA Free: 40 rutas del catálogo propietario, 11 rutas compartidas y 2 modelos Workers AI independientes.",
         "tech": [
-          "Catálogo de modelos",
-          "Fallback",
-          "Acceso autenticado"
+          "Catálogo de rutas",
+          "Fallback gratuito",
+          "Panel propietario"
         ],
         "category": "Infraestructura y servicios",
-        "status": "30 rutas chat · acceso personal",
+        "status": "40 rutas internas · 11 compartidas Free",
         "secondary": "#94a3b8",
         "paletteVerified": false,
         "stage": "protected"
@@ -290,14 +290,14 @@
       "target": "/acceso/index.php?app=msb-free-gateway",
       "alternative": null,
       "features": [
-        "26 rutas cloud",
-        "4 rutas locales y rotación",
-        "Recursos de búsqueda separados"
+        "Catálogo de rutas",
+        "Fallback gratuito",
+        "Panel propietario"
       ],
       "repo": null,
       "version": null,
       "existing": false,
-      "verification": "Gateway privado verificado: 30 rutas chat (26 cloud, 4 locales), siete proveedores cloud y dos locales. Las siete capacidades especializadas Groq están pausadas sin plan Free acreditado. Exa, Tavily y TinyFish son recursos separados; no cuentan como modelos. Cuotas por proveedor y acceso autenticado.",
+      "verification": "Catálogo propietario de 40 rutas conservado; 11 rutas Free compartidas verificadas en 19 ámbitos (incluida la voz), más 2 modelos Workers AI independientes. Las rutas pueden incluir distintos endpoints del mismo modelo; los alias de estrategia y recursos de búsqueda no son modelos. Cuotas y selección de proveedor según disponibilidad; Groq sigue pausado sin plan Free acreditado. El acceso a las apps públicas no requiere la sesión del panel propietario.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -309,14 +309,14 @@
         "name": "MSBross Chat UI",
         "badge": "ASSISTANT",
         "accent": "#4fc3f7",
-        "desc": "Chat conversacional con IA gratuita, adjuntos, voz y agentes asociados.",
+        "desc": "Chat de conversación general, prototipos y apoyo con IA Free, adjuntos locales, voz según navegador y agentes asociados.",
         "tech": [
-          "Llama 3.3 70B",
+          "IA Free y BYOK",
           "Historial local",
-          "Workers AI Free"
+          "Búsqueda web"
         ],
         "category": "IA y agentes",
-        "status": "Chat conversacional · herramientas opcionales",
+        "status": "Chat conversacional · IA Free y búsqueda",
         "secondary": "#ffd700",
         "paletteVerified": true,
         "stage": "partial"
@@ -324,14 +324,14 @@
       "target": "https://msbross.me/app/msbross-chat/",
       "alternative": "https://manuelalvarez.dev/msbross-chat/",
       "features": [
-        "Llama 3.3 70B",
+        "IA Free y BYOK",
         "Historial local",
-        "Workers AI Free"
+        "Búsqueda web"
       ],
       "repo": null,
       "version": "40f42e5",
       "existing": true,
-      "verification": "Interfaz original con conversación textual, adjuntos locales, dictado y lectura según navegador, chat Free y protección antiabuso. Selector de tres agentes OpenBot y WOLF mediante sesión personal; envío bajo confirmación, sin compartir historial o archivos automáticamente. Búsqueda opcional preparada, condicionada al backend autorizado; no se afirma activa.",
+      "verification": "Chat conversacional original para conversación general, prototipos y agentes asociados. IA Free compartida y BYOK, búsqueda web activa, adjuntos e historial locales y protección antiabuso. Dictado y lectura según navegador. Las cuentas y herramientas conectables requieren consentimiento propio; no se comparte historial ni archivos automáticamente.",
       "launch_label": "ABRIR CHAT"
     },
     {
@@ -351,7 +351,7 @@
           "Ollama configurable"
         ],
         "category": "IA y agentes",
-        "status": "Orquestador original + Ollama",
+        "status": "Orquestador original + Gateway Free y Ollama",
         "secondary": "#534bae",
         "paletteVerified": true,
         "stage": "demo",
@@ -368,7 +368,7 @@
       "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "Research y Drafting pueden utilizar el Ollama elegido de manera explícita; Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
+      "verification": "Research y Drafting pueden utilizar el Gateway Free compartido o el Ollama elegido. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Supervisor estructural y revisión humana conservados. No se simulan fuentes, despliegues ni ejecuciones externas. Build y pruebas simuladas verificados. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -427,7 +427,7 @@
           "IA de apoyo"
         ],
         "category": "IA y agentes",
-        "status": "Compilador local + Mermaid + IA",
+        "status": "Compilador local + Mermaid + Gateway Free",
         "secondary": "#1e293b",
         "paletteVerified": true,
         "stage": "demo",
@@ -445,7 +445,7 @@
       "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB ed6a9c1e · build Nominalia 19.1",
       "existing": false,
-      "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA pública cuando se solicita. No declara ejecución externa. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
+      "verification": "Recuperados diagramas Mermaid y exportación MMD con fallback a tarjetas; plan JSON/Markdown editable e IA Free compartida cuando se solicita. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. No declara ejecución externa. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -532,7 +532,7 @@
           "Repositorio propio"
         ],
         "category": "IA y agentes",
-        "status": "Compilador local + IA estructurada",
+        "status": "Compilador local + IA Free estructurada",
         "secondary": "#ff00ff",
         "paletteVerified": true,
         "stage": "local"
@@ -547,7 +547,7 @@
       "repo": "PromptCombo",
       "version": "2.4.1 · e96fbd6 · Nominalia 20",
       "existing": false,
-      "verification": "Refina objetivos, restricciones y criterios; mejora de prompts en bloques editables, JSON validado y original preservado. Motor local offline intacto. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
+      "verification": "Refina objetivos, restricciones y criterios; mejora de prompts en bloques editables, JSON validado y original preservado. Motor local offline intacto. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -568,7 +568,7 @@
           "Modelos opcionales"
         ],
         "category": "IA y agentes",
-        "status": "Compilador original · nuevo diseño neón",
+        "status": "Compilador original · neón e IA Free",
         "secondary": "#a855f7",
         "paletteVerified": true,
         "stage": "local",
@@ -586,7 +586,7 @@
       "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB 26ce12ce",
       "existing": false,
-      "verification": "Compilador y biblioteca locales intactos, diseño original actualizado con neón y adaptación escritorio/móvil. IA pública gratuita, Ollama y OpenRouter Free configurables, DeepSeek personal si está vinculado. El resultado Maestro se guarda en la biblioteca cuando se solicita. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
+      "verification": "Compilador y biblioteca locales intactos, diseño original actualizado con neón y adaptación escritorio/móvil. Gateway Free compartido, Ollama y OpenRouter Free configurables. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. El resultado Maestro se guarda en la biblioteca cuando se solicita. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios.",
       "launch_label": "ABRIR COMPILADOR"
     },
     {
@@ -605,7 +605,7 @@
           "Documentación"
         ],
         "category": "IA y agentes",
-        "status": "Wizard local + IA opcional",
+        "status": "Wizard local + Gateway Free opcional",
         "secondary": "#e7b15a",
         "paletteVerified": true,
         "stage": "local"
@@ -620,7 +620,7 @@
       "repo": "Agent-Sr-Smith",
       "version": "5fb96e2 · Nominalia 20",
       "existing": false,
-      "verification": "Generación de configuración y artefactos; asesoría pública gratuita o proveedor propio de coste cero, sin fingir ejecución de agentes remotos. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
+      "verification": "Generación de configuración y artefactos; asesoría pública mediante Gateway Free compartido o proveedor propio de coste cero, sin fingir ejecución de agentes remotos. Copia de la versión original; GitHub Pages permanece disponible. Los datos locales del navegador son independientes entre dominios.",
       "launch_label": "ABRIR HERRAMIENTA"
     },
     {
@@ -677,7 +677,7 @@
           "Modelos opcionales"
         ],
         "category": "IA y agentes",
-        "status": "Traductor original + modelos opcionales",
+        "status": "Traductor original + Gateway Free",
         "secondary": "#00ffff",
         "paletteVerified": true,
         "stage": "partial"
@@ -696,7 +696,7 @@
       "repo": null,
       "version": null,
       "existing": true,
-      "verification": "Interfaz, documentos, OCR, voz y exportación conservados. IA pública gratuita, Ollama, OpenRouter Free y sesión personal vinculada; historial registra proveedor real. Build y controles comprobados, conectividad de Ollama depende de tu servidor. Nominalia es el acceso principal; Pages queda como respaldo.",
+      "verification": "Interfaz, documentos, OCR, voz y exportación conservados. Gateway Free compartido, Ollama y OpenRouter Free configurables. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. El historial registra proveedor real. Build y controles comprobados, conectividad de Ollama depende de tu servidor. Nominalia es el acceso principal; Pages queda como respaldo.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -715,7 +715,7 @@
           "IA estructurada"
         ],
         "category": "IA y agentes",
-        "status": "Contratos validados + generación IA",
+        "status": "Contratos validados + generación Free",
         "secondary": "#22d3ee",
         "paletteVerified": true,
         "stage": "demo",
@@ -731,7 +731,7 @@
       "repo": "https://github.com/manu-alvarez/MSB",
       "version": "MSB 8ed0405 · respaldo portátil UIEP · Nominalia 20",
       "existing": false,
-      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos. UIEP conserva el editor original y permite exportar/importar el respaldo JSON guiado, validado antes de reemplazar datos. No hay sincronización automática.",
+      "verification": "Constructor guiado, grafo, ciclos, exportación JSON y ZIP. IA propone entradas Agent/ToolCollection validadas por motor P14 real; descarga del contrato. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Copia del original MSB; GitHub Pages se conserva. Los datos del navegador son independientes entre dominios. La copia no importa automáticamente el respaldo guiado de Pages. Adaptación de extensión de módulos a .module.js para compatibilidad MIME de Nginx; código y Pages originales intactos. UIEP conserva el editor original y permite exportar/importar el respaldo JSON guiado, validado antes de reemplazar datos. No hay sincronización automática.",
       "launch_label": "ABRIR DEMOSTRACIÓN"
     },
     {
@@ -787,7 +787,7 @@
           "Datos de práctica"
         ],
         "category": "Formación y productividad",
-        "status": "Curso local + tutor IA gratuita",
+        "status": "Curso local + tutor Gateway Free",
         "secondary": "#00ff88",
         "paletteVerified": true,
         "stage": "local",
@@ -806,7 +806,7 @@
       "repo": "https://github.com/manu-alvarez/MSBrossAI",
       "version": null,
       "existing": true,
-      "verification": "Doce módulos y ejercicios locales; tutor gratuito bajo consentimiento y verificación, además del soporte de proveedor propio. La disponibilidad depende de la cuota.",
+      "verification": "Doce módulos y ejercicios locales; tutor Gateway Free bajo consentimiento y verificación, además del soporte de proveedor propio. La disponibilidad depende de la cuota.",
       "launch_label": "ABRIR CURSO"
     },
     {
@@ -966,7 +966,7 @@
           "Noctario"
         ],
         "category": "Mística y bienestar",
-        "status": "v4.0.6 · experiencia onírica",
+        "status": "Experiencia onírica",
         "secondary": "#66f7ee",
         "paletteVerified": true,
         "stage": "verified"
@@ -1000,7 +1000,7 @@
           "Bóveda autenticada"
         ],
         "category": "Mística y bienestar",
-        "status": "v1.4.2 · acceso personal",
+        "status": "Sincronario y biblioteca personal",
         "secondary": "#83e1f8",
         "paletteVerified": true,
         "stage": "protected"
@@ -1140,7 +1140,7 @@
           "Arquetipos"
         ],
         "category": "Mística y bienestar",
-        "status": "Calendario sincronizado + 4 lecturas IA",
+        "status": "Calendario sincronizado + 4 lecturas Free",
         "secondary": "#00c8ff",
         "paletteVerified": true,
         "stage": "local"
@@ -1159,7 +1159,7 @@
       "repo": "TuEnergiaMaya",
       "version": null,
       "existing": true,
-      "verification": "Motor de calendario sin cambios; oráculo, observatorio, astrología y arquetipos vuelven a tener ampliación IA bajo demanda, repertorio local y sesión personal conservados. Observatorio no inventa biografías. App Android de Google Play independiente e intacta. Nominalia principal; GitHub Pages de respaldo.",
+      "verification": "Motor de calendario sin cambios; oráculo, observatorio, astrología y arquetipos vuelven a tener ampliación IA mediante Gateway Free bajo demanda y repertorio local conservado. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Observatorio no inventa biografías. App Android de Google Play independiente e intacta. Nominalia principal; GitHub Pages de respaldo.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1325,7 +1325,7 @@
           "Mezcla e IA"
         ],
         "category": "Arte, música y diseño",
-        "status": "v1.10.0 · estudio musical",
+        "status": "Estudio musical",
         "secondary": "#fe0369",
         "paletteVerified": true,
         "stage": "verified"
@@ -1340,7 +1340,7 @@
       "repo": "FoZ-SoundPro",
       "version": "1.10.0",
       "existing": true,
-      "verification": "FoZ SoundPro 1.10.0 original: controles individuales por loop, mezcla adaptable, demo integrada editable, exportación WAV, recuperación de proyecto y 129 muestras CC0 documentadas. El original Pages se conserva.",
+      "verification": "FoZ SoundPro original: controles individuales por loop, mezcla adaptable, demo integrada editable, exportación WAV, recuperación de proyecto y 129 muestras CC0 documentadas. El original Pages se conserva.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1579,7 +1579,7 @@
           "IA de apoyo"
         ],
         "category": "Negocio y gestión",
-        "status": "Original Next.js + catálogo + IA",
+        "status": "Original Next.js + catálogo + Gateway Free",
         "secondary": "#955be3",
         "paletteVerified": true,
         "stage": "partial",
@@ -1598,7 +1598,7 @@
       "repo": "https://github.com/manu-alvarez/L-Essence",
       "version": "Recuperación 2026.12.29",
       "existing": true,
-      "verification": "Fuente original versionada en repo L-Essence, diseño Three.js de 5.000 partículas y animación, búsqueda EAN/nombre, escáner, favoritos y consulta IA opcional. Next.js y recursos verificados, búsqueda con fixture; las notas desconocidas no se inventan.",
+      "verification": "Fuente original versionada en repo L-Essence, diseño Three.js de 5.000 partículas y animación, búsqueda EAN/nombre, escáner, favoritos y consulta opcional al Gateway Free. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Next.js y recursos verificados, búsqueda con fixture; las notas desconocidas no se inventan.",
       "launch_label": "ABRIR L’ESSENCE"
     },
     {
@@ -1620,7 +1620,7 @@
           "Ayuda IA"
         ],
         "category": "Negocio y gestión",
-        "status": "Espacio local original + copia opcional",
+        "status": "Gestión local + copia opcional + IA Free",
         "secondary": "#fd9958",
         "paletteVerified": true,
         "stage": "local",
@@ -1639,7 +1639,7 @@
       "repo": null,
       "version": "4bb8938",
       "existing": true,
-      "verification": "Espacio local: inventario, checklists, caducidades, turnos, incidencias, indicadores y CRUD. Conserva datos del navegador, copia sincronizada voluntaria e IA opcional. Base de producción no conectada a esta web y sin cambios; requiere asociación verificada para gestión remota.",
+      "verification": "Espacio local: inventario, checklists, caducidades, turnos, incidencias, indicadores y CRUD. Conserva datos del navegador, copia sincronizada voluntaria e IA Free opcional para texto genérico. Gateway Free compartido: rutas disponibles según estado, consentimiento y cuota. Base de producción no conectada a esta web y sin cambios; requiere asociación verificada para gestión remota.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
@@ -1696,7 +1696,7 @@
         "accent": "#00f7e5",
         "desc": "Herramientas logísticas, fuentes oficiales, IA texto/imágenes y búsqueda Tavily.",
         "tech": [
-          "Análisis IA",
+          "Consultas conceptuales IA",
           "Comparación de tarifas",
           "Calculadora CBM",
           "Contenedor",
@@ -1704,7 +1704,7 @@
           "Búsqueda y documentación"
         ],
         "category": "Negocio y gestión",
-        "status": "Logística · fuentes y seguimiento",
+        "status": "Logística · Gateway Free y fuentes oficiales",
         "secondary": "#87fff3",
         "paletteVerified": true,
         "stage": "partial"
@@ -1712,7 +1712,7 @@
       "target": "https://msbross.me/app/logisearch/",
       "alternative": "https://manuelalvarez.dev/logisearch/",
       "features": [
-        "Análisis IA",
+        "Consultas conceptuales IA",
         "Comparación de tarifas",
         "Calculadora CBM",
         "Contenedor",
@@ -1722,7 +1722,7 @@
       "repo": "LogiSearch",
       "version": "5d1462e",
       "existing": true,
-      "verification": "Original Focus 8: navegación por flujos, cálculo local CBM/peso volumétrico/facturable, BIC ISO6346 y consultas aduana oficiales. Visor oficial en directo del Puerto de Barcelona y CSV oficial importable/filtrable localmente, enlaces oficiales de transportistas y tráfico marítimo. Integración API del puerto no activa; no se promete GPS ni seguimiento global en directo. Router personal condicionado, Flux/SANA Classic independiente, síntesis con fuentes.",
+      "verification": "Original Focus 8: navegación por flujos, cálculo local CBM/peso volumétrico/facturable, BIC ISO6346 y consultas aduana oficiales. Visor oficial en directo del Puerto de Barcelona y CSV oficial importable/filtrable localmente, enlaces oficiales de transportistas y tráfico marítimo. Integración API del puerto no activa; no se promete GPS ni seguimiento global en directo. Gateway Free compartido activo para consultas conceptuales: 11 rutas elegibles verificadas por estado. Flux/SANA Classic y búsqueda Tavily independientes; las consultas conceptuales no sustituyen datos reales ni seguimiento.",
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
