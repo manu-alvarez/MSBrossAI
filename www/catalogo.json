@@ -1,8 +1,8 @@
 {
   "version": "2026.12.31.20q",
-  "families": 59,
-  "cards": 56,
-  "projects_services": 55,
+  "families": 60,
+  "cards": 57,
+  "projects_services": 56,
   "navigation_structures": 3,
   "items": [
     {
@@ -1053,6 +1053,40 @@
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
+      "id": 65,
+      "name": "La Frecuencia 231 · Mono Planetario Azul",
+      "card": {
+        "href": "/frecuencia-231/",
+        "icon": "✦",
+        "name": "La Frecuencia 231 · Mono Planetario Azul",
+        "badge": "ATLAS PERSONAL",
+        "accent": "#93c2ed",
+        "desc": "Atlas personal del Mono Planetario Azul: ciclos simbólicos, reflexión, brújula y refugio.",
+        "tech": [
+          "Ciclos simbólicos",
+          "Brújula y refugio",
+          "Atlas y copias cifradas"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Atlas local · copias cifradas",
+        "secondary": "#5e88ac",
+        "paletteVerified": true,
+        "stage": "local"
+      },
+      "target": "https://msbross.me/app/frecuencia-231/",
+      "alternative": "https://la-frecuencia-231.divinebard132.chatgpt.site",
+      "features": [
+        "Ciclos simbólicos",
+        "Brújula y refugio",
+        "Atlas y copias cifradas"
+      ],
+      "repo": "https://github.com/manu-alvarez/MSBrossAI",
+      "version": null,
+      "existing": false,
+      "verification": "Atlas y notas locales independientes del Site, con ciclos simbólicos, brújula, refugio y cristales. Copias cifradas y recuperación mediante archivo exportado o enlace privado en MSBross, activado voluntariamente y sin crear cuenta. El Site permite activar respaldo con cuenta de forma opcional. Los datos de cada dominio son independientes; no hay sincronización automática entre sitios. Audio opcional desde archivos del dispositivo, sin música incluida.",
+      "launch_label": "ABRIR APLICACIÓN"
+    },
+    {
       "id": 33,
       "name": "Oráculo del No Tiempo",
       "card": {
@@ -2066,7 +2100,7 @@
       "launch_label": "ABRIR LABORATORIO"
     }
   ],
-  "source_families": 64,
+  "source_families": 65,
   "consolidated_aliases": [
     {
       "from": "/beca-laud-band/",
