@@ -1,8 +1,8 @@
 {
   "version": "2026.12.31.20q",
-  "families": 58,
-  "cards": 55,
-  "projects_services": 54,
+  "families": 59,
+  "cards": 56,
+  "projects_services": 55,
   "navigation_structures": 3,
   "items": [
     {
@@ -1019,6 +1019,40 @@
       "launch_label": "ABRIR APLICACIÓN"
     },
     {
+      "id": 64,
+      "name": "La Frecuencia 4",
+      "card": {
+        "href": "/frecuencia-4/",
+        "icon": "✦",
+        "name": "La Frecuencia 4",
+        "badge": "ATLAS PERSONAL",
+        "accent": "#e6bf78",
+        "desc": "Diario simbólico y espacio personal de reflexión con ciclos, brújula y refugio.",
+        "tech": [
+          "Ciclos simbólicos",
+          "Brújula y refugio",
+          "Atlas y copias cifradas"
+        ],
+        "category": "Mística y bienestar",
+        "status": "Atlas local · copias cifradas",
+        "secondary": "#a78247",
+        "paletteVerified": true,
+        "stage": "local"
+      },
+      "target": "https://msbross.me/app/frecuencia-4/",
+      "alternative": "https://la-frecuencia-4.divinebard132.chatgpt.site",
+      "features": [
+        "Ciclos simbólicos",
+        "Brújula y refugio",
+        "Atlas y copias cifradas"
+      ],
+      "repo": "https://github.com/manu-alvarez/MSBrossAI",
+      "version": "Site v3 · 44b8aec7",
+      "existing": false,
+      "verification": "Atlas y notas locales independientes del Site, con ciclos simbólicos, brújula, refugio y cristales. Copias cifradas y recuperación mediante archivo exportado o enlace privado, activado voluntariamente y sin crear cuenta. El almacenamiento del navegador es independiente por dominio; no hay sincronización automática entre sitios. Audio opcional desde archivos del dispositivo, sin música incluida.",
+      "launch_label": "ABRIR APLICACIÓN"
+    },
+    {
       "id": 33,
       "name": "Oráculo del No Tiempo",
       "card": {
@@ -2032,7 +2066,7 @@
       "launch_label": "ABRIR LABORATORIO"
     }
   ],
-  "source_families": 63,
+  "source_families": 64,
   "consolidated_aliases": [
     {
       "from": "/beca-laud-band/",
